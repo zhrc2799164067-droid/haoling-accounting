@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="好灵记账">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="好灵记账">
+    <meta name="application-name" content="好灵通讯">
     
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-180.png">
@@ -848,40 +848,6 @@
             <p>记录每一笔交易，掌控每一分利润</p>
         </div>
         
-        <!-- 数据管理栏 -->
-        <div class="data-bar">
-            <div class="data-bar-info">
-                📁 本地: <strong>好灵通讯交易数据.json</strong>
-                <span id="dataStatus" style="margin-left: 10px; color: #f39c12;">(未保存)</span>
-            </div>
-            <button class="btn btn-save btn-small" onclick="saveDataToFile()">💾 保存本地</button>
-            <button class="btn btn-load btn-small" onclick="loadDataFromFile()">📂 导入JSON</button>
-            <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
-        </div>
-        
-        <!-- 云端同步栏 -->
-        <div class="cloud-sync-bar" id="cloudSyncBar">
-            <div class="cloud-sync-info">
-                <div class="sync-status">
-                    <span class="sync-dot" id="syncDot"></span>
-                    <span id="syncStatusText">☁️ 云同步准备中...</span>
-                    <span style="color:#666;font-size:11px;margin-left:auto;">v2.1</span>
-                </div>
-                <div class="sync-id-row" id="syncIdRow">
-                    <span class="sync-label">同步码:</span>
-                    <code id="syncIdDisplay" class="sync-id-code" onclick="copySyncId()" title="点击复制">---</code>
-                    <button class="btn btn-small btn-copy" onclick="copySyncId()">📋 复制</button>
-                </div>
-                <div class="sync-input-row" id="syncInputRow">
-                    <input type="text" id="syncIdInput" placeholder="输入其他设备的同步码" maxlength="50">
-                    <button class="btn btn-small btn-sync" onclick="connectSyncId()">🔗 连接</button>
-                </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-small btn-cloud" onclick="manualSyncNow()">🔄 立即同步</button>
-            </div>
-        </div>
-        
         <!-- 统计面板 -->
         <div class="stats-panel">
             <div class="stat-card profit">
@@ -1170,6 +1136,40 @@
                         <div style="font-size: 12px; margin-top: 5px;">添加第一笔交易开始记账吧！</div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 数据管理栏 -->
+        <div class="data-bar">
+            <div class="data-bar-info">
+                📁 本地: <strong>好灵通讯交易数据.json</strong>
+                <span id="dataStatus" style="margin-left: 10px; color: #f39c12;">(未保存)</span>
+            </div>
+            <button class="btn btn-save btn-small" onclick="saveDataToFile()">💾 保存本地</button>
+            <button class="btn btn-load btn-small" onclick="loadDataFromFile()">📂 导入JSON</button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
+        </div>
+
+        <!-- 云端同步栏 -->
+        <div class="cloud-sync-bar" id="cloudSyncBar">
+            <div class="cloud-sync-info">
+                <div class="sync-status">
+                    <span class="sync-dot" id="syncDot"></span>
+                    <span id="syncStatusText">☁️ 云同步准备中...</span>
+                    <span style="color:#666;font-size:11px;margin-left:auto;">v2.1</span>
+                </div>
+                <div class="sync-id-row" id="syncIdRow">
+                    <span class="sync-label">同步码:</span>
+                    <code id="syncIdDisplay" class="sync-id-code" onclick="copySyncId()" title="点击复制">---</code>
+                    <button class="btn btn-small btn-copy" onclick="copySyncId()">📋 复制</button>
+                </div>
+                <div class="sync-input-row" id="syncInputRow">
+                    <input type="text" id="syncIdInput" placeholder="输入其他设备的同步码" maxlength="50">
+                    <button class="btn btn-small btn-sync" onclick="connectSyncId()">🔗 连接</button>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-small btn-cloud" onclick="manualSyncNow()">🔄 立即同步</button>
             </div>
         </div>
     </div>
