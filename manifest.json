@@ -1,0 +1,28 @@
+{
+  "name": "好灵通讯记账",
+  "short_name": "好灵记账",
+  "description": "手机业务及其他业务的多功能记账工作台，支持云端同步",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#7c3aed",
+  "theme_color": "#a855f7",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "zh-CN",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "apple-touch-icon": "./icon-180.png"
+}
