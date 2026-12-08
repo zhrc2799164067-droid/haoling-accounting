@@ -180,124 +180,6 @@
             margin: 0 3px;
         }
         
-        /* 云端同步栏 */
-        .cloud-sync-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: rgba(52, 152, 219, 0.08);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            border: 1px solid rgba(52, 152, 219, 0.2);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            flex-wrap: wrap;
-        }
-        .cloud-sync-bar:hover {
-            box-shadow: 0 8px 32px rgba(52, 152, 219, 0.2);
-            transform: translateY(-2px);
-        }
-        .cloud-sync-info {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-            min-width: 220px;
-        }
-        .sync-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #aaa;
-            font-size: 13px;
-        }
-        .sync-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #888;
-            transition: all 0.3s;
-        }
-        .sync-dot.synced { background: #2ecc71; box-shadow: 0 0 10px rgba(46, 204, 113, 0.6); }
-        .sync-dot.syncing { background: #3498db; animation: pulse 1s infinite; }
-        .sync-dot.error { background: #e74c3c; box-shadow: 0 0 10px rgba(231, 76, 60, 0.6); }
-        .sync-dot.offline { background: #f39c12; }
-        .sync-id-row, .sync-input-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .sync-label {
-            color: #888;
-            font-size: 12px;
-        }
-        .sync-id-code {
-            background: rgba(0,0,0,0.3);
-            color: #3498db;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-family: 'SF Mono', monospace;
-            font-size: 13px;
-            cursor: pointer;
-            user-select: all;
-            border: 1px solid rgba(52, 152, 219, 0.3);
-            transition: all 0.3s;
-            max-width: 260px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .sync-id-code:hover {
-            background: rgba(52, 152, 219, 0.2);
-            border-color: rgba(52, 152, 219, 0.6);
-        }
-        .sync-input-row input {
-            flex: 1;
-            min-width: 180px;
-            padding: 8px 12px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 13px;
-        }
-        .sync-input-row input:focus {
-            outline: none;
-            border-color: #3498db;
-            background: rgba(255,255,255,0.12);
-        }
-        .btn-cloud {
-            background: linear-gradient(90deg, #3498db, #2980b9);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
-            width: auto;
-            white-space: nowrap;
-        }
-        .btn-cloud:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
-        }
-        .btn-copy {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .btn-copy:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        .btn-sync {
-            background: linear-gradient(90deg, #9b59b6, #8e44ad);
-            color: #fff;
-        }
-        .btn-sync:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
-        }
-        
         /* 统计面板 */
         .stats-panel {
             display: grid;
@@ -739,20 +621,6 @@
                 flex-direction: column;
                 align-items: center;
             }
-            .cloud-sync-bar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .cloud-sync-info {
-                width: 100%;
-            }
-            .sync-id-row, .sync-input-row {
-                width: 100%;
-            }
-            .sync-id-code {
-                max-width: none;
-                flex: 1;
-            }
         }
         
         /* 分红明细样式 */
@@ -1150,28 +1018,6 @@
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
         </div>
 
-        <!-- 云端同步栏 -->
-        <div class="cloud-sync-bar" id="cloudSyncBar">
-            <div class="cloud-sync-info">
-                <div class="sync-status">
-                    <span class="sync-dot" id="syncDot"></span>
-                    <span id="syncStatusText">☁️ 云同步准备中...</span>
-                    <span style="color:#666;font-size:11px;margin-left:auto;">v2.1</span>
-                </div>
-                <div class="sync-id-row" id="syncIdRow">
-                    <span class="sync-label">同步码:</span>
-                    <code id="syncIdDisplay" class="sync-id-code" onclick="copySyncId()" title="点击复制">---</code>
-                    <button class="btn btn-small btn-copy" onclick="copySyncId()">📋 复制</button>
-                </div>
-                <div class="sync-input-row" id="syncInputRow">
-                    <input type="text" id="syncIdInput" placeholder="输入其他设备的同步码" maxlength="50">
-                    <button class="btn btn-small btn-sync" onclick="connectSyncId()">🔗 连接</button>
-                </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-small btn-cloud" onclick="manualSyncNow()">🔄 立即同步</button>
-            </div>
-        </div>
     </div>
     
     <script>
@@ -1218,9 +1064,7 @@
                 }
             });
             
-            // 注册 Service Worker 并初始化云同步
             registerServiceWorker();
-            initCloudSync();
         });
         
         // 切换业务类型
@@ -1419,8 +1263,6 @@
             // 保存到localStorage作为备份
             localStorage.setItem('haolingTrades', JSON.stringify(trades));
             
-            // 触发云端同步
-            scheduleCloudSync();
             
             // 更新界面
             renderTrades();
@@ -1655,7 +1497,6 @@
             if (confirm('确定要删除这条记录吗？')) {
                 trades = trades.filter(t => t.id !== id);
                 localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                scheduleCloudSync();
                 renderTrades();
                 updateStats();
                 updateSaveStatus(false);
@@ -1757,7 +1598,6 @@
                         });
                         fileHandle = handle; // 保存文件句柄，以便后续自动保存
                         localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                        scheduleCloudSync();
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
@@ -1797,7 +1637,6 @@
                             return trade;
                         });
                         localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                        scheduleCloudSync();
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
@@ -1903,348 +1742,6 @@
             }
         }
         
-        // ==================== 云端同步 (jsonblob.com) ====================
-        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
-        const LS_SYNC_ID = 'haolingCloudSyncId';
-        const LS_SYNC_TIME = 'haolingCloudSyncTime';
-        const LS_LAST_MODIFIED = 'haolingLastModified';
-        
-        let cloudSyncState = {
-            syncId: null,
-            status: 'idle',
-            message: '☁️ 云同步准备中...',
-            lastSyncTime: null,
-            syncTimer: null
-        };
-
-        // 带超时的 fetch 封装（防止请求挂起）
-        async function fetchWithTimeout(url, options, timeoutMs) {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeoutMs || 15000);
-            try {
-                const response = await fetch(url, {
-                    ...options,
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-                return response;
-            } catch (err) {
-                clearTimeout(timeoutId);
-                throw err;
-            }
-        }
-        
-        // 初始化云同步
-        async function initCloudSync() {
-            updateSyncUI('idle', '☁️ 正在连接云端...');
-            
-            // 检查网络
-            if (!navigator.onLine) {
-                updateSyncUI('offline', '⚠️ 离线模式，数据仅保存在本地');
-                return;
-            }
-            
-            const savedSyncId = localStorage.getItem(LS_SYNC_ID);
-            
-            if (savedSyncId) {
-                cloudSyncState.syncId = savedSyncId;
-                updateSyncUI('syncing', '🔄 正在从云端恢复数据...');
-                
-                const cloudData = await fetchFromCloud(savedSyncId);
-                if (cloudData) {
-                    // 有云端数据，按时间戳决定是否覆盖本地
-                    const localLastModified = parseInt(localStorage.getItem(LS_LAST_MODIFIED) || '0');
-                    if (cloudData.lastModified > localLastModified) {
-                        trades = cloudData.trades || [];
-                        localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                        localStorage.setItem(LS_LAST_MODIFIED, cloudData.lastModified.toString());
-                        renderTrades();
-                        updateStats();
-                        updateSaveStatus(true);
-                        showToast('已从云端恢复数据');
-                    } else {
-                        // 本地更新，推送到云端
-                        await syncToCloud();
-                    }
-                    updateSyncUI('synced', `✅ 已同步 · ${formatSyncTime()}`);
-                } else {
-                    // 云端 blob 已过期或不存在，重新创建
-                    await createCloudBlobFromLocal();
-                }
-            } else {
-                // 没有同步码，首次使用，创建新的云端 blob
-                await createCloudBlobFromLocal();
-            }
-        }
-        
-        // 从本地数据创建新的云端 blob
-        async function createCloudBlobFromLocal() {
-            updateSyncUI('syncing', '🔄 正在创建云端存储...');
-            const data = buildCloudData();
-            const newId = await createCloudBlob(data);
-            if (newId) {
-                cloudSyncState.syncId = newId;
-                cloudSyncState.lastSyncTime = Date.now();
-                localStorage.setItem(LS_SYNC_ID, newId);
-                localStorage.setItem(LS_SYNC_TIME, cloudSyncState.lastSyncTime.toString());
-                updateSyncUI('synced', `✅ 云同步已开启 · ${formatSyncTime()}`);
-                showToast('云端同步码已生成');
-            } else {
-                updateSyncUI('error', '❌ 云端创建失败，请检查网络后点「立即同步」重试');
-            }
-        }
-        
-        // 构建云端数据结构
-        function buildCloudData() {
-            const now = Date.now();
-            localStorage.setItem(LS_LAST_MODIFIED, now.toString());
-            return {
-                version: '3.0-pwa',
-                lastModified: now,
-                exportDate: new Date().toISOString(),
-                syncCode: cloudSyncState.syncId,
-                trades: trades
-            };
-        }
-        
-        // 创建新的云端 blob
-        async function createCloudBlob(data) {
-            try {
-                const response = await fetchWithTimeout(JSONBLOB_API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                }, 15000);
-                
-                if (!response.ok) {
-                    throw new Error(`创建失败: ${response.status}`);
-                }
-                
-                // 从 Location 或 X-jsonblob-id 头获取 blob ID
-                const location = response.headers.get('Location') || '';
-                const blobId = location.split('/').pop() || response.headers.get('X-jsonblob-id');
-                
-                if (!blobId) {
-                    throw new Error('无法获取同步码');
-                }
-                
-                return blobId;
-            } catch (err) {
-                console.error('创建云端 blob 失败:', err);
-                return null;
-            }
-        }
-        
-        // 从云端拉取数据
-        async function fetchFromCloud(blobId) {
-            try {
-                const response = await fetchWithTimeout(`${JSONBLOB_API}/${blobId}`, {
-                    method: 'GET'
-                }, 15000);
-                
-                if (response.status === 404) {
-                    console.warn('云端 blob 已过期或不存在');
-                    return null;
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`拉取失败: ${response.status}`);
-                }
-                
-                return await response.json();
-            } catch (err) {
-                console.error('从云端拉取失败:', err);
-                return null;
-            }
-        }
-        
-        // 推送数据到云端
-        async function syncToCloud() {
-            if (!cloudSyncState.syncId) {
-                await createCloudBlobFromLocal();
-                return;
-            }
-            
-            updateSyncUI('syncing', '🔄 正在同步到云端...');
-            
-            const data = buildCloudData();
-            
-            try {
-                const response = await fetchWithTimeout(`${JSONBLOB_API}/${cloudSyncState.syncId}`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                }, 15000);
-                
-                if (response.status === 404) {
-                    // blob 已过期，创建新的
-                    console.warn('云端 blob 已过期，正在重建...');
-                    await createCloudBlobFromLocal();
-                    return;
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`同步失败: ${response.status}`);
-                }
-                
-                cloudSyncState.lastSyncTime = Date.now();
-                localStorage.setItem(LS_SYNC_TIME, cloudSyncState.lastSyncTime.toString());
-                updateSyncUI('synced', `✅ 已同步 · ${formatSyncTime()}`);
-            } catch (err) {
-                console.error('同步到云端失败:', err);
-                updateSyncUI('error', '❌ 同步失败，点「立即同步」重试');
-            }
-        }
-        
-        // 防抖的云同步调度
-        function scheduleCloudSync() {
-            if (cloudSyncState.syncTimer) {
-                clearTimeout(cloudSyncState.syncTimer);
-            }
-            updateSyncUI('syncing', '🔄 准备同步...');
-            cloudSyncState.syncTimer = setTimeout(() => {
-                syncToCloud();
-            }, 3000);
-        }
-        
-        // 连接其他设备的同步码
-        async function connectSyncId() {
-            const input = document.getElementById('syncIdInput');
-            const newId = input.value.trim();
-            
-            if (!newId) {
-                showToast('请输入同步码', true);
-                return;
-            }
-            
-            updateSyncUI('syncing', '🔄 正在连接其他设备...');
-            
-            const cloudData = await fetchFromCloud(newId);
-            if (cloudData && Array.isArray(cloudData.trades)) {
-                cloudSyncState.syncId = newId;
-                cloudSyncState.lastSyncTime = Date.now();
-                localStorage.setItem(LS_SYNC_ID, newId);
-                localStorage.setItem(LS_SYNC_TIME, cloudSyncState.lastSyncTime.toString());
-                
-                trades = cloudData.trades;
-                localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                if (cloudData.lastModified) {
-                    localStorage.setItem(LS_LAST_MODIFIED, cloudData.lastModified.toString());
-                }
-                
-                renderTrades();
-                updateStats();
-                updateSaveStatus(true);
-                input.value = '';
-                updateSyncUI('synced', `✅ 已连接 · ${formatSyncTime()}`);
-                showToast(`成功连接，导入 ${trades.length} 条记录`);
-            } else {
-                updateSyncUI('error', '❌ 同步码无效或已过期');
-                showToast('同步码无效或已过期', true);
-            }
-        }
-        
-        // 复制同步码到剪贴板
-        async function copySyncId() {
-            if (!cloudSyncState.syncId) {
-                showToast('暂无同步码', true);
-                return;
-            }
-            
-            try {
-                await navigator.clipboard.writeText(cloudSyncState.syncId);
-                showToast('同步码已复制');
-            } catch (err) {
-                // 降级方案
-                const input = document.createElement('input');
-                input.value = cloudSyncState.syncId;
-                document.body.appendChild(input);
-                input.select();
-                document.execCommand('copy');
-                document.body.removeChild(input);
-                showToast('同步码已复制');
-            }
-        }
-        
-        // 手动触发立即同步
-        async function manualSyncNow() {
-            if (!navigator.onLine) {
-                showToast('当前处于离线状态', true);
-                return;
-            }
-            
-            showToast('正在同步...');
-            
-            if (cloudSyncState.syncId) {
-                // 有同步码：先尝试拉取云端最新数据
-                updateSyncUI('syncing', '🔄 正在同步...');
-                const cloudData = await fetchFromCloud(cloudSyncState.syncId);
-                if (cloudData && Array.isArray(cloudData.trades)) {
-                    const localLastModified = parseInt(localStorage.getItem(LS_LAST_MODIFIED) || '0');
-                    if (cloudData.lastModified > localLastModified) {
-                        // 云端更新，拉取到本地
-                        trades = cloudData.trades;
-                        localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                        if (cloudData.lastModified) {
-                            localStorage.setItem(LS_LAST_MODIFIED, cloudData.lastModified.toString());
-                        }
-                        renderTrades();
-                        updateStats();
-                        updateSaveStatus(true);
-                        showToast(`已从云端同步 ${trades.length} 条记录`);
-                        cloudSyncState.lastSyncTime = Date.now();
-                        updateSyncUI('synced', `✅ 已同步 · ${formatSyncTime()}`);
-                        return;
-                    }
-                }
-                // 本地更新或拉取失败，推送本地数据到云端
-                await syncToCloud();
-            } else {
-                // 没有同步码，创建新的
-                await createCloudBlobFromLocal();
-            }
-        }
-        
-        // 更新同步 UI
-        function updateSyncUI(status, message) {
-            cloudSyncState.status = status;
-            cloudSyncState.message = message;
-            
-            const dot = document.getElementById('syncDot');
-            const text = document.getElementById('syncStatusText');
-            const idDisplay = document.getElementById('syncIdDisplay');
-            
-            if (dot) {
-                dot.className = 'sync-dot ' + status;
-            }
-            if (text) {
-                text.textContent = message;
-            }
-            
-            if (idDisplay && cloudSyncState.syncId) {
-                idDisplay.textContent = cloudSyncState.syncId;
-            }
-        }
-        
-        // 格式化同步时间
-        function formatSyncTime() {
-            const t = cloudSyncState.lastSyncTime || parseInt(localStorage.getItem(LS_SYNC_TIME) || '0');
-            if (!t) return '刚刚';
-            const date = new Date(t);
-            return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
-        }
-        
-        // 监听网络状态
-        window.addEventListener('online', () => {
-            if (cloudSyncState.status === 'offline') {
-                updateSyncUI('syncing', '🔄 网络已恢复，正在同步...');
-                syncToCloud();
-            }
-        });
-        
-        window.addEventListener('offline', () => {
-            updateSyncUI('offline', '⚠️ 离线模式，数据仅保存在本地');
-        });
     </script>
 </body>
 </html>
