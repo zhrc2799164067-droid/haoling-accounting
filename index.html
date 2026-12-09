@@ -1451,6 +1451,86 @@
             .dv-amount { width: 100%; text-align: left; padding-left: 72px; }
         }
 
+
+        /* ===== 交易表格炫酷升级 v2：消除横向滚动条 + 视觉增强 ===== */
+        #view-records .table-container {
+            overflow-x: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.15);
+        }
+        #tradeTable {
+            table-layout: fixed;
+            width: 100%;
+        }
+        #tradeTable th, #tradeTable td {
+            padding: 11px 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* 单行列：日期/类型/金额/利润/备注/操作 超长省略 */
+        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1),
+        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2),
+        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4),
+        #tradeTable th:nth-child(5), #tradeTable td:nth-child(5),
+        #tradeTable th:nth-child(6), #tradeTable td:nth-child(6),
+        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7),
+        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) {
+            white-space: nowrap;
+        }
+        /* 详情列允许两行 */
+        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) {
+            white-space: normal;
+            word-break: break-all;
+        }
+        /* 列宽分配 */
+        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1) { width: 10%; }
+        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 12%; }
+        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 26%; }
+        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 11%; }
+        #tradeTable th:nth-child(5), #tradeTable td:nth-child(5) { width: 11%; }
+        #tradeTable th:nth-child(6), #tradeTable td:nth-child(6) { width: 12%; }
+        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 12%; }
+        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 6%; }
+        /* 表头：渐变底 + 底部发光 */
+        #tradeTable thead th {
+            background: linear-gradient(180deg, rgba(168,85,247,0.18), rgba(255,255,255,0.04));
+            color: #d8b4fe;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(168,85,247,0.5);
+            box-shadow: 0 2px 12px rgba(168,85,247,0.15);
+        }
+        /* 斑马纹 + 悬浮发光 */
+        #tradeTable tbody tr:nth-child(even) { background: rgba(255,255,255,0.022); }
+        #tradeTable tbody tr:hover {
+            background: linear-gradient(90deg, rgba(168,85,247,0.14), rgba(168,85,247,0.03));
+            transform: none;
+            box-shadow: inset 0 0 20px rgba(168,85,247,0.08);
+        }
+        #tradeTable tbody tr:hover td { color: #fff; }
+        /* 日期更清爽 */
+        #tradeTable .date-cell { color: #b8a9d9; font-weight: 500; }
+        /* 详情列品牌名高亮 */
+        #tradeTable td:nth-child(3) strong { color: #e8dfff; }
+        /* 利润列更醒目 */
+        #tradeTable td:nth-child(6) { font-size: 15px; letter-spacing: 0.3px; }
+        /* 删除按钮精致化 */
+        #tradeTable .delete-btn {
+            padding: 5px 10px;
+            border: 1px solid rgba(231,76,60,0.25);
+            background: rgba(231,76,60,0.12);
+        }
+        #tradeTable .delete-btn:hover {
+            background: rgba(231,76,60,0.3);
+            border-color: rgba(231,76,60,0.6);
+            box-shadow: 0 0 12px rgba(231,76,60,0.3);
+        }
+        @media (max-width: 700px) {
+            #tradeTable th, #tradeTable td { padding: 9px 6px; font-size: 11px; }
+            #tradeTable td:nth-child(6) { font-size: 13px; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -2604,15 +2684,15 @@
                 const rowClass = trade.businessType === 'phone' ? 'row-phone' : (trade.businessType === 'liquor' ? 'row-liquor' : 'row-other');
                 return `
                 <tr class="${rowClass}">
-                    <td class="date-cell">${trade.date}</td>
+                    <td class="date-cell" title="${trade.date}">${trade.date.slice(5)}</td>
                     <td>${businessTag}</td>
-                    <td>${detail}</td>
+                    <td title="${String(detail).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}">${detail}</td>
                     <td class="money-in">${income}</td>
                     <td class="money-out">${expense}</td>
                     <td class="${trade.profit >= 0 ? 'profit-positive' : 'profit-negative'}">
                         ¥${trade.profit.toFixed(2)}
                     </td>
-                    <td>${remark}</td>
+                    <td title="${String(remark).replace(/\s+/g, ' ').trim()}">${remark}</td>
                     <td>
                         <button class="delete-btn" onclick="deleteTrade(${trade.id})">删除</button>
                     </td>
