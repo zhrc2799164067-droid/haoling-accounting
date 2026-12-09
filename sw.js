@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haoling-pwa-v17';
+const CACHE_NAME = 'haoling-pwa-v18';
 const STATIC_ASSETS = [
   './',
   './index.html',
