@@ -1,7 +1,7 @@
 {
   "name": "好灵通讯记账",
   "short_name": "好灵记账",
-  "description": "手机业务及其他业务的多功能记账工作台，支持云端同步",
+  "description": "手机数码、酒水及其他业务的多功能记账工作台，支持本地备份与数据导入导出",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#7c3aed",
@@ -9,7 +9,11 @@
   "orientation": "portrait-primary",
   "scope": "./",
   "lang": "zh-CN",
-  "categories": ["finance", "business", "productivity"],
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
