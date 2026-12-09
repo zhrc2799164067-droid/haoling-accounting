@@ -520,7 +520,7 @@
         @media print {
             @page { margin: 12mm; }
             html, body { background: #fff !important; color: #111 !important; animation: none !important; }
-            body::before, .sidebar, .topbar, .backup-banner, .toast { display: none !important; }
+            body::before, body::after, #cursorGlow, .sidebar, .topbar, .backup-banner, .toast { display: none !important; }
             body.print-modal .app-shell { display: none !important; }
             body.print-modal .modal-mask {
                 position: static !important; display: block !important; padding: 0 !important;
@@ -2378,6 +2378,189 @@
             .rep-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
+        /* ================= v35 概览页视觉升级（科技感 / 动效） ================= */
+        /* 1. 背景：静态深底 + 网格 + 极光。动画只用 transform，避免整屏重绘 */
+        body {
+            animation: none;
+            background:
+                radial-gradient(1100px 720px at 6% -14%, rgba(109, 40, 217, 0.42) 0%, transparent 62%),
+                radial-gradient(900px 620px at 98% 2%, rgba(56, 189, 248, 0.14) 0%, transparent 58%),
+                radial-gradient(900px 700px at 50% 62%, rgba(236, 72, 153, 0.12) 0%, transparent 60%),
+                linear-gradient(165deg, #090614 0%, #140d2c 46%, #0b0819 100%);
+        }
+        body::before {
+            top: -30%; left: -30%; width: 160%; height: 160%;
+            background:
+                radial-gradient(36% 30% at 22% 24%, rgba(139, 92, 246, 0.30), transparent 70%),
+                radial-gradient(32% 26% at 78% 28%, rgba(34, 211, 238, 0.16), transparent 70%),
+                radial-gradient(30% 26% at 56% 82%, rgba(236, 72, 153, 0.15), transparent 70%);
+            animation: auroraFloat 26s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes auroraFloat {
+            0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+            50%  { transform: translate3d(1.5%, 2%, 0) scale(1.05); }
+            100% { transform: translate3d(-1%, 2.5%, 0) scale(1.02); }
+        }
+        body::after {
+            content: '';
+            position: fixed; inset: -60px;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
+            background-size: 46px 46px;
+            -webkit-mask-image: radial-gradient(ellipse 92% 72% at 50% 0%, #000 8%, transparent 76%);
+            mask-image: radial-gradient(ellipse 92% 72% at 50% 0%, #000 8%, transparent 76%);
+            animation: gridDrift 38s linear infinite;
+            pointer-events: none; z-index: 0;
+        }
+        @keyframes gridDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(46px, 46px, 0); } }
+
+        /* 鼠标跟随光斑 */
+        #cursorGlow {
+            position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px;
+            border-radius: 50%; pointer-events: none; z-index: 2; opacity: 0;
+            background: radial-gradient(circle, rgba(var(--ac-rgb), 0.13), rgba(var(--ac-rgb), 0.04) 46%, transparent 70%);
+            mix-blend-mode: screen; transition: opacity .45s ease; will-change: transform;
+        }
+        body.glow-on #cursorGlow { opacity: 1; }
+
+        /* 2. 顶栏：流动的渐变分割线 + 标题流光 */
+        .topbar { position: relative; border-bottom-color: rgba(255, 255, 255, 0.07); }
+        .topbar::after {
+            content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 34%;
+            background: linear-gradient(90deg, transparent, rgba(var(--ac-rgb), 0.9), transparent);
+            border-radius: 2px; opacity: 0;
+            animation: topSweep 7.5s ease-in-out infinite;
+        }
+        @keyframes topSweep {
+            0% { transform: translateX(-40%); opacity: 0; }
+            18% { opacity: 1; }
+            82% { opacity: 1; }
+            100% { transform: translateX(300%); opacity: 0; }
+        }
+        .page-title {
+            background-size: 220% 100%;
+            animation: titleFlow 10s linear infinite;
+        }
+        @keyframes titleFlow { to { background-position: 220% 0; } }
+        .page-title::after {
+            content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 11px;
+            border-radius: 50%; vertical-align: middle;
+            background: #2ecc71; animation: livePulse 2s ease-out infinite;
+        }
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.55), 0 0 8px #2ecc71; }
+            70% { box-shadow: 0 0 0 9px rgba(46, 204, 113, 0), 0 0 8px #2ecc71; }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0), 0 0 8px #2ecc71; }
+        }
+
+        /* 3. 统计卡：四角描边 + 逐张入场 + 悬停辉光 */
+        .stats-panel .stat-card { --tone: 168, 85, 247; animation: riseIn .6s cubic-bezier(.22, 1, .36, 1) both; }
+        .stats-panel .stat-card:nth-child(1) { --tone: 46, 204, 113; animation-delay: .02s; }
+        .stats-panel .stat-card:nth-child(2) { --tone: 155, 89, 182; animation-delay: .07s; }
+        .stats-panel .stat-card:nth-child(3) { --tone: 230, 126, 34; animation-delay: .12s; }
+        .stats-panel .stat-card:nth-child(4) { --tone: 46, 204, 113; animation-delay: .17s; }
+        .stats-panel .stat-card:nth-child(5) { --tone: 168, 85, 247; animation-delay: .22s; }
+        .stats-panel .stat-card:nth-child(6) { --tone: 56, 189, 248; animation-delay: .27s; }
+        /* 用 translate 而非 transform，避免覆盖 hover 的位移 */
+        @keyframes riseIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+        .stat-card {
+            border-radius: 14px;
+            transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s, border-color .28s, background .28s;
+        }
+        .stat-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background:
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) left top / 15px 1.5px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) left top / 1.5px 15px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) right top / 15px 1.5px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) right top / 1.5px 15px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) left bottom / 15px 1.5px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) left bottom / 1.5px 15px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) right bottom / 15px 1.5px no-repeat,
+                linear-gradient(rgb(var(--tone)), rgb(var(--tone))) right bottom / 1.5px 15px no-repeat;
+            opacity: .45; transition: opacity .3s ease;
+        }
+        .stat-card:hover::after { opacity: 1; }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45),
+                        0 0 0 1px rgba(var(--tone), 0.42),
+                        0 0 30px rgba(var(--tone), 0.20);
+            border-color: rgba(var(--tone), 0.45) !important;
+        }
+        .stat-card .icon {
+            position: relative;
+            transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s, background .35s;
+        }
+        .stat-card:hover .icon {
+            transform: translateY(-2px) scale(1.07);
+            background: rgba(var(--tone), 0.16);
+            box-shadow: 0 0 0 1px rgba(var(--tone), 0.38), 0 0 22px rgba(var(--tone), 0.28);
+        }
+        .stat-card .value { font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+
+        /* 4. 图表卡：角标 + 柱状图网格与霓虹顶光 + 环形雷达扫描 */
+        .chart-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.028));
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .chart-card:hover {
+            border-color: rgba(var(--ac-rgb), 0.40);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), 0 0 24px rgba(var(--ac-rgb), 0.14);
+        }
+        .bar-chart {
+            background-image: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 29px);
+            border-bottom-color: rgba(var(--ac-rgb), 0.30);
+        }
+        .bar { overflow: visible; }
+        .bar::after {
+            content: ''; position: absolute; left: 1px; right: 1px; top: -3px; height: 6px; border-radius: 6px;
+            background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+            opacity: .7; transition: opacity .25s;
+        }
+        .bar.negative::after { background: radial-gradient(closest-side, rgba(255, 180, 170, 0.95), rgba(255, 120, 110, 0)); }
+        .bar.empty { background: rgba(255, 255, 255, 0.16); box-shadow: none; }
+        .bar.empty::after { display: none; }
+        .bar-wrap:hover .bar::after { opacity: 1; }
+        .bar-wrap:hover .bar { box-shadow: 0 0 22px rgba(var(--ac-rgb), 0.65); }
+        .donut {
+            transition: background 1s ease, transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s;
+        }
+        .donut::before {
+            content: ''; position: absolute; inset: -7px; border-radius: 50%; z-index: 2; pointer-events: none;
+            background: conic-gradient(from 0deg,
+                rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.85) 24deg,
+                rgba(255, 255, 255, 0) 58deg, rgba(255, 255, 255, 0) 360deg);
+            -webkit-mask: radial-gradient(circle, transparent 0 73%, #000 75%);
+            mask: radial-gradient(circle, transparent 0 73%, #000 75%);
+            opacity: .45; animation: donutSweep 6.5s linear infinite;
+        }
+        @keyframes donutSweep { to { transform: rotate(1turn); } }
+        .donut:hover { transform: scale(1.045); box-shadow: 0 0 36px rgba(var(--ac-rgb), 0.55); }
+        .goal-fill { position: relative; overflow: hidden; }
+        .goal-fill::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            animation: goalSheen 2.4s ease-in-out infinite;
+        }
+        @keyframes goalSheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+        /* 5. 侧栏选中项：左侧光条呼吸 */
+        .nav-item.active {
+            box-shadow: inset 2px 0 0 rgba(var(--ac-rgb), 0.95), 0 0 16px rgba(var(--ac-rgb), 0.16);
+        }
+
+        /* 6. 无障碍：尊重系统「减少动态」 */
+        @media (prefers-reduced-motion: reduce) {
+            body::before, body::after, .page-title, .page-title::after,
+            .topbar::after, .donut::before, .goal-fill::after,
+            .stats-panel .stat-card { animation: none !important; }
+            .stat-card:hover, .donut:hover, .stat-card:hover .icon { transform: none !important; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -3488,7 +3671,7 @@
                 chart.innerHTML = days.map((d, i) => `
                     <div class="bar-wrap" title="${d.key}：¥${d.val.toFixed(2)}">
                         <div class="bar-value" style="animation-delay:${i*0.06}s">${d.val !== 0 ? fmt(d.val) : ''}</div>
-                        <div class="bar ${d.val < 0 ? 'negative' : ''}" data-h="${d.val !== 0 ? Math.max(6, Math.abs(d.val)/maxVal*118) : 3}"></div>
+                        <div class="bar ${d.val < 0 ? 'negative' : ''} ${d.val === 0 ? 'empty' : ''}" data-h="${d.val !== 0 ? Math.max(6, Math.abs(d.val)/maxVal*118) : 3}"></div>
                         <div class="bar-label">${d.label}</div>
                     </div>`).join('');
                 requestAnimationFrame(() => {
@@ -4682,22 +4865,22 @@
             const _ds = computeDailyStats();
             const totalDividend = Object.keys(_ds).reduce((s, d) => s + _ds[d].dividend, 0);
 
-            document.getElementById('phoneProfit').textContent = '¥' + phoneProfit.toFixed(2);
             document.getElementById('phoneProfit').style.color = phoneProfit >= 0 ? '#2ecc71' : '#e74c3c';
+            setStatValue('phoneProfit', phoneProfit);
 
-            document.getElementById('liquorProfit').textContent = '¥' + liquorProfit.toFixed(2);
             document.getElementById('liquorProfit').style.color = liquorProfit >= 0 ? '#9b59b6' : '#e74c3c';
+            setStatValue('liquorProfit', liquorProfit);
 
-            document.getElementById('otherProfit').textContent = '¥' + otherProfit.toFixed(2);
             document.getElementById('otherProfit').style.color = otherProfit >= 0 ? '#e67e22' : '#e74c3c';
+            setStatValue('otherProfit', otherProfit);
 
-            document.getElementById('totalIncome').textContent = '¥' + totalIncome.toFixed(2);
             document.getElementById('totalIncome').style.color = totalIncome >= 0 ? '#2ecc71' : '#e74c3c';
-            
-            document.getElementById('shareholderDividend').textContent = '¥' + totalDividend.toFixed(2);
+            setStatValue('totalIncome', totalIncome);
+
             document.getElementById('shareholderDividend').style.color = totalDividend >= 0 ? 'var(--ac)' : '#e74c3c';
-            
-            document.getElementById('totalCount').textContent = trades.length;
+            setStatValue('shareholderDividend', totalDividend);
+
+            setStatValue('totalCount', trades.length, { plain: true });
             
             // 更新分红明细
             updateDividendList();
@@ -5275,6 +5458,60 @@
             const n = Number(v);
             return isFinite(n) ? n : 0;
         }
+
+        /* ===== v35：概览数字滚动 + 鼠标光斑 ===== */
+        const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        // 统计数字从旧值滚动到新值（尊重系统「减少动态」）
+        function setStatValue(id, value, opts) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const plain = !!(opts && opts.plain);
+            const target = Number(value) || 0;
+            const prevRaw = el.dataset.num;
+            const from = prevRaw === undefined ? 0 : (Number(prevRaw) || 0);
+            el.dataset.num = target;
+            const fmt = v => (plain ? String(Math.round(v)) : '¥' + v.toFixed(2));
+            if (REDUCED_MOTION || Math.abs(target - from) < 0.005) {
+                if (el._raf) { cancelAnimationFrame(el._raf); el._raf = null; }
+                el.textContent = fmt(target);
+                return;
+            }
+            if (el._raf) cancelAnimationFrame(el._raf);
+            const t0 = performance.now(), dur = 620;
+            const tick = now => {
+                const p = Math.min(1, (now - t0) / dur);
+                const e = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(from + (target - from) * e);
+                if (p < 1) { el._raf = requestAnimationFrame(tick); }
+                else { el._raf = null; el.textContent = fmt(target); }
+            };
+            el._raf = requestAnimationFrame(tick);
+        }
+
+        // 鼠标跟随光斑：仅桌面且未开启「减少动态」时启用
+        (function initCursorGlow() {
+            if (REDUCED_MOTION) return;
+            if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+            const g = document.createElement('div');
+            g.id = 'cursorGlow';
+            document.body.appendChild(g);
+            let tx = -999, ty = -999, cx = -999, cy = -999, raf = null, started = false;
+            const loop = () => {
+                cx += (tx - cx) * 0.14;
+                cy += (ty - cy) * 0.14;
+                g.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+                if (Math.abs(tx - cx) > 0.6 || Math.abs(ty - cy) > 0.6) raf = requestAnimationFrame(loop);
+                else raf = null;
+            };
+            window.addEventListener('mousemove', e => {
+                tx = e.clientX; ty = e.clientY;
+                if (!started) { cx = tx; cy = ty; started = true; document.body.classList.add('glow-on'); }
+                if (!raf) raf = requestAnimationFrame(loop);
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => document.body.classList.remove('glow-on'));
+        })();
+
         // 唯一 id：时间戳 + 自增序号 + 随机串，避免同毫秒撞号导致编辑/删除命中错误记录
         let _uidSeq = 0;
         function uid() {
