@@ -1469,6 +1469,64 @@
         }
 
 
+        /* ===== 手机端：明细表改卡片式，不再横向掏 ===== */
+        @media (max-width: 820px) {
+            #view-records .table-container {
+                border: 0;
+                box-shadow: none;
+                overflow: visible;
+                background: transparent;
+            }
+            #tradeTable { display: block; table-layout: auto; width: 100%; }
+            #tradeTable thead { display: none; }
+            #tradeList { display: block; }
+            #tradeList tr {
+                display: block;
+                margin-bottom: 10px;
+                padding: 10px 13px;
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, .09);
+                background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+            }
+            #tradeList tr.row-phone { border-left: 3px solid rgba(52,152,219,.55); }
+            #tradeList tr.row-liquor { border-left: 3px solid rgba(155,89,182,.55); }
+            #tradeList tr.row-other { border-left: 3px solid rgba(230,126,34,.45); }
+            #tradeList tr.low-margin { box-shadow: inset 0 0 0 1px rgba(241,196,15,.3); }
+            #tradeList td {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 12px;
+                width: auto !important;
+                padding: 3px 0 !important;
+                border: 0 !important;
+                text-align: right;
+                font-size: 13px;
+                white-space: normal !important;
+            }
+            #tradeList td::before {
+                content: attr(data-label);
+                flex: 0 0 auto;
+                color: #8f87a6;
+                font-size: 11.5px;
+                letter-spacing: .3px;
+            }
+            #tradeList td.date-cell { font-size: 13.5px; font-weight: 600; color: #f2ecff; }
+            #tradeList td[data-label="详情"] { display: block; text-align: left; padding: 2px 0 5px !important; }
+            #tradeList td[data-label="详情"]::before { display: none; }
+            #tradeList td[data-label="备注"] { display: block; text-align: left; color: #9d95b8; font-size: 12px; }
+            #tradeList td[data-label="备注"]::before { display: none; }
+            #tradeList td[data-label="操作"] {
+                justify-content: flex-end;
+                gap: 8px;
+                padding-top: 9px !important;
+                border-top: 1px dashed rgba(255,255,255,.08) !important;
+                margin-top: 6px;
+            }
+            #tradeList td[data-label="操作"]::before { display: none; }
+            #tradeList td.money-in, #tradeList td.money-out, #tradeList td.profit-positive, #tradeList td.profit-negative { font-weight: 600; }
+        }
+
         /* ===== 交易表格炫酷升级 v2：消除横向滚动条 + 视觉增强 ===== */
         #view-records .table-container {
             max-height: none;
@@ -3612,6 +3670,12 @@
                 trade.profit = trade.incomeAmount - trade.expenseAmount - trade.shippingCost - trade.otherCost;
             }
             
+            // 记住这次填的品牌/容量，下一单同款机器不用重复选
+            if (businessType === 'phone') {
+                settings.lastBrand = trade.brand;
+                settings.lastStorage = trade.storage;
+            }
+
             // 凭证 & 库存关联（图片只存 IndexedDB，交易里只留引用）
             if (photoDirty) {
                 if (pendingPhoto) {
@@ -3684,6 +3748,9 @@
             document.getElementById('tradeType').value = 'self';
             toggleBusinessType();
             toggleTradeType();
+            // 回填上次用的品牌与容量
+            if (settings.lastBrand) setSelectValue('brand', settings.lastBrand);
+            if (settings.lastStorage) setSelectValue('storage', settings.lastStorage);
         }
         
         // ===== 交易明细：筛选与统计 =====
@@ -3740,10 +3807,15 @@
             const searchEl = document.getElementById('recordSearch');
             const keyword = searchEl ? searchEl.value.trim().toLowerCase() : '';
             if (keyword) {
+                const isNumeric = /^[0-9]+(\.[0-9]+)?$/.test(keyword);
                 list = list.filter(t => {
                     const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date]
                         .filter(Boolean).join(' ').toLowerCase();
-                    return text.includes(keyword);
+                    if (text.includes(keyword)) return true;
+                    if (!isNumeric) return false;
+                    // 搜金额：收入/成本/利润/运费/结算额任一命中即算
+                    return [t.sellPrice, t.buyPrice, t.ownerPrice, t.incomeAmount, t.expenseAmount, t.shippingCost, t.otherCost, t.profit]
+                        .some(v => String(num(v)).indexOf(keyword) === 0);
                 });
             }
             if (dateFrom) list = list.filter(t => t.date && t.date >= dateFrom);
@@ -3839,16 +3911,16 @@
                 const rowClass = (trade.businessType === 'phone' ? 'row-phone' : (trade.businessType === 'liquor' ? 'row-liquor' : 'row-other')) + (low ? ' low-margin' : '');
                 return `
                 <tr class="${rowClass}">
-                    <td class="date-cell" title="${trade.date}">${trade.date.slice(5)}</td>
-                    <td>${businessTag}</td>
-                    <td title="${String(detail).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}">${detail}</td>
-                    <td class="money-in">${income}</td>
-                    <td class="money-out">${expense}</td>
-                    <td class="${num(trade.profit) >= 0 ? 'profit-positive' : 'profit-negative'}">
+                    <td class="date-cell" data-label="日期" title="${trade.date}">${trade.date.slice(5)}</td>
+                    <td data-label="类型">${businessTag}</td>
+                    <td data-label="详情" title="${String(detail).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}">${detail}</td>
+                    <td class="money-in" data-label="收入">${income}</td>
+                    <td class="money-out" data-label="成本">${expense}</td>
+                    <td class="${num(trade.profit) >= 0 ? 'profit-positive' : 'profit-negative'}" data-label="利润">
                         ${low ? '<span class="low-flag">⚠️</span>' : ''}¥${num(trade.profit).toFixed(2)}
                     </td>
-                    <td title="${String(remark).replace(/\s+/g, ' ').trim()}">${escapeHtml(remark)}</td>
-                    <td style="white-space:nowrap">
+                    <td data-label="备注" title="${String(remark).replace(/\s+/g, ' ').trim()}">${escapeHtml(remark)}</td>
+                    <td data-label="操作" style="white-space:nowrap">
                         <button class="mini-btn" onclick="editTrade('${trade.id}')">编辑</button>
                         <button class="mini-btn danger" onclick="deleteTrade('${trade.id}')">删除</button>
                     </td>
@@ -4711,7 +4783,17 @@
             if (currentFilter !== 'all') list = list.filter(t => t.businessType === currentFilter);
             const el = document.getElementById('recordSearch');
             const kw = el ? el.value.trim().toLowerCase() : '';
-            if (kw) list = list.filter(t => [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date].filter(Boolean).join(' ').toLowerCase().includes(kw));
+            if (kw) {
+                const isNumeric = /^[0-9]+(\.[0-9]+)?$/.test(kw);
+                list = list.filter(t => {
+                    const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date].filter(Boolean).join(' ').toLowerCase();
+                    if (text.includes(kw)) return true;
+                    if (!isNumeric) return false;
+                    // 搜金额：收入/成本/利润/运费/结算额任一命中即算
+                    return [t.sellPrice, t.buyPrice, t.ownerPrice, t.incomeAmount, t.expenseAmount, t.shippingCost, t.otherCost, t.profit]
+                        .some(v => String(num(v)).indexOf(kw) === 0);
+                });
+            }
             if (dateFrom) list = list.filter(t => t.date && t.date >= dateFrom);
             if (dateTo) list = list.filter(t => t.date && t.date <= dateTo);
             return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -4772,6 +4854,7 @@
                             <div class="cust-name">${escapeHtml(c.name)}</div>
                             <div class="cust-sub">${c.type === 'supplier' ? '供货商' : '客户'}${c.phone ? ' · ' + escapeHtml(c.phone) : ''}</div>
                         </div>
+                        <button class="mini-btn" style="padding:2px 7px;font-size:11px;flex:0 0 auto" title="改名" onclick="event.stopPropagation();renameCustomer('${c.id}')">✏️</button>
                         <div class="cust-bal ${bal > 0 ? 'pos' : (bal < 0 ? 'neg' : 'zero')}">${bal ? (bal > 0 ? '欠 ¥' : '付 ¥') + Math.abs(bal).toFixed(0) : '已清'}</div>
                     </div>`;
                 }).join('');
@@ -4835,6 +4918,28 @@
                         : `<button class="mini-btn ok" onclick="settleDebt('${d.id}')">结清</button>`}
                         <button class="mini-btn danger" onclick="removeDebt('${d.id}')">删</button>
                     </div>`).join('') : '<div class="dv-empty">暂无欠款记录</div>'}</div>`;
+        }
+        function renameCustomer(id) {
+            const c = customers.find(x => String(x.id) === String(id));
+            if (!c) return;
+            openModal('✏️ 修改客户名称', `
+                <div class="form-mini" style="display:block">
+                    <div style="font-size:12px;color:#9d95b8;margin-bottom:6px">改完名字，名下欠款记录会一起跟过来</div>
+                    <input type="text" id="renameInput" value="${escapeHtml(c.name)}" style="width:100%">
+                    <div style="margin-top:12px;text-align:right">
+                        <button class="mini-btn ok" onclick="doRenameCustomer('${c.id}')">保存</button>
+                    </div>
+                </div>`);
+            setTimeout(() => { const el = document.getElementById('renameInput'); if (el) { el.focus(); el.select(); } }, 60);
+        }
+        function doRenameCustomer(id) {
+            const c = customers.find(x => String(x.id) === String(id));
+            const v = (document.getElementById('renameInput').value || '').trim();
+            if (!c) return;
+            if (!v) { showToast('名称不能为空', true); return; }
+            c.name = v;
+            persist(); renderCustomers(); closeModal();
+            showToast('已改名为「' + v + '」');
         }
         function addDebt(customerId) {
             const amount = parseFloat(document.getElementById('debtAmount').value);
@@ -4909,7 +5014,7 @@
                 const days = oldest ? Math.max(0, Math.floor((Date.now() - new Date(oldest.date + 'T00:00:00').getTime()) / 86400000)) : 0;
                 invStats.innerHTML = [
                     ['平均单台成本', '¥' + avg.toFixed(0)],
-                    ['最贵在库', priciest ? '¥' + (priciest.cost || 0).toFixed(0) : '-'],
+                    ['最贵在库', priciest ? '¥' + num(priciest.cost).toFixed(0) : '-'],
                     ['最久在库', days + ' 天'],
                     ['已售占比', inventory.length ? Math.round(sold.length / inventory.length * 100) + '%' : '0%'],
                     ['累计入库', inventory.length + ' 台']
@@ -4921,15 +5026,38 @@
                 <th style="width:12%">状态</th><th style="width:32%">操作</th></tr></thead><tbody>
                 ${inventory.map(i => `<tr>
                     <td title="${escapeHtml([i.brand, i.model, i.storage, i.color].filter(Boolean).join(' '))}">${escapeHtml([i.brand, i.model, i.storage, i.color].filter(Boolean).join(' ') || '-')}</td>
-                    <td>¥${(i.cost || 0).toFixed(0)}</td>
+                    <td>¥${num(i.cost).toFixed(0)}</td>
                     <td style="color:#b8a9d9">${i.date}</td>
                     <td><span class="inv-tag ${i.status === 'sold' ? 'sold' : 'in'}">${i.status === 'sold' ? '已售出' : '在库'}</span></td>
                     <td style="white-space:nowrap">
                         ${i.status === 'sold' ? '<span style="font-size:10px;color:#7d7594">已生成交易</span>'
                         : `<button class="mini-btn ok" onclick="sellFromInventory('${i.id}')">售出记账</button>`}
+                        <button class="mini-btn" onclick="editInvCost('${i.id}')">改成本</button>
                         <button class="mini-btn danger" onclick="removeInventory('${i.id}')">删除</button>
                     </td></tr>`).join('')}
             </tbody></table>`;
+        }
+        function editInvCost(id) {
+            const it = inventory.find(x => String(x.id) === String(id));
+            if (!it) return;
+            const label = [it.brand, it.model, it.storage].filter(Boolean).join(' ') || '这台机器';
+            openModal('💰 修改入库成本', `
+                <div class="form-mini" style="display:block">
+                    <div style="font-size:12px;color:#9d95b8;margin-bottom:6px">${escapeHtml(label)}</div>
+                    <input type="number" id="invCostEdit" step="0.01" value="${num(it.cost)}" style="width:100%">
+                    <div style="margin-top:12px;text-align:right">
+                        <button class="mini-btn ok" onclick="doEditInvCost('${it.id}')">保存</button>
+                    </div>
+                </div>`);
+        }
+        function doEditInvCost(id) {
+            const it = inventory.find(x => String(x.id) === String(id));
+            if (!it) return;
+            const v = parseFloat(document.getElementById('invCostEdit').value);
+            if (!isFinite(v) || v < 0) { showToast('请输入正确的成本', true); return; }
+            it.cost = v;
+            persist(); renderInventory(); closeModal();
+            showToast('成本已更新为 ¥' + v.toFixed(2));
         }
         function sellFromInventory(id) {
             const item = inventory.find(i => String(i.id) === String(id));
