@@ -2529,7 +2529,7 @@
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label>内存容量</label>
+                                <label id="storageLabel">内存容量</label>
                                 <select id="storage" required>
                                     <option value="">选择容量</option>
                                     <option value="128GB">128GB</option>
@@ -3496,11 +3496,33 @@
             '大疆': '如：DJI Mini 4 Pro / Osmo Pocket 3'
         };
         const MODEL_PLACEHOLDER_DEFAULT = '如：iPhone 15 Pro Max';
+        // 容量/机身存储：按品牌切换标签与选项
+        const STORAGE_OPTS_PHONE = ['128GB', '256GB', '512GB', '1TB', '其他'];
+        const STORAGE_OPTS_DRONE = ['无内置存储', '64GB', '128GB', '256GB', '512GB', '1TB', '其他'];
+        function applyBrandStorageMode() {
+            const brandEl = document.getElementById('brand');
+            const sel = document.getElementById('storage');
+            const lab = document.getElementById('storageLabel');
+            if (!brandEl || !sel) return;
+            const isDrone = brandEl.value === '大疆';
+            const opts = isDrone ? STORAGE_OPTS_DRONE : STORAGE_OPTS_PHONE;
+            const head = isDrone ? '选择机身存储' : '选择容量';
+            if (lab) lab.textContent = isDrone ? '机身存储' : '内存容量';
+            const sig = head + '|' + opts.join(',');
+            if (sel.dataset.sig === sig) return;
+            const cur = sel.value;
+            sel.innerHTML = '<option value="">' + head + '</option>' +
+                opts.map(o => '<option value="' + o + '">' + o + '</option>').join('');
+            sel.dataset.sig = sig;
+            sel.value = opts.indexOf(cur) >= 0 ? cur : '';
+        }
         function syncBrandHints() {
             const brandEl = document.getElementById('brand');
             const modelEl = document.getElementById('model');
-            if (!brandEl || !modelEl) return;
-            modelEl.placeholder = BRAND_MODEL_HINTS[brandEl.value] || MODEL_PLACEHOLDER_DEFAULT;
+            if (brandEl && modelEl) {
+                modelEl.placeholder = BRAND_MODEL_HINTS[brandEl.value] || MODEL_PLACEHOLDER_DEFAULT;
+            }
+            applyBrandStorageMode();
         }
 
         // 切换业务类型
@@ -4606,6 +4628,7 @@
                 setSelectValue('tradeType', t.tradeType || 'self');
                 toggleTradeType();
                 setSelectValue('brand', t.brand || '');
+                syncBrandHints();
                 setField('model', t.model || '');
                 setSelectValue('storage', t.storage || '');
                 setField('color', t.color || '');
@@ -5148,7 +5171,7 @@
             pendingInventoryId = item.id;
             setSelectValue('businessType', 'phone'); toggleBusinessType();
             setSelectValue('tradeType', 'self'); toggleTradeType();
-            setSelectValue('brand', item.brand || ''); setField('model', item.model || '');
+            setSelectValue('brand', item.brand || ''); syncBrandHints(); setField('model', item.model || '');
             setSelectValue('storage', item.storage || ''); setField('color', item.color || '');
             setField('buyPrice', item.cost || 0); setField('sellPrice', 0);
             switchView('record');
