@@ -1,32 +1,31 @@
 {
   "name": "好灵通讯记账",
   "short_name": "好灵记账",
-  "description": "手机数码、酒水及其他业务的多功能记账工作台，支持本地备份与数据导入导出",
+  "description": "手机业务及其他业务的多功能记账工作台，支持云端同步",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#7c3aed",
-  "theme_color": "#a855f7",
+  "background_color": "#240b5e",
+  "theme_color": "#7c3aed",
   "orientation": "portrait-primary",
   "scope": "./",
   "lang": "zh-CN",
-  "categories": [
-    "finance",
-    "business",
-    "productivity"
-  ],
+  "categories": ["finance", "business", "productivity"],
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon-16.png?v=25", "sizes": "16x16", "type": "image/png" },
+    { "src": "./icon-32.png?v=25", "sizes": "32x32", "type": "image/png" },
+    { "src": "./icon-48.png?v=25", "sizes": "48x48", "type": "image/png" },
+    { "src": "./icon-72.png?v=25", "sizes": "72x72", "type": "image/png" },
+    { "src": "./icon-96.png?v=25", "sizes": "96x96", "type": "image/png" },
+    { "src": "./icon-120.png?v=25", "sizes": "120x120", "type": "image/png" },
+    { "src": "./icon-128.png?v=25", "sizes": "128x128", "type": "image/png" },
+    { "src": "./icon-144.png?v=25", "sizes": "144x144", "type": "image/png" },
+    { "src": "./icon-152.png?v=25", "sizes": "152x152", "type": "image/png" },
+    { "src": "./icon-167.png?v=25", "sizes": "167x167", "type": "image/png" },
+    { "src": "./icon-180.png?v=25", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-192.png?v=25", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-256.png?v=25", "sizes": "256x256", "type": "image/png" },
+    { "src": "./icon-384.png?v=25", "sizes": "384x384", "type": "image/png" },
+    { "src": "./icon-512.png?v=25", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
-  "apple-touch-icon": "./icon-180.png"
+  "apple-touch-icon": "./icon-180.png?v=25"
 }
