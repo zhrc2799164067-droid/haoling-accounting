@@ -1687,10 +1687,9 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        /* 单行列：日期/类型/金额/利润/备注/操作 超长省略 */
-        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1),
+        /* 单行列：勾选/日期/类型/金额/利润/备注 超长省略（详情列除外） */
         #tradeTable th:nth-child(2), #tradeTable td:nth-child(2),
-        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4),
+        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3),
         #tradeTable th:nth-child(5), #tradeTable td:nth-child(5),
         #tradeTable th:nth-child(6), #tradeTable td:nth-child(6),
         #tradeTable th:nth-child(7), #tradeTable td:nth-child(7),
@@ -1698,19 +1697,21 @@
             white-space: nowrap;
         }
         /* 详情列允许两行 */
-        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) {
+        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) {
             white-space: normal;
             word-break: break-all;
         }
-        /* 列宽分配 */
-        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1) { width: 9%; }
-        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 11%; }
-        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 25%; }
-        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 11%; }
+        /* 列宽分配（共 9 列：勾选 + 日期/类型/详情/收入/支出/利润/备注/操作） */
+        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 8%; }
+        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 8%; }
+        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 21%; }
         #tradeTable th:nth-child(5), #tradeTable td:nth-child(5) { width: 11%; }
         #tradeTable th:nth-child(6), #tradeTable td:nth-child(6) { width: 11%; }
-        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 10%; }
+        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 11%; }
         #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 12%; }
+        /* 操作列必须有明确宽度，否则固定布局下表头会把它挤成 0 宽，按钮被 overflow:hidden 裁掉 */
+        #tradeTable th:nth-child(9), #tradeTable td:nth-child(9) { width: 18%; }
+        #tradeTable td:nth-child(9) .mini-btn { padding: 5px 8px; font-size: 11px; }
         /* 表头：渐变底 + 底部发光 */
         #tradeTable thead th {
             background: linear-gradient(180deg, rgba(168,85,247,0.18), rgba(255,255,255,0.04));
@@ -1731,9 +1732,9 @@
         /* 日期更清爽 */
         #tradeTable .date-cell { color: #b8a9d9; font-weight: 500; }
         /* 详情列品牌名高亮 */
-        #tradeTable td:nth-child(3) strong { color: #e8dfff; }
+        #tradeTable td:nth-child(4) strong { color: #e8dfff; }
         /* 利润列更醒目 */
-        #tradeTable td:nth-child(6) { font-size: 15px; letter-spacing: 0.3px; }
+        #tradeTable td:nth-child(7) { font-size: 15px; letter-spacing: 0.3px; }
         /* 删除按钮精致化 */
         #tradeTable .delete-btn {
             padding: 5px 10px;
@@ -1747,7 +1748,7 @@
         }
         @media (max-width: 700px) {
             #tradeTable th, #tradeTable td { padding: 9px 6px; font-size: 11px; }
-            #tradeTable td:nth-child(6) { font-size: 13px; }
+            #tradeTable td:nth-child(7) { font-size: 13px; }
         }
 
 
@@ -2250,7 +2251,7 @@
         .mini-btn.ok:hover { background: rgba(46,204,113,0.3); color: #fff; }
 
         /* 低利润预警 */
-        #tradeTable tbody tr.low-margin td:nth-child(6) { color: #f1c40f; }
+        #tradeTable tbody tr.low-margin td:nth-child(7) { color: #f1c40f; }
         .low-flag { font-size: 9px; margin-right: 2px; }
 
         /* 凭证 */
