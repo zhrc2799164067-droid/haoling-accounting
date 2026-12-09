@@ -1344,6 +1344,113 @@
             .search-box { max-width: none; margin-left: 0; }
         }
 
+
+        /* ===== 股东分红页炫酷升级 ===== */
+        .dividend-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .dividend-trend-card { margin-bottom: 16px; }
+        .dv-panel { padding: 20px 22px !important; }
+        .dv-panel::after {
+            content: '';
+            position: absolute;
+            top: -70px; right: -40px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(155,89,182,0.2), transparent 70%);
+            pointer-events: none;
+        }
+        .dv-list { display: flex; flex-direction: column; gap: 10px; overflow-x: hidden; }
+        .dv-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-left: 3px solid #9b59b6;
+            border-radius: 12px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .dv-item:hover {
+            background: rgba(155,89,182,0.1);
+            transform: translateX(4px);
+            box-shadow: 0 8px 24px rgba(155,89,182,0.2);
+        }
+        .dv-date-badge {
+            flex-shrink: 0;
+            width: 58px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(155,89,182,0.28), rgba(230,126,34,0.16));
+            border: 1px solid rgba(155,89,182,0.32);
+            border-radius: 10px;
+            padding: 6px 0;
+        }
+        .dv-day {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            color: #f39c12;
+            text-shadow: 0 0 12px rgba(243,156,18,0.5);
+            line-height: 1.1;
+        }
+        .dv-mon { display: block; font-size: 9px; color: #999; }
+        .dv-main { flex: 1; min-width: 0; }
+        .dv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .dv-head-title { font-size: 13px; color: #ddd; font-weight: 600; }
+        .dv-count {
+            font-size: 11px;
+            color: #888;
+            background: rgba(255,255,255,0.06);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .dv-metas { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: #888; margin-bottom: 8px; }
+        .dv-meta b { font-variant-numeric: tabular-nums; font-size: 13px; margin-left: 3px; }
+        .dv-meta.phone b { color: #2ecc71; }
+        .dv-meta.other b { color: #e67e22; }
+        .dv-track { height: 5px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; }
+        .dv-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #9b59b6, #e67e22, #f39c12);
+            background-size: 200% 100%;
+            box-shadow: 0 0 10px rgba(155,89,182,0.5);
+            transition: width 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: goalFlow 3s linear infinite;
+        }
+        .dv-amount { flex-shrink: 0; text-align: right; min-width: 104px; }
+        .dv-amount-label { display: block; font-size: 10px; color: #888; margin-bottom: 2px; }
+        .dv-amount strong {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e67e22;
+            text-shadow: 0 0 16px rgba(230,126,34,0.5);
+            font-variant-numeric: tabular-nums;
+        }
+        .dv-rule {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: rgba(155,89,182,0.07);
+            border: 1px solid rgba(155,89,182,0.2);
+            border-radius: 12px;
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.9;
+        }
+        .dv-rule b { color: #d8b4fe; }
+        @media (max-width: 900px) {
+            .dividend-summary { grid-template-columns: repeat(2, 1fr); }
+            .dv-item { flex-wrap: wrap; }
+            .dv-amount { width: 100%; text-align: left; padding-left: 72px; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -1800,18 +1907,50 @@
             </div>
 
             <div class="view" id="view-dividend" style="display:none">
-        <!-- 分红明细面板 -->
-        <div class="dividend-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; position: relative;">
-            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12); border-radius: 16px 16px 0 0;"></div>
-            <h2 style="font-size: 18px; margin-bottom: 14px; color: #e67e22; text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);">
-                📊 股东分红明细
-                <span style="color: #888; font-size: 14px; font-weight: normal; margin-left: 10px;">按日期统计每日分红</span>
-            </h2>
-            <div id="dividendList" style="max-height: 300px; overflow-y: auto;">
-                <div style="text-align: center; color: #666; padding: 20px;">暂无交易记录</div>
-            </div>
-        </div>
-        
+                <!-- 分红统计概览 -->
+                <div class="dividend-summary">
+                    <div class="summary-chip" style="--chip-color:#9b59b6">
+                        <div class="chip-label">💰 股东分红总额</div>
+                        <div class="chip-value" id="dvTotal">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#2ecc71">
+                        <div class="chip-label">📅 本月分红</div>
+                        <div class="chip-value" id="dvThisMonth">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#3498db">
+                        <div class="chip-label">🗓️ 分红天数</div>
+                        <div class="chip-value" id="dvDays">0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#f39c12">
+                        <div class="chip-label">📊 日均分红</div>
+                        <div class="chip-value" id="dvAvg">¥0</div>
+                    </div>
+                </div>
+
+                <!-- 分红趋势图 -->
+                <div class="chart-card dividend-trend-card">
+                    <h3>📈 每日分红趋势</h3>
+                    <div class="chart-sub">最近有交易日期的分红金额 · 利润 × 50%</div>
+                    <div class="bar-chart" id="dividendTrend"></div>
+                </div>
+
+                <!-- 分红明细面板 -->
+                <div class="dividend-panel dv-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; position: relative;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12, #9b59b6); border-radius: 16px 16px 0 0;"></div>
+                    <h2 style="font-size: 18px; margin-bottom: 16px; color: #e67e22; text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);">
+                        📊 股东分红明细
+                        <span style="color: #888; font-size: 13px; font-weight: normal; margin-left: 10px;">按日期汇总 · 每日利润 × 50%</span>
+                    </h2>
+                    <div id="dividendList" class="dv-list">
+                        <div style="text-align: center; color: #666; padding: 30px;">暂无交易记录</div>
+                    </div>
+                </div>
+
+                <!-- 分红规则说明 -->
+                <div class="dv-rule">
+                    💡 <b>分红规则</b>：每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总展示。<br>
+                    本页面仅做分红金额统计，不记录发放状态；如需核对明细，可前往「交易明细」查看每一笔利润构成。
+                </div>
 
             </div>
 
@@ -2522,12 +2661,17 @@
         // 更新分红明细列表
         function updateDividendList() {
             const dividendList = document.getElementById('dividendList');
-            
+            if (!dividendList) return;
+
             if (trades.length === 0) {
                 dividendList.innerHTML = '<div style="text-align: center; color: #666; padding: 30px;">暂无交易记录</div>';
+                const emptyIds = ['dvTotal','dvThisMonth','dvDays','dvAvg'];
+                emptyIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = (id === 'dvDays' ? '0' : '¥0'); });
+                const trendEmpty = document.getElementById('dividendTrend');
+                if (trendEmpty) trendEmpty.innerHTML = '';
                 return;
             }
-            
+
             // 按日期分组统计
             const dailyStats = {};
             trades.forEach(trade => {
@@ -2542,44 +2686,81 @@
                 }
                 dailyStats[trade.date].count += 1;
                 dailyStats[trade.date].profit += trade.profit;
-                
                 if (trade.businessType === 'phone') {
                     dailyStats[trade.date].phoneProfit += trade.profit;
                 } else {
                     dailyStats[trade.date].otherProfit += trade.profit;
                 }
             });
-            
-            // 计算每天分红
+
             Object.keys(dailyStats).forEach(date => {
                 dailyStats[date].dividend = dailyStats[date].profit * 0.5;
             });
-            
-            // 按日期排序（最新在前）
+
             const sortedDates = Object.keys(dailyStats).sort((a, b) => b.localeCompare(a));
-            
-            // 渲染分红明细
+
+            // ---- 顶部统计 ----
+            const totalDividend = sortedDates.reduce((sum, d) => sum + dailyStats[d].dividend, 0);
+            const now = new Date();
+            const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            const monthDividend = sortedDates.filter(d => d.startsWith(ym))
+                .reduce((sum, d) => sum + dailyStats[d].dividend, 0);
+            const days = sortedDates.length;
+            const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setTxt('dvTotal', '¥' + totalDividend.toFixed(2));
+            setTxt('dvThisMonth', '¥' + monthDividend.toFixed(2));
+            setTxt('dvDays', days);
+            setTxt('dvAvg', '¥' + (days ? totalDividend / days : 0).toFixed(2));
+
+            // ---- 分红趋势图（最近 8 个日期，时间从早到晚）----
+            const trendBox = document.getElementById('dividendTrend');
+            if (trendBox) {
+                const trendDates = sortedDates.slice(0, 8).reverse();
+                const maxD = Math.max(...trendDates.map(d => Math.abs(dailyStats[d].dividend)), 1);
+                trendBox.innerHTML = trendDates.map(d => {
+                    const v = dailyStats[d].dividend;
+                    const h = Math.max(4, Math.abs(v) / maxD * 100);
+                    return `<div class="bar-wrap">
+                        <div class="bar-value">¥${v.toFixed(0)}</div>
+                        <div class="bar${v < 0 ? ' negative' : ''}" style="height:${h}%"></div>
+                        <div class="bar-label">${d.slice(5)}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            // ---- 分红明细卡片 ----
+            const maxDayDiv = Math.max(...sortedDates.map(d => Math.abs(dailyStats[d].dividend)), 1);
             dividendList.innerHTML = sortedDates.map(date => {
                 const stat = dailyStats[date];
-                const profitColor = stat.profit >= 0 ? '#2ecc71' : '#e74c3c';
-                const dividendColor = stat.dividend >= 0 ? '#9b59b6' : '#e74c3c';
-                
-                return `
-                    <div class="dividend-item">
-                        <div class="dividend-date">📅 ${date}</div>
-                        <div class="dividend-detail">
-                            <span>交易: <strong style="color: #3498db;">${stat.count}</strong></span>
-                            <span>手机: <strong style="color: ${stat.phoneProfit >= 0 ? '#2ecc71' : '#e74c3c'};">¥${stat.phoneProfit.toFixed(2)}</strong></span>
-                            <span>其他: <strong style="color: ${stat.otherProfit >= 0 ? '#e67e22' : '#e74c3c'};">¥${stat.otherProfit.toFixed(2)}</strong></span>
-                        </div>
-                        <div class="dividend-amount" style="color: ${dividendColor};">
-                            分红: ¥${stat.dividend.toFixed(2)}
-                        </div>
+                const parts = date.split('-');
+                const mon = parts[0] + '-' + parts[1];
+                const day = parts[2];
+                const w = Math.max(4, Math.abs(stat.dividend) / maxDayDiv * 100);
+                const divColor = stat.dividend >= 0 ? '#e67e22' : '#e74c3c';
+                return `<div class="dv-item">
+                    <div class="dv-date-badge">
+                        <span class="dv-day">${day}</span>
+                        <span class="dv-mon">${mon}</span>
                     </div>
-                `;
+                    <div class="dv-main">
+                        <div class="dv-head">
+                            <span class="dv-head-title">📅 ${date}</span>
+                            <span class="dv-count">交易 ${stat.count} 笔</span>
+                        </div>
+                        <div class="dv-metas">
+                            <span class="dv-meta phone">📱 手机 <b>¥${stat.phoneProfit.toFixed(2)}</b></span>
+                            <span class="dv-meta other">🍷 其他 <b>¥${stat.otherProfit.toFixed(2)}</b></span>
+                        </div>
+                        <div class="dv-track"><div class="dv-fill" style="width:${w}%"></div></div>
+                    </div>
+                    <div class="dv-amount">
+                        <span class="dv-amount-label">当日分红</span>
+                        <strong style="color:${divColor}">¥${stat.dividend.toFixed(2)}</strong>
+                    </div>
+                </div>`;
             }).join('');
         }
-        
+
         // 删除交易
         function deleteTrade(id) {
             if (confirm('确定要删除这条记录吗？')) {
