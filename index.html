@@ -413,6 +413,34 @@
             .data-bar { flex-direction: column; align-items: center; }
             .recent-date { display: none; }
         }
+
+        /* 打印：只输出月报弹窗内容，白底黑字，去掉背景/侧栏/按钮 */
+        @media print {
+            @page { margin: 12mm; }
+            html, body { background: #fff !important; color: #111 !important; animation: none !important; }
+            body::before, .sidebar, .topbar, .backup-banner, .toast { display: none !important; }
+            body.print-modal .app-shell { display: none !important; }
+            body.print-modal .modal-mask {
+                position: static !important; display: block !important; padding: 0 !important;
+                background: none !important; backdrop-filter: none !important;
+            }
+            body.print-modal .modal-card {
+                width: 100% !important; max-width: 100% !important; max-height: none !important;
+                background: #fff !important; color: #111 !important; border: 0 !important;
+                border-radius: 0 !important; box-shadow: none !important; padding: 0 !important;
+            }
+            .modal-close, .mini-btn, .export-btn, .tool-row button, .pager { display: none !important; }
+            #modalTitle, #modalBody { color: #111 !important; }
+            #modalTitle { font-size: 18px !important; }
+            .rep-kpi { background: #f5f5f8 !important; border: 1px solid #ddd !important; }
+            .rep-kpi span { color: #555 !important; }
+            .rep-kpi b { color: #111 !important; }
+            .rep-sub { color: #333 !important; }
+            .rep-row { color: #222 !important; border-bottom: 1px dashed #ccc !important; }
+            .rep-row .rr-val { color: #b45309 !important; }
+            .dv-track { background: #e8e8ee !important; }
+            .dv-empty { color: #666 !important; }
+        }
         
         /* 头部 */
         .header {
@@ -2449,8 +2477,8 @@
                             <button class="quick-tile" data-tone="green" onclick="saveDataToFile()">
                                 <span class="qt-arrow">↗</span>
                                 <span class="qt-icon">💾</span>
-                                <b>本地备份</b>
-                                <i>导出 JSON</i>
+                                <b>完整备份</b>
+                                <i>含凭证图片</i>
                             </button>
                         </div>
                         <div class="qc-foot">
@@ -2540,7 +2568,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>颜色</label>
+                                <label id="colorLabel">颜色</label>
                                 <input type="text" id="color" placeholder="如：银色、黑色" required>
                             </div>
                         </div>
@@ -3001,7 +3029,8 @@
                 📁 本地: <strong>好灵通讯交易数据.json</strong>
                 <span id="dataStatus" style="margin-left: 10px; color: #f39c12;">(未保存)</span>
             </div>
-            <button class="btn btn-save btn-small" onclick="saveDataToFile()">💾 保存本地</button>
+            <button class="btn btn-save btn-small" onclick="saveDataToFile()">💾 完整备份</button>
+            <button class="btn btn-load btn-small" onclick="saveDataLight()">📄 仅数据备份</button>
             <button class="btn btn-load btn-small" onclick="loadDataFromFile()">📂 导入JSON</button>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
         </div>
@@ -3011,11 +3040,14 @@
                 <h3>🔔 备份状态</h3>
                 <p class="set-desc">浏览器缓存可能被清理，建议每周导出一次 JSON 备份。</p>
                 <div class="set-row"><span>上次备份</span><b id="lastBackupText">从未备份</b></div>
+                <div class="set-row" id="preImportRow" style="display:none"><span>导入前快照</span><b><span id="preImportTime">-</span>
+                    <button class="mini-btn" style="margin-left:8px" onclick="restorePreImportSnapshot()">回滚</button></b></div>
                 <div class="set-row"><span>提醒规则</span><b>超过 7 天在概览页提示</b></div>
                 <div class="set-row"><span>备份内容</span><b>交易 / 客户 / 库存 / 分红发放</b></div>
-                <div class="set-row" style="border-bottom:none"><span>凭证图片</span><b style="color:#f7b733">只存本机，不写入 JSON</b></div>
+                <div class="set-row" style="border-bottom:none"><span>凭证图片</span><b style="color:#f7b733">完整备份包含，仅数据备份不含</b></div>
                 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-                    <button class="mini-btn ok" onclick="saveDataToFile()">立即备份 JSON</button>
+                    <button class="mini-btn ok" onclick="saveDataToFile()">完整备份（含凭证）</button>
+                    <button class="mini-btn" onclick="saveDataLight()">仅数据备份</button>
                     <button class="mini-btn" onclick="exportToExcel()">导出 CSV</button>
                     <button class="mini-btn" onclick="openReport()">月度报表</button>
                 </div>
@@ -3519,8 +3551,19 @@
         function syncBrandHints() {
             const brandEl = document.getElementById('brand');
             const modelEl = document.getElementById('model');
+            const colorEl = document.getElementById('color');
+            const colorLab = document.getElementById('colorLabel');
+            const typeEl = document.getElementById('businessType');
+            const isDrone = !!brandEl && brandEl.value === '大疆';
+            const isPhone = !typeEl || typeEl.value === 'phone';
             if (brandEl && modelEl) {
                 modelEl.placeholder = BRAND_MODEL_HINTS[brandEl.value] || MODEL_PLACEHOLDER_DEFAULT;
+            }
+            // 无人机/口袋相机常没有「颜色」概念，改为「颜色 / 版本」且不强制填写
+            if (colorLab) colorLab.textContent = isDrone ? '颜色 / 版本（选填）' : '颜色';
+            if (colorEl) {
+                colorEl.placeholder = isDrone ? '如：标准版、畅飞套装' : '如：银色、黑色';
+                if (isPhone) colorEl.required = !isDrone;
             }
             applyBrandStorageMode();
         }
@@ -3559,6 +3602,7 @@
                     if (el) el.required = false;
                 });
             }
+            syncBrandHints();
             calculatePreview();
         }
         
@@ -4282,17 +4326,22 @@
         }
         
         // 保存数据到文件（支持自动保存）
-        async function saveDataToFile() {
+        // options.withPhotos=false → 轻量备份（不含凭证图片，文件小、手机好传）
+        // options.forceDownload=true → 不复用文件句柄、直接下载（轻量备份专用，避免覆盖完整备份文件）
+        async function saveDataToFile(options) {
+            const withPhotos = !(options && options.withPhotos === false);
+            const forceDownload = !!(options && options.forceDownload);
             if (trades.length === 0 && customers.length === 0 && inventory.length === 0) {
                 showToast('暂无数据可保存！', true);
                 return;
             }
 
-            const photos = await collectPhotos();
+            const photos = withPhotos ? await collectPhotos() : {};
             const photoCount = Object.keys(photos).length;
             const dataStr = JSON.stringify({
                 version: '4.1',
                 exportDate: new Date().toISOString(),
+                withPhotos: withPhotos,
                 photos: photos,
                 trades: trades,
                 trash: trash,
@@ -4305,7 +4354,7 @@
             }, null, 2);
             
             // 尝试使用 File System Access API（支持自动保存）
-            if ('showSaveFilePicker' in window && fileHandle) {
+            if (!forceDownload && 'showSaveFilePicker' in window && fileHandle) {
                 // 已有文件句柄，直接写入
                 try {
                     const writable = await fileHandle.createWritable();
@@ -4323,7 +4372,7 @@
             }
             
             // 首次保存或浏览器不支持，使用 File System Access API 选择位置
-            if ('showSaveFilePicker' in window) {
+            if (!forceDownload && 'showSaveFilePicker' in window) {
                 try {
                     fileHandle = await window.showSaveFilePicker({
                         suggestedName: DEFAULT_FILENAME,
@@ -4354,12 +4403,86 @@
             const blob = new Blob([dataStr], { type: 'application/json' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = DEFAULT_FILENAME;
+            link.download = withPhotos
+                ? DEFAULT_FILENAME
+                : '好灵通讯交易数据_仅数据_' + toDateStr(new Date()) + '.json';
             link.click();
             
             updateSaveStatus(true);
             markBackup();
-            showToast('数据已下载保存' + (photoCount ? '（含 ' + photoCount + ' 张凭证）' : '') + '！');
+            showToast((withPhotos
+                ? '完整备份已下载' + (photoCount ? '（含 ' + photoCount + ' 张凭证）' : '（当前没有凭证图片）')
+                : '仅数据备份已下载（不含凭证图片）') + '！');
+        }
+
+        // 轻量备份：不含凭证图片，文件小、手机易保存/发送
+        function saveDataLight() {
+            return saveDataToFile({ withPhotos: false, forceDownload: true });
+        }
+
+        // ===== 导入前快照：导入会覆盖现有数据，先留一份可回滚的副本 =====
+        function savePreImportSnapshot() {
+            try {
+                localStorage.setItem('haolingPreImport', JSON.stringify({
+                    ts: Date.now(),
+                    trades: trades, trash: trash, customers: customers, debts: debts,
+                    inventory: inventory, payouts: payouts, templates: templates
+                }));
+                return true;
+            } catch (e) {
+                console.error('导入前快照写入失败', e);
+                return false;
+            }
+        }
+        function confirmImport(data) {
+            const n = Array.isArray(data.trades) ? data.trades.length : 0;
+            const parts = ['这个文件有 ' + n + ' 笔交易'];
+            if (Array.isArray(data.customers) && data.customers.length) parts.push(data.customers.length + ' 个客户');
+            if (Array.isArray(data.inventory) && data.inventory.length) parts.push(data.inventory.length + ' 台库存');
+            if (Array.isArray(data.debts) && data.debts.length) parts.push(data.debts.length + ' 条欠款');
+            const ok = confirm(
+                parts.join('、') + '。\n\n'
+                + '导入会用文件里的数据覆盖当前的 ' + trades.length + ' 笔交易及客户 / 库存 / 分红发放数据，且无法撤销。\n'
+                + '（系统会先留存「导入前快照」，导入后可在「数据管理」一键回滚。）\n\n确定继续吗？'
+            );
+            if (!ok) return false;
+            if (!savePreImportSnapshot()) {
+                showToast('导入前快照保存失败（本地空间不足），建议先导出备份', true);
+                return confirm('快照没能保存。仍要继续覆盖当前数据吗？');
+            }
+            refreshPreImportRow();
+            return true;
+        }
+        function refreshPreImportRow() {
+            const row = document.getElementById('preImportRow');
+            const txt = document.getElementById('preImportTime');
+            if (!row) return;
+            let s = null;
+            try { s = JSON.parse(localStorage.getItem('haolingPreImport') || 'null'); } catch (e) {}
+            if (s && s.ts) {
+                row.style.display = 'flex';
+                if (txt) txt.textContent = new Date(s.ts).toLocaleString('zh-CN') + ' · ' + (Array.isArray(s.trades) ? s.trades.length : 0) + ' 笔';
+            } else {
+                row.style.display = 'none';
+            }
+        }
+        function restorePreImportSnapshot() {
+            let s = null;
+            try { s = JSON.parse(localStorage.getItem('haolingPreImport') || 'null'); } catch (e) {}
+            if (!s || !Array.isArray(s.trades)) { showToast('没有可回滚的导入前快照', true); return; }
+            if (!confirm('将把数据回滚到「' + new Date(s.ts).toLocaleString('zh-CN') + '」导入前的状态（' + s.trades.length + ' 笔交易），当前数据会被替换。确定吗？')) return;
+            trades = normalizeTrades(s.trades);
+            trash = Array.isArray(s.trash) ? s.trash : [];
+            customers = Array.isArray(s.customers) ? s.customers : [];
+            debts = Array.isArray(s.debts) ? s.debts : [];
+            inventory = Array.isArray(s.inventory) ? s.inventory : [];
+            payouts = (s.payouts && typeof s.payouts === 'object') ? s.payouts : {};
+            templates = Array.isArray(s.templates) ? s.templates : [];
+            persist();
+            renderTrades(); updateStats(); updateDividendList();
+            renderCustomers(); renderInventory(); renderTrash();
+            renderRecordSummary(); updateSaveStatus(false);
+            showToast('已回滚到导入前数据（' + trades.length + ' 笔交易）');
         }
         
         // 导入数据（支持自动保存）
@@ -4379,6 +4502,7 @@
                     
                     const data = JSON.parse(text);
                     if (data.trades && Array.isArray(data.trades)) {
+                        if (!confirmImport(data)) { showToast('已取消导入，原数据未改动'); return; }
                         // 数据兼容性处理：补业务类型 + 金额/成本/利润字段统一转数字
                         trades = normalizeTrades(data.trades);
                         fileHandle = handle; // 保存文件句柄，以便后续自动保存
@@ -4415,6 +4539,7 @@
                 try {
                     const data = JSON.parse(e.target.result);
                     if (data.trades && Array.isArray(data.trades)) {
+                        if (!confirmImport(data)) { showToast('已取消导入，原数据未改动'); return; }
                         // 数据兼容性处理：补业务类型 + 金额/成本/利润字段统一转数字
                         trades = normalizeTrades(data.trades);
                         localStorage.setItem('haolingTrades', JSON.stringify(trades));
@@ -4456,7 +4581,7 @@
                 if (t.businessType === 'phone') {
                     const typeLabel = t.tradeType === 'self' ? '数码-自己买卖' : '数码-代卖服务';
                     businessType = typeLabel;
-                    detail = `${t.brand} ${t.model} ${t.storage} ${t.color}`;
+                    detail = [t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ');
                     income = num(t.sellPrice);
                     expense = t.tradeType === 'self' ? num(t.buyPrice) : num(t.ownerPrice);
                     shippingCost = num(t.shippingCost);
@@ -5211,7 +5336,7 @@
                 <div class="tool-row" style="margin-top:0">
                     <input type="month" class="date-input" id="reportMonth" value="${reportMonth}" onchange="reportMonth=this.value;renderReport()">
                     <button class="mini-btn ok" onclick="exportMonthCsv()">导出该月 CSV</button>
-                    <button class="mini-btn" onclick="window.print()">打印</button>
+                    <button class="mini-btn" onclick="printReport()">打印</button>
                     <span class="tool-spacer"></span>
                     <span style="font-size:11px;color:#8f87a6">共 ${days} 个营业日</span>
                 </div>
@@ -5242,6 +5367,19 @@
         function exportMonthCsv() {
             const list = trades.filter(t => t.date && t.date.startsWith(reportMonth));
             exportToExcel(list);
+        }
+        // 只打印月报弹窗（配合 @media print 里的 body.print-modal）
+        function printReport() {
+            document.body.classList.add('print-modal');
+            const done = function () {
+                document.body.classList.remove('print-modal');
+                window.removeEventListener('afterprint', done);
+            };
+            window.addEventListener('afterprint', done);
+            setTimeout(function () {
+                window.print();
+                setTimeout(done, 1500);
+            }, 80);
         }
 
         /* ---------- 设置 / 主题 / 密码 ---------- */
@@ -5289,6 +5427,7 @@
                 bar.style.background = mb > 4 ? 'linear-gradient(90deg,#e67e22,#e74c3c)' : '';
                 stxt.textContent = mb.toFixed(2) + ' MB / 5 MB';
             }
+            refreshPreImportRow();
         }
         function editGoal() {
             switchView('data');
