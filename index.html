@@ -1454,6 +1454,8 @@
 
         /* ===== 交易表格炫酷升级 v2：消除横向滚动条 + 视觉增强 ===== */
         #view-records .table-container {
+            max-height: none;
+            overflow-y: visible;
             overflow-x: hidden;
             border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.08);
@@ -1484,14 +1486,14 @@
             word-break: break-all;
         }
         /* 列宽分配 */
-        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1) { width: 10%; }
-        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 12%; }
-        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 26%; }
+        #tradeTable th:nth-child(1), #tradeTable td:nth-child(1) { width: 9%; }
+        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 11%; }
+        #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 25%; }
         #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 11%; }
         #tradeTable th:nth-child(5), #tradeTable td:nth-child(5) { width: 11%; }
-        #tradeTable th:nth-child(6), #tradeTable td:nth-child(6) { width: 12%; }
-        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 12%; }
-        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 6%; }
+        #tradeTable th:nth-child(6), #tradeTable td:nth-child(6) { width: 11%; }
+        #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 10%; }
+        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 12%; }
         /* 表头：渐变底 + 底部发光 */
         #tradeTable thead th {
             background: linear-gradient(180deg, rgba(168,85,247,0.18), rgba(255,255,255,0.04));
@@ -1897,6 +1899,268 @@
             .dv-bottom-grid { grid-template-columns: minmax(0, 1fr); }
         }
 
+
+        /* ===== v19 新增：强调色 / 提醒条 / 工具条 / 弹窗 / 锁屏 / 客户 / 库存 / 设置 ===== */
+        :root { --ac: #a855f7; --ac-rgb: 168,85,247; --ac-soft: #d8b4fe; }
+        html[data-accent="blue"]  { --ac: #3b82f6; --ac-rgb: 59,130,246;  --ac-soft: #93c5fd; }
+        html[data-accent="green"] { --ac: #2ecc71; --ac-rgb: 46,204,113;  --ac-soft: #86efac; }
+        html[data-accent="gold"]  { --ac: #f39c12; --ac-rgb: 243,156,18;  --ac-soft: #fcd34d; }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(var(--ac-rgb),0.26), rgba(var(--ac-rgb),0.05));
+            box-shadow: inset 0 0 0 1px rgba(var(--ac-rgb),0.32), 0 8px 20px rgba(var(--ac-rgb),0.18);
+            color: #fff;
+        }
+        .page-title {
+            background: linear-gradient(90deg, #fff 8%, var(--ac-soft) 52%, #f39c12 92%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .btn-primary { background: linear-gradient(90deg, var(--ac), #7c3aed) !important; }
+
+        /* 顶部备份提醒 */
+        .backup-banner {
+            display: flex; align-items: center; gap: 10px;
+            padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 12px; color: #efdfc6;
+            background: linear-gradient(90deg, rgba(243,156,18,0.16), rgba(155,89,182,0.1));
+            border: 1px solid rgba(243,156,18,0.32);
+            box-shadow: 0 0 22px rgba(243,156,18,0.1);
+        }
+        .backup-banner b { color: #f7b733; }
+        .bb-btn {
+            margin-left: auto; font-family: inherit; font-size: 11px; font-weight: 600;
+            padding: 6px 13px; border-radius: 20px; cursor: pointer; border: none; color: #1b1526;
+            background: linear-gradient(135deg, #ffd479, #f39c12);
+            box-shadow: 0 4px 14px rgba(243,156,18,0.35);
+        }
+        .bb-close { background: none; border: none; color: #9c93b3; cursor: pointer; font-size: 13px; font-family: inherit; }
+
+        /* 工具条 */
+        .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px; }
+        .tool-spacer { flex: 1; min-width: 8px; }
+        .date-input, .mini-select {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+            color: #e8e2f5; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-family: inherit;
+        }
+        .date-input:focus, .mini-select:focus {
+            outline: none; border-color: rgba(var(--ac-rgb),0.55); box-shadow: 0 0 10px rgba(var(--ac-rgb),0.2);
+        }
+        .chip-btn {
+            font-family: inherit; font-size: 11px; padding: 6px 11px; border-radius: 20px; cursor: pointer;
+            color: #b9adda; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.2s;
+        }
+        .chip-btn:hover { color: #fff; background: rgba(var(--ac-rgb),0.18); border-color: rgba(var(--ac-rgb),0.4); }
+        .chip-btn.active { color: #fff; background: rgba(var(--ac-rgb),0.24); border-color: rgba(var(--ac-rgb),0.5); box-shadow: 0 0 12px rgba(var(--ac-rgb),0.25); }
+
+        /* 分页 */
+        .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 4px 2px; font-size: 11.5px; color: #8f87a6; }
+        .pager b { color: #fff; font-variant-numeric: tabular-nums; }
+        .pager button {
+            font-family: inherit; font-size: 11.5px; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+            color: #cfc6e6; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .pager button:hover:not(:disabled) { background: rgba(var(--ac-rgb),0.2); color: #fff; }
+        .pager button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* 表格内小按钮 */
+        .mini-btn {
+            font-family: inherit; font-size: 10.5px; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #cfc6e6;
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .mini-btn:hover { background: rgba(var(--ac-rgb),0.22); border-color: rgba(var(--ac-rgb),0.45); color: #fff; }
+        .mini-btn.danger { border-color: rgba(231,76,60,0.3); background: rgba(231,76,60,0.12); color: #ff9b90; }
+        .mini-btn.danger:hover { background: rgba(231,76,60,0.3); color: #fff; }
+        .mini-btn.ok { border-color: rgba(46,204,113,0.3); background: rgba(46,204,113,0.12); color: #7ff0a8; }
+        .mini-btn.ok:hover { background: rgba(46,204,113,0.3); color: #fff; }
+
+        /* 低利润预警 */
+        #tradeTable tbody tr.low-margin td:nth-child(6) { color: #f1c40f; }
+        .low-flag { font-size: 9px; margin-right: 2px; }
+
+        /* 凭证 */
+        .photo-badge {
+            display: inline-flex; align-items: center; gap: 3px; margin-left: 6px;
+            font-size: 9.5px; padding: 1px 6px; border-radius: 8px; cursor: pointer;
+            background: rgba(52,152,219,0.16); border: 1px solid rgba(52,152,219,0.3); color: #8fd0ff;
+        }
+        .photo-drop {
+            border: 1px dashed rgba(255,255,255,0.18); border-radius: 12px; padding: 12px;
+            text-align: center; font-size: 11.5px; color: #8f87a6; cursor: pointer; transition: all 0.2s;
+        }
+        .photo-drop:hover { border-color: rgba(var(--ac-rgb),0.5); color: #cdbcf0; background: rgba(var(--ac-rgb),0.06); }
+        .photo-preview { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); }
+
+        /* 模板 */
+        .tpl-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+        .tpl-chip {
+            display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+            font-size: 11px; padding: 6px 11px; border-radius: 20px; cursor: pointer;
+            background: rgba(52,152,219,0.12); border: 1px solid rgba(52,152,219,0.28); color: #a9d7ff;
+        }
+        .tpl-chip:hover { background: rgba(52,152,219,0.26); color: #fff; }
+        .tpl-chip .tpl-x { color: #7ea9c9; font-size: 10px; }
+        .tpl-chip .tpl-x:hover { color: #ff9b90; }
+
+        /* 弹窗 */
+        .modal-mask {
+            position: fixed; inset: 0; z-index: 900; display: none; align-items: center; justify-content: center;
+            padding: 20px; background: rgba(8,6,15,0.72); backdrop-filter: blur(6px);
+        }
+        .modal-mask.show { display: flex; }
+        .modal-card {
+            width: min(760px, 100%); max-height: 86vh; overflow: auto; padding: 20px 22px;
+            background: linear-gradient(160deg, #241d33, #171225);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+        }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .modal-head h3 { font-size: 15px; color: #f3edff; display: flex; align-items: center; gap: 8px; }
+        .modal-close { background: none; border: none; color: #8f87a6; font-size: 17px; cursor: pointer; font-family: inherit; }
+        .modal-close:hover { color: #fff; }
+
+        /* 锁屏 */
+        .lock-screen {
+            position: fixed; inset: 0; z-index: 1000; display: none;
+            flex-direction: column; align-items: center; justify-content: center; gap: 15px;
+            background: radial-gradient(620px 420px at 50% 28%, #2a2140, #0d0a16 72%);
+        }
+        .lock-screen.show { display: flex; }
+        .lock-icon {
+            width: 62px; height: 62px; border-radius: 20px; font-size: 26px;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(150deg, #ffd479, #f39c12 40%, #9b59b6);
+            box-shadow: 0 14px 34px rgba(230,126,34,0.45);
+        }
+        .lock-title { font-size: 14px; color: #f3edff; letter-spacing: 2px; }
+        .lock-input {
+            width: 180px; text-align: center; letter-spacing: 9px; font-size: 19px; padding: 10px;
+            border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+            color: #fff; font-family: inherit;
+        }
+        .lock-input:focus { outline: none; border-color: rgba(var(--ac-rgb),0.6); box-shadow: 0 0 16px rgba(var(--ac-rgb),0.3); }
+        .lock-btn {
+            font-family: inherit; font-size: 13px; font-weight: 600; padding: 9px 28px; border-radius: 22px;
+            border: none; cursor: pointer; color: #1b1526;
+            background: linear-gradient(135deg, #ffd479, #f39c12);
+        }
+        .lock-err { font-size: 11.5px; color: #ff8b80; height: 14px; }
+        .shake { animation: shake 0.35s; }
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+
+        /* 面板 / 设置 */
+        .panel-box {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 16px 18px;
+        }
+        .panel-box h3 { font-size: 13.5px; color: #ece6fa; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+        .set-desc { font-size: 11px; color: #877f9e; line-height: 1.7; }
+        .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: #9c93b3; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+        .set-row b { color: #e9e2f8; font-weight: 600; }
+        .set-label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #8f87a6; }
+        .settle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+        .accent-row { display: flex; gap: 10px; margin: 6px 0 8px; }
+        .accent-dot {
+            width: 30px; height: 30px; border-radius: 10px; cursor: pointer;
+            border: 2px solid transparent; transition: all 0.2s;
+        }
+        .accent-dot[data-accent="violet"] { background: linear-gradient(135deg, #c084fc, #7c3aed); }
+        .accent-dot[data-accent="blue"]   { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+        .accent-dot[data-accent="green"]  { background: linear-gradient(135deg, #4ade80, #16a34a); }
+        .accent-dot[data-accent="gold"]   { background: linear-gradient(135deg, #fcd34d, #d97706); }
+        .accent-dot.active { border-color: #fff; box-shadow: 0 0 14px rgba(255,255,255,0.45); }
+        .trash-count { font-size: 10px; color: #d8b4fe; background: rgba(168,85,247,0.16); padding: 1px 8px; border-radius: 10px; }
+        .trash-list { display: flex; flex-direction: column; gap: 8px; }
+        .trash-row { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); font-size: 11.5px; color: #c9c0de; }
+        .trash-row .tr-main { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .danger-zone { border-color: rgba(231,76,60,0.24); background: rgba(231,76,60,0.05); }
+        .data-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .data-stats .ds-item { padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); }
+        .data-stats .ds-item span { font-size: 10px; color: #8f87a6; }
+        .data-stats .ds-item b { display: block; margin-top: 3px; font-size: 16px; color: #f2ecff; font-variant-numeric: tabular-nums; }
+        .data-usage { display: flex; align-items: center; gap: 10px; font-size: 11px; color: #8f87a6; }
+        .data-usage b { color: #e9e2f8; font-variant-numeric: tabular-nums; }
+        @media (max-width: 1100px) { .data-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        /* 客户账本 */
+        .cust-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
+        .cust-grid .panel-box { min-height: 430px; }
+        .cust-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; min-height: 250px; }
+        .cust-item { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 11px; cursor: pointer; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); transition: all 0.2s; }
+        .cust-item:hover { background: rgba(255,255,255,0.07); transform: translateX(3px); }
+        .cust-item.active { border-color: rgba(var(--ac-rgb),0.5); background: rgba(var(--ac-rgb),0.14); }
+        .cust-avatar { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; background: linear-gradient(135deg, rgba(var(--ac-rgb),0.4), rgba(243,156,18,0.25)); border: 1px solid rgba(255,255,255,0.12); }
+        .cust-name { font-size: 12.5px; color: #ede7fb; }
+        .cust-sub { font-size: 10px; color: #8f87a6; margin-top: 2px; }
+        .cust-bal { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+        .cust-bal.pos { color: #ff9b8f; }
+        .cust-bal.neg { color: #f7b733; }
+        .cust-bal.zero { color: #7d7594; }
+        .form-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .form-mini input, .form-mini select, .form-mini textarea {
+            width: 100%; padding: 8px 10px; border-radius: 9px; font-size: 11.5px; font-family: inherit;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #f0eaff;
+        }
+        .form-mini input::placeholder { color: #6f6889; }
+        .form-mini input:focus, .form-mini select:focus, .form-mini textarea:focus {
+            outline: none; border-color: rgba(var(--ac-rgb),0.55); box-shadow: 0 0 10px rgba(var(--ac-rgb),0.18);
+        }
+        .debt-row { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px dashed rgba(255,255,255,0.07); font-size: 11.5px; color: #c9c0de; }
+        .debt-row:last-child { border-bottom: none; }
+        .debt-row .dr-date { color: #8f87a6; font-variant-numeric: tabular-nums; }
+        .debt-row .dr-amt { margin-left: auto; font-variant-numeric: tabular-nums; color: #ff9b8f; }
+        .debt-row.settled { opacity: 0.42; }
+        .debt-all { display: flex; flex-direction: column; }
+        .debt-all .debt-row { display: flex; align-items: center; gap: 10px; }
+        .debt-all .da-name { width: 110px; color: #cdbcf0; }
+        .debt-all .da-note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9c93b3; }
+        .debt-all .da-status { width: 52px; text-align: right; font-size: 10px; }
+        .debt-dir { font-size: 9.5px; padding: 1px 7px; border-radius: 8px; }
+        .debt-dir.in { background: rgba(231,76,60,0.16); border: 1px solid rgba(231,76,60,0.3); color: #ff9b90; }
+        .debt-dir.out { background: rgba(243,156,18,0.16); border: 1px solid rgba(243,156,18,0.3); color: #f7b733; }
+
+        /* 库存 */
+        #invTable { width: 100%; table-layout: fixed; }
+        #invTable th, #invTable td { padding: 10px 8px; font-size: 11.5px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #invTable th { color: #b9adda; font-weight: 600; font-size: 11px; letter-spacing: 0.3px; }
+        #invTable tbody tr:hover { background: rgba(var(--ac-rgb),0.08); }
+        .inv-tag { font-size: 9.5px; padding: 1px 7px; border-radius: 8px; }
+        .inv-tag.in { background: rgba(52,152,219,0.16); border: 1px solid rgba(52,152,219,0.3); color: #8fd0ff; }
+        .inv-tag.sold { background: rgba(46,204,113,0.16); border: 1px solid rgba(46,204,113,0.3); color: #7ff0a8; }
+
+        /* 分红发放 */
+        .payout-btn {
+            margin-top: 5px; font-family: inherit; font-size: 9.5px; padding: 3px 9px; border-radius: 20px; cursor: pointer;
+            border: 1px dashed rgba(243,156,18,0.45); background: rgba(243,156,18,0.1); color: #f7b733;
+        }
+        .payout-btn.paid { border: 1px solid rgba(46,204,113,0.4); background: rgba(46,204,113,0.12); color: #7ff0a8; }
+        .payout-btn:hover { filter: brightness(1.25); }
+
+        .dividend-summary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        @media (max-width: 1100px) { .dividend-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+        /* 月报 */
+        .rep-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .rep-kpi { padding: 11px 13px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+        .rep-kpi span { font-size: 10px; color: #8f87a6; letter-spacing: 0.5px; }
+        .rep-kpi b { display: block; font-size: 17px; margin-top: 3px; color: #f2ecff; font-variant-numeric: tabular-nums; }
+        .rep-row { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 11.5px; color: #c9c0de; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+        .rep-row .rr-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rep-row .rr-val { color: #f7b733; font-variant-numeric: tabular-nums; }
+        .rep-sub { font-size: 12px; color: #d8b4fe; margin: 14px 0 6px; letter-spacing: 0.5px; }
+
+        /* toast 带操作按钮 */
+        .toast .toast-act {
+            margin-left: 12px; font-family: inherit; font-size: 11.5px; font-weight: 600;
+            padding: 3px 10px; border-radius: 14px; cursor: pointer;
+            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff;
+        }
+        @media (max-width: 1100px) {
+            .cust-grid { grid-template-columns: minmax(0, 1fr); }
+            .settle-grid { grid-template-columns: minmax(0, 1fr); }
+            .rep-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -1938,6 +2202,8 @@
                 <button class="nav-item" data-view="record" onclick="switchView('record')"><span class="nav-icon">➕</span><span>记一笔</span></button>
                 <button class="nav-item" data-view="records" onclick="switchView('records')"><span class="nav-icon">📋</span><span>交易明细</span><span class="nav-badge" id="navRecordCount">0</span></button>
                 <button class="nav-item" data-view="dividend" onclick="switchView('dividend')"><span class="nav-icon">🤝</span><span>股东分红</span></button>
+                <button class="nav-item" data-view="customers" onclick="switchView('customers')"><span class="nav-icon">👥</span><span>客户账本</span></button>
+                <button class="nav-item" data-view="inventory" onclick="switchView('inventory')"><span class="nav-icon">🏷️</span><span>库存台账</span></button>
                 <button class="nav-item" data-view="data" onclick="switchView('data')"><span class="nav-icon">💾</span><span>数据管理</span></button>
             </nav>
             <div class="sidebar-footer">
@@ -1959,6 +2225,12 @@
             </header>
 
             <div class="view" id="view-dashboard">
+        <div class="backup-banner" id="backupBanner" style="display:none">
+            <span>🔔</span>
+            <div id="backupBannerText">数据已有一段时间没有备份，建议立即导出一次，防止手机丢失或清理缓存导致数据丢失。</div>
+            <button class="bb-btn" onclick="saveDataToFile()">立即备份</button>
+            <button class="bb-close" onclick="dismissBackupBanner()">✕</button>
+        </div>
         <!-- 统计面板 -->
         <div class="stats-panel">
             <div class="stat-card profit">
@@ -2023,7 +2295,7 @@
                             <div class="legend" id="profitLegend"></div>
                         </div>
                         <div class="goal-row">
-                            <div class="goal-head"><span>本月目标 ¥10,000</span><strong id="goalPct">0%</strong></div>
+                            <div class="goal-head"><span id="goalLabel">本月目标 ¥10,000</span><strong id="goalPct">0%</strong></div>
                             <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
                         </div>
                     </div>
@@ -2093,7 +2365,8 @@
             <div class="view" id="view-record" style="display:none">
             <!-- 录入表单 -->
             <div class="form-panel">
-                <h2>📝 新增交易</h2>
+                <h2 id="formTitle">📝 新增交易</h2>
+                <div class="tpl-row" id="tplRow"></div>
                 <form id="tradeForm">
                     <div class="form-group">
                         <label>日期</label>
@@ -2281,7 +2554,18 @@
                             <input type="text" id="otherRemark" placeholder="其他说明">
                         </div>
                     </div>
-                    
+
+                    <!-- 交易凭证 -->
+                    <div class="form-group" style="margin-top: 4px;">
+                        <label>交易凭证（可选）</label>
+                        <div class="photo-drop" onclick="document.getElementById('photoInput').click()">📷 点击拍照 / 选择图片 · 自动压缩后存在本机</div>
+                        <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoPick(event)">
+                        <div class="photo-preview" id="photoPreview" style="display:none">
+                            <img id="photoThumb" alt="交易凭证">
+                            <button type="button" class="mini-btn danger" onclick="removePhoto()">移除图片</button>
+                        </div>
+                    </div>
+
                 </form>
             </div>
             <aside class="preview-panel">
@@ -2314,8 +2598,10 @@
                     💡 <strong>计算规则</strong><br>选择业务类型并填写金额后，这里会实时拆解收入、成本与费用，利润的 50% 计入股东分红。
                 </div>
                 <div class="submit-zone">
-                    <button type="submit" form="tradeForm" class="btn btn-primary">✅ 记录交易</button>
+                    <button type="submit" form="tradeForm" class="btn btn-primary" id="submitBtn">✅ 记录交易</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">✖ 取消编辑</button>
                     <button type="button" class="btn btn-secondary" onclick="clearForm()">♻️ 清空表单</button>
+                    <button type="button" class="btn btn-secondary" onclick="saveAsTemplate()">⭐ 存为模板</button>
                 </div>
             </aside>
             
@@ -2330,6 +2616,7 @@
                 <h2>
                     📋 交易记录
                     <span id="recordCount">共 0 笔</span>
+                    <button class="export-btn" style="background: linear-gradient(90deg, rgba(52,152,219,0.25), rgba(52,152,219,0.08)); border-color: rgba(52,152,219,0.4); box-shadow: 0 0 12px rgba(52,152,219,0.15);" onclick="openReport()">📊 月度报表</button>
                     <button class="export-btn" onclick="exportToExcel()">📥 导出Excel</button>
                 </h2>
                 <div class="records-summary">
@@ -2355,7 +2642,30 @@
                     <button class="filter-btn" data-filter="phone" onclick="setFilter('phone')">📱 数码</button>
                     <button class="filter-btn" data-filter="liquor" onclick="setFilter('liquor')">🍷 酒水</button>
                     <button class="filter-btn" data-filter="other" onclick="setFilter('other')">📦 其他</button>
-                    <div class="search-box"><input type="text" id="recordSearch" placeholder="🔍 搜索品牌、型号、客户…" oninput="renderTrades()"></div>
+                    <div class="search-box"><input type="text" id="recordSearch" placeholder="🔍 搜索品牌、型号、客户…" oninput="onSearchInput()"></div>
+                </div>
+                <div class="tool-row">
+                    <button class="chip-btn active" data-range="all" onclick="setRange('all')">全部时间</button>
+                    <button class="chip-btn" data-range="today" onclick="setRange('today')">今天</button>
+                    <button class="chip-btn" data-range="month" onclick="setRange('month')">本月</button>
+                    <button class="chip-btn" data-range="last" onclick="setRange('last')">上月</button>
+                    <button class="chip-btn" data-range="7d" onclick="setRange('7d')">近 7 天</button>
+                    <input type="date" class="date-input" id="dateFrom" onchange="onDateInput()" title="开始日期">
+                    <span style="color:#6b6486;font-size:11px">~</span>
+                    <input type="date" class="date-input" id="dateTo" onchange="onDateInput()" title="结束日期">
+                    <div class="tool-spacer"></div>
+                    <select class="mini-select" id="sortSel" onchange="onSortChange()">
+                        <option value="date-desc">日期 ↓ 最新优先</option>
+                        <option value="date-asc">日期 ↑ 最早优先</option>
+                        <option value="profit-desc">利润 ↓ 高到低</option>
+                        <option value="profit-asc">利润 ↑ 低到高</option>
+                    </select>
+                    <select class="mini-select" id="pageSizeSel" onchange="onPageSizeChange()">
+                        <option value="10">每页 10 条</option>
+                        <option value="20" selected>每页 20 条</option>
+                        <option value="50">每页 50 条</option>
+                        <option value="9999">显示全部</option>
+                    </select>
                 </div>
                 <div class="table-container">
                     <table id="tradeTable">
@@ -2381,6 +2691,7 @@
                         <div style="font-size: 12px; margin-top: 5px;">在左侧填写交易信息，点击「记录交易」即可开始记账</div>
                     </div>
                 </div>
+                <div class="pager" id="pager"></div>
             </div>
 
             </div>
@@ -2401,6 +2712,14 @@
                         <div class="chip-value" id="dvDays">0</div>
                     </div>
                     <div class="summary-chip" style="--chip-color:#f39c12">
+                        <div class="chip-label">⏳ 待发放分红</div>
+                        <div class="chip-value" id="dvUnpaid">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#2ecc71">
+                        <div class="chip-label">✅ 已发放分红</div>
+                        <div class="chip-value" id="dvPaid">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#9b59b6">
                         <div class="chip-label">📊 日均分红</div>
                         <div class="chip-value" id="dvAvg">¥0</div>
                     </div>
@@ -2437,7 +2756,7 @@
                     <aside class="dv-side">
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">💡</span>分红规则</h4>
-                            <p>每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总展示，不记录发放状态。</p>
+                            <p>每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总。<br>每行可标记「发放 / 撤销」，用来跟踪还有多少分红没结。</p>
                         </div>
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">🏆</span>单日分红 TOP 3</h4>
@@ -2464,6 +2783,96 @@
 
             </div>
 
+            <div class="view" id="view-customers" style="display:none">
+                <div class="records-summary" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="summary-chip" style="--chip-color:#e74c3c">
+                        <div class="chip-label">💸 应收合计</div>
+                        <div class="chip-value" id="custReceivable">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#f39c12">
+                        <div class="chip-label">📤 应付合计</div>
+                        <div class="chip-value" id="custPayable">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#3498db">
+                        <div class="chip-label">👥 客户 / 供货商</div>
+                        <div class="chip-value" id="custCount">0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#2ecc71">
+                        <div class="chip-label">✅ 已结清笔数</div>
+                        <div class="chip-value" id="custSettled">0</div>
+                    </div>
+                </div>
+
+                <div class="cust-grid">
+                    <div class="panel-box">
+                        <h3>👥 名单</h3>
+                        <div class="form-mini" style="margin-bottom:10px">
+                            <input type="text" id="custName" placeholder="姓名 / 店名">
+                            <select id="custType">
+                                <option value="customer">客户（欠我）</option>
+                                <option value="supplier">供货商（我欠）</option>
+                            </select>
+                            <input type="text" id="custPhone" placeholder="电话（可选）">
+                            <button class="mini-btn ok" onclick="addCustomer()">＋ 添加</button>
+                        </div>
+                        <div class="cust-list" id="custList"></div>
+                    </div>
+                    <div class="panel-box">
+                        <h3 id="custDetailTitle">📒 欠款流水</h3>
+                        <div id="custDetail"><div class="dv-empty">先在左侧选择一个客户</div></div>
+                    </div>
+                </div>
+
+                <div class="panel-box" style="margin-top:14px">
+                    <h3>🕘 全部欠款流水 <span class="dv-side-tip" style="margin-left:auto;padding:2px 8px;font-size:10px">最近 10 条</span></h3>
+                    <div id="debtAll" class="debt-all"></div>
+                </div>
+            </div>
+
+            <div class="view" id="view-inventory" style="display:none">
+                <div class="records-summary" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="summary-chip" style="--chip-color:#3498db">
+                        <div class="chip-label">📦 在库件数</div>
+                        <div class="chip-value" id="invCount">0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#f39c12">
+                        <div class="chip-label">💰 库存成本</div>
+                        <div class="chip-value" id="invCost">¥0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#2ecc71">
+                        <div class="chip-label">✅ 已售出</div>
+                        <div class="chip-value" id="invSold">0</div>
+                    </div>
+                    <div class="summary-chip" style="--chip-color:#9b59b6">
+                        <div class="chip-label">📈 已实现利润</div>
+                        <div class="chip-value" id="invProfit">¥0</div>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <h3>📥 入库登记</h3>
+                    <div class="form-mini">
+                        <input type="text" id="invBrand" placeholder="品牌，如 苹果">
+                        <input type="text" id="invModel" placeholder="型号，如 iPhone 16 Pro">
+                        <input type="text" id="invStorage" placeholder="容量，如 256G">
+                        <input type="text" id="invColor" placeholder="颜色">
+                        <input type="number" id="invCost" placeholder="入库成本" step="0.01">
+                        <input type="date" id="invDate">
+                        <button class="mini-btn ok" onclick="addInventory()">＋ 入库</button>
+                    </div>
+                </div>
+
+                <div class="panel-box" style="margin-top:16px">
+                    <h3>🏷️ 库存台账</h3>
+                    <div id="invList"></div>
+                </div>
+
+                <div class="panel-box" style="margin-top:16px">
+                    <h3>📊 库存速览</h3>
+                    <div class="data-stats" id="invStats"></div>
+                </div>
+            </div>
+
             <div class="view" id="view-data" style="display:none">
         <!-- 数据管理栏 -->
         <div class="data-bar">
@@ -2476,9 +2885,100 @@
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
         </div>
 
+        <div class="settle-grid">
+            <div class="panel-box">
+                <h3>🔔 备份状态</h3>
+                <p class="set-desc">浏览器缓存可能被清理，建议每周导出一次 JSON 备份。</p>
+                <div class="set-row"><span>上次备份</span><b id="lastBackupText">从未备份</b></div>
+                <div class="set-row"><span>提醒规则</span><b>超过 7 天在概览页提示</b></div>
+                <div class="set-row" style="border-bottom:none"><span>备份内容</span><b>交易 / 客户 / 库存 / 分红发放</b></div>
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                    <button class="mini-btn ok" onclick="saveDataToFile()">立即备份 JSON</button>
+                    <button class="mini-btn" onclick="exportToExcel()">导出 CSV</button>
+                    <button class="mini-btn" onclick="openReport()">月度报表</button>
+                </div>
+            </div>
 
+            <div class="panel-box">
+                <h3>🎯 目标与预警</h3>
+                <div class="form-mini">
+                    <label class="set-label">本月利润目标（元）
+                        <input type="number" id="setTarget" min="0" step="100" value="10000">
+                    </label>
+                    <label class="set-label">低利润预警（元）
+                        <input type="number" id="setLowProfit" min="0" step="10" value="50">
+                    </label>
+                </div>
+                <button class="mini-btn ok" style="margin-top:10px" onclick="saveGoalSettings()">保存设置</button>
+                <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。</p>
+            </div>
+
+            <div class="panel-box">
+                <h3>🎨 界面强调色</h3>
+                <div class="accent-row" id="accentRow">
+                    <button class="accent-dot" data-accent="violet" onclick="setAccent('violet')" title="紫罗兰"></button>
+                    <button class="accent-dot" data-accent="blue" onclick="setAccent('blue')" title="科技蓝"></button>
+                    <button class="accent-dot" data-accent="green" onclick="setAccent('green')" title="生意绿"></button>
+                    <button class="accent-dot" data-accent="gold" onclick="setAccent('gold')" title="金橙"></button>
+                </div>
+                <p class="set-desc">只影响菜单高亮、标题渐变和主按钮，金额颜色保持「涨红跌绿」不变。</p>
+            </div>
+
+            <div class="panel-box">
+                <h3>🔒 密码锁</h3>
+                <p class="set-desc" id="pinStatus">未设置密码，打开即进入。</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                    <button class="mini-btn" onclick="setPin()">设置 / 修改密码</button>
+                    <button class="mini-btn danger" onclick="removePin()">关闭密码</button>
+                </div>
+                <p class="set-desc" style="margin-top:8px">密码只存在本机，忘记后需要清除浏览器数据才能重新进入。</p>
+            </div>
+        </div>
+
+        <div class="panel-box" style="margin-top:14px">
+            <h3>📊 数据概览</h3>
+            <div class="data-stats" id="dataStats"></div>
+            <div class="data-usage">
+                <span>本机存储占用</span>
+                <div class="dv-track" style="flex:1"><div class="dv-fill" id="storageBar" style="width:0"></div></div>
+                <b id="storageText">-</b>
+            </div>
+            <p class="set-desc" style="margin-top:6px">浏览器本地存储约 5MB 上限，凭证图片占空间最多；接近上限时请先导出备份。</p>
+        </div>
+
+        <div class="panel-box" style="margin-top:16px">
+            <h3>🗑️ 回收站 <span class="trash-count" id="trashCount">0</span>
+                <button class="mini-btn danger" style="margin-left:auto" onclick="clearTrash()">清空回收站</button>
+            </h3>
+            <div class="trash-list" id="trashList"></div>
+        </div>
+
+        <div class="panel-box danger-zone" style="margin-top:16px">
+            <h3>⚠️ 危险操作</h3>
+            <p class="set-desc">清空会删除全部交易、客户、库存、分红发放记录，且不可恢复。建议先备份。</p>
+            <button class="mini-btn danger" style="margin-top:10px" onclick="wipeAllData()">清空全部数据</button>
+        </div>
             </div>
         </main>
+    </div>
+
+    <div class="modal-mask" id="modalMask" onclick="if(event.target===this)closeModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="modalTitle">标题</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">好灵通讯 · 记账</div>
+        <input class="lock-input" id="lockInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+               onkeydown="if(event.key==='Enter')unlockApp()">
+        <div class="lock-err" id="lockErr"></div>
+        <button class="lock-btn" onclick="unlockApp()">解锁</button>
     </div>
 
     <script>
@@ -2486,6 +2986,27 @@
         let trades = [];
         let hasUnsavedChanges = false;
         let fileHandle = null; // File System Access API 句柄
+
+        // ===== v19 扩展状态 =====
+        let trash = [];            // 回收站
+        let customers = [];        // 客户 / 供货商
+        let debts = [];            // 欠款流水
+        let inventory = [];        // 库存台账
+        let payouts = {};          // 分红发放标记 { 'YYYY-MM-DD': {paid, paidAt, amount} }
+        let templates = [];        // 常用模板
+        let settings = { target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '' };
+        let editingId = null;      // 正在编辑的交易 id
+        let pendingPhoto = null;   // 待保存的凭证 dataURL
+        let pendingInventoryId = null;
+        let activeCustomerId = null;
+        let reportMonth = '';
+        let currentRange = 'all';
+        let dateFrom = '';
+        let dateTo = '';
+        let sortKey = 'date';
+        let sortDir = 'desc';
+        let page = 1;
+        let pageSize = 20;
         
         // 默认保存路径
         const DEFAULT_FILENAME = '好灵通讯交易数据.json';
@@ -2526,6 +3047,10 @@
                 updateStats();
                 showToast('已从缓存加载数据，记得保存到文件！', true);
             }
+
+            loadExtras();
+            applyAccent();
+            if (settings.pin) showLock();
             
             // 页面关闭前提醒保存
             window.addEventListener('beforeunload', function(e) {
@@ -2604,7 +3129,10 @@
                 const now = new Date();
                 const prefix = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
                 const monthProfit = trades.filter(t => t.date && t.date.startsWith(prefix)).reduce((s,t) => s + (t.profit||0), 0);
-                const pct = Math.min(100, Math.max(0, monthProfit / 10000 * 100));
+                const goalVal = Number(settings.target) || 10000;
+                const pct = Math.min(100, Math.max(0, monthProfit / goalVal * 100));
+                const goalLabel = document.getElementById('goalLabel');
+                if (goalLabel) goalLabel.textContent = '本月目标 ¥' + goalVal.toLocaleString('zh-CN');
                 const fill = document.getElementById('goalFill');
                 const pctEl = document.getElementById('goalPct');
                 if (fill) setTimeout(() => { fill.style.width = pct + '%'; }, 200);
@@ -2661,8 +3189,10 @@
             dashboard: ['数据概览', '全部业务收支与利润一目了然'],
             record: ['记一笔', '填写交易信息，实时预览利润与分红'],
             records: ['交易明细', '所有交易记录，支持按日期倒序查看'],
-            dividend: ['股东分红', '按日期统计每日股东分红'],
-            data: ['数据管理', '本地备份与导入，数据掌握在自己手里']
+            dividend: ['股东分红', '按日期汇总分红，标记发放进度'],
+            customers: ['客户账本', '客户与供货商的欠款、结清一目了然'],
+            inventory: ['库存台账', '在库机器、成本与售出情况'],
+            data: ['数据管理', '备份、回收站、目标、密码与主题']
         };
         function switchView(view) {
             document.querySelectorAll('.view').forEach(v => {
@@ -2776,13 +3306,26 @@
         }
         
         // 显示提示
-        function showToast(message, isWarning = false) {
+        let toastTimer = null;
+        function showToast(message, isWarning = false, actionText, actionFn) {
             const toast = document.getElementById('toast');
-            toast.textContent = message;
+            toast.innerHTML = '';
+            const span = document.createElement('span');
+            span.textContent = message;
+            toast.appendChild(span);
             toast.className = isWarning ? 'toast show error' : 'toast show';
-            setTimeout(() => {
-                toast.className = 'toast';
-            }, 3000);
+            if (actionText) {
+                const btn = document.createElement('button');
+                btn.className = 'toast-act';
+                btn.textContent = actionText;
+                btn.onclick = function () {
+                    if (actionFn) actionFn();
+                    toast.className = 'toast';
+                };
+                toast.appendChild(btn);
+            }
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.className = 'toast'; }, actionText ? 5200 : 3000);
         }
         
         // 更新保存状态
@@ -2957,27 +3500,47 @@
                 trade.profit = trade.incomeAmount - trade.expenseAmount - trade.shippingCost - trade.otherCost;
             }
             
-            // 添加到数组
-            trades.unshift(trade);
-            
-            // 保存到localStorage作为备份
-            localStorage.setItem('haolingTrades', JSON.stringify(trades));
-            
-            
+            // 凭证 & 库存关联
+            if (pendingPhoto) trade.photo = pendingPhoto;
+            if (pendingInventoryId) {
+                const inv = inventory.find(i => String(i.id) === String(pendingInventoryId));
+                if (inv) { inv.status = 'sold'; inv.soldAt = trade.date; inv.tradeId = trade.id; }
+                pendingInventoryId = null;
+            }
+
+            const wasEdit = !!editingId;
+            if (editingId) {
+                const idx = trades.findIndex(t => String(t.id) === String(editingId));
+                if (idx >= 0) { trade.id = editingId; trades[idx] = trade; }
+                else trades.unshift(trade);
+            } else {
+                trades.unshift(trade);
+            }
+            editingId = null;
+            pendingPhoto = null;
+
+            persist();
+
             // 更新界面
             renderTrades();
             updateStats();
             updateSaveStatus(false);
-            
+            renderInventory();
+
             // 清空表单
             clearForm();
-            
-            showToast('交易已添加！记得保存数据到文件');
+
+            showToast(wasEdit ? '交易已更新！记得保存数据到文件' : '交易已添加！记得保存数据到文件');
         });
         
         // 清空表单
         function clearForm() {
             document.getElementById('tradeForm').reset();
+            editingId = null;
+            pendingPhoto = null;
+            pendingInventoryId = null;
+            renderPhotoPreview();
+            resetEditUI();
             document.getElementById('tradeDate').valueAsDate = new Date();
             document.getElementById('previewProfit').textContent = '¥0';
             document.getElementById('previewProfit').style.color = '#2ecc71';
@@ -3039,6 +3602,7 @@
             if (trades.length === 0) {
                 tbody.innerHTML = '';
                 emptyState.style.display = 'block';
+                renderPager(0, 1);
                 return;
             }
             
@@ -3046,34 +3610,49 @@
 
             renderRecordSummary();
 
-            // 按日期倒序排序（最近的日期在最前面）
-            let sortedTrades = [...trades].sort((a, b) => {
-                const dateA = new Date(a.date);
-                const dateB = new Date(b.date);
-                return dateB - dateA; // 倒序：最新的在前
-            });
-
-            // 筛选业务类型
-            if (currentFilter !== 'all') {
-                sortedTrades = sortedTrades.filter(t => t.businessType === currentFilter);
-            }
-            // 搜索关键词
+            // ---- 筛选：业务类型 + 关键词 + 日期范围 ----
+            let list = [...trades];
+            if (currentFilter !== 'all') list = list.filter(t => t.businessType === currentFilter);
             const searchEl = document.getElementById('recordSearch');
             const keyword = searchEl ? searchEl.value.trim().toLowerCase() : '';
             if (keyword) {
-                sortedTrades = sortedTrades.filter(t => {
+                list = list.filter(t => {
                     const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date]
                         .filter(Boolean).join(' ').toLowerCase();
                     return text.includes(keyword);
                 });
             }
+            if (dateFrom) list = list.filter(t => t.date && t.date >= dateFrom);
+            if (dateTo) list = list.filter(t => t.date && t.date <= dateTo);
 
-            const visibleCount = sortedTrades.length;
-            document.getElementById('recordCount').textContent = currentFilter === 'all' && !keyword
-                ? `共 ${trades.length} 笔`
-                : `筛选出 ${visibleCount} 笔 / 共 ${trades.length} 笔`;
+            // ---- 排序 ----
+            list.sort((a, b) => {
+                if (sortKey === 'profit') {
+                    return sortDir === 'asc' ? (a.profit || 0) - (b.profit || 0) : (b.profit || 0) - (a.profit || 0);
+                }
+                const d = String(a.date || '').localeCompare(String(b.date || ''));
+                return sortDir === 'asc' ? d : -d;
+            });
 
-            tbody.innerHTML = sortedTrades.map(trade => {
+            const total = list.length;
+            const pages = Math.max(1, Math.ceil(total / pageSize));
+            if (page > pages) page = pages;
+            const pageItems = list.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize);
+
+            const isFiltered = currentFilter !== 'all' || keyword || dateFrom || dateTo;
+            document.getElementById('recordCount').textContent = isFiltered
+                ? `筛选出 ${total} 笔 / 共 ${trades.length} 笔`
+                : `共 ${trades.length} 笔`;
+
+            if (total === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                renderPager(0, 1);
+                return;
+            }
+            const lowLimit = Number(settings.lowProfit) || 0;
+
+            tbody.innerHTML = pageItems.map(trade => {
                 let businessTag, detail, income, expense, remark;
                 
                 if (trade.businessType === 'phone') {
@@ -3129,7 +3708,11 @@
                     remark = remarkParts.length > 0 ? remarkParts.join(' | ') : '-';
                 }
                 
-                const rowClass = trade.businessType === 'phone' ? 'row-phone' : (trade.businessType === 'liquor' ? 'row-liquor' : 'row-other');
+                if (trade.photo) {
+                    detail += ` <span class="photo-badge" onclick="event.stopPropagation();showPhoto('${trade.id}')">📷 凭证</span>`;
+                }
+                const low = lowLimit > 0 && (trade.profit || 0) < lowLimit;
+                const rowClass = (trade.businessType === 'phone' ? 'row-phone' : (trade.businessType === 'liquor' ? 'row-liquor' : 'row-other')) + (low ? ' low-margin' : '');
                 return `
                 <tr class="${rowClass}">
                     <td class="date-cell" title="${trade.date}">${trade.date.slice(5)}</td>
@@ -3138,15 +3721,17 @@
                     <td class="money-in">${income}</td>
                     <td class="money-out">${expense}</td>
                     <td class="${trade.profit >= 0 ? 'profit-positive' : 'profit-negative'}">
-                        ¥${trade.profit.toFixed(2)}
+                        ${low ? '<span class="low-flag">⚠️</span>' : ''}¥${trade.profit.toFixed(2)}
                     </td>
                     <td title="${String(remark).replace(/\s+/g, ' ').trim()}">${remark}</td>
-                    <td>
-                        <button class="delete-btn" onclick="deleteTrade(${trade.id})">删除</button>
+                    <td style="white-space:nowrap">
+                        <button class="mini-btn" onclick="editTrade('${trade.id}')">编辑</button>
+                        <button class="mini-btn danger" onclick="deleteTrade('${trade.id}')">删除</button>
                     </td>
                 </tr>
             `}).join('');
-            
+
+            renderPager(total, pages);
             renderRecent();
         }
         
@@ -3184,6 +3769,7 @@
             
             // 更新分红明细
             updateDividendList();
+            refreshBackupBanner();
         }
         
         // 更新分红明细列表
@@ -3193,7 +3779,7 @@
 
             if (trades.length === 0) {
                 dividendList.innerHTML = '<div class="dv-empty">暂无交易记录，先去「记一笔」添加吧</div>';
-                const emptyIds = ['dvTotal','dvThisMonth','dvDays','dvAvg'];
+                const emptyIds = ['dvTotal','dvThisMonth','dvDays','dvAvg','dvUnpaid','dvPaid'];
                 emptyIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = (id === 'dvDays' ? '0' : '¥0'); });
                 const pt = document.getElementById('dvPanelTotal');
                 if (pt) pt.textContent = '¥0.00';
@@ -3241,8 +3827,12 @@
             const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
             setTxt('dvTotal', '¥' + totalDividend.toFixed(2));
             setTxt('dvThisMonth', '¥' + monthDividend.toFixed(2));
+            const paidTotal = sortedDates.reduce((sum, d) => sum + (payouts[d] && payouts[d].paid ? dailyStats[d].dividend : 0), 0);
+            const unpaidTotal = totalDividend - paidTotal;
             setTxt('dvDays', days);
             setTxt('dvAvg', '¥' + (days ? totalDividend / days : 0).toFixed(2));
+            setTxt('dvUnpaid', '¥' + unpaidTotal.toFixed(2));
+            setTxt('dvPaid', '¥' + paidTotal.toFixed(2));
 
             // ---- 分红趋势图（最近 8 个日期，时间从早到晚）----
             const trendBox = document.getElementById('dividendTrend');
@@ -3319,6 +3909,10 @@
                     <div class="dv-amount">
                         <span class="dv-amount-label">当日分红 · 占 ${ratio.toFixed(0)}%</span>
                         <strong style="color:${divColor}">¥${stat.dividend.toFixed(2)}</strong>
+                        <button class="payout-btn ${payouts[date] && payouts[date].paid ? 'paid' : ''}"
+                                onclick="event.stopPropagation();togglePayout('${date}')">
+                            ${payouts[date] && payouts[date].paid ? '✅ 已发放' : '⏳ 标记发放'}
+                        </button>
                     </div>
                 </div>`;
             }).join('');
@@ -3335,27 +3929,38 @@
 
         // 删除交易
         function deleteTrade(id) {
-            if (confirm('确定要删除这条记录吗？')) {
-                trades = trades.filter(t => t.id !== id);
-                localStorage.setItem('haolingTrades', JSON.stringify(trades));
-                renderTrades();
-                updateStats();
-                updateSaveStatus(false);
-                showToast('已删除！记得保存数据到文件');
-            }
+            const t = trades.find(x => String(x.id) === String(id));
+            if (!t) return;
+            if (!confirm('删除后可在「数据管理 → 回收站」恢复，确定删除这条记录吗？')) return;
+            trash.unshift({ trade: t, deletedAt: Date.now() });
+            if (trash.length > 200) trash.pop();
+            trades = trades.filter(x => String(x.id) !== String(id));
+            persist();
+            renderTrades();
+            updateStats();
+            updateSaveStatus(false);
+            renderTrash();
+            showToast('已移入回收站', false, '撤销', restoreLastDeleted);
         }
         
         // 保存数据到文件（支持自动保存）
         async function saveDataToFile() {
-            if (trades.length === 0) {
+            if (trades.length === 0 && customers.length === 0 && inventory.length === 0) {
                 showToast('暂无数据可保存！', true);
                 return;
             }
-            
+
             const dataStr = JSON.stringify({
-                version: '3.0',
+                version: '4.0',
                 exportDate: new Date().toISOString(),
-                trades: trades
+                trades: trades,
+                trash: trash,
+                customers: customers,
+                debts: debts,
+                inventory: inventory,
+                payouts: payouts,
+                templates: templates,
+                settings: settings
             }, null, 2);
             
             // 尝试使用 File System Access API（支持自动保存）
@@ -3367,6 +3972,7 @@
                     await writable.close();
                     
                     updateSaveStatus(true);
+                    markBackup();
                     showToast('已自动保存到本地文件！');
                     return;
                 } catch (err) {
@@ -3391,6 +3997,7 @@
                     await writable.close();
                     
                     updateSaveStatus(true);
+                    markBackup();
                     showToast('数据已保存！下次将自动保存到此文件');
                     return;
                 } catch (err) {
@@ -3410,6 +4017,7 @@
             link.click();
             
             updateSaveStatus(true);
+            markBackup();
             showToast('数据已下载保存！');
         }
         
@@ -3439,6 +4047,7 @@
                         });
                         fileHandle = handle; // 保存文件句柄，以便后续自动保存
                         localStorage.setItem('haolingTrades', JSON.stringify(trades));
+                        applyImportedExtras(data);
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
@@ -3478,6 +4087,7 @@
                             return trade;
                         });
                         localStorage.setItem('haolingTrades', JSON.stringify(trades));
+                        applyImportedExtras(data);
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
@@ -3493,17 +4103,23 @@
             event.target.value = '';
         }
         
-        // 导出Excel
-        function exportToExcel() {
-            if (trades.length === 0) {
-                showToast('暂无数据可导出！', true);
+        function csvCell(v) {
+            const str = String(v == null ? '' : v);
+            return /[",\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
+        }
+
+        // 导出Excel（按当前筛选结果）
+        function exportToExcel(customList) {
+            const source = Array.isArray(customList) ? customList : getFilteredTrades();
+            if (!source.length) {
+                showToast('当前筛选没有可导出的数据', true);
                 return;
             }
-            
+
             let csv = '\uFEFF';
-            csv += '日期,业务类型,详情,收入,支出,快递费/路费,其他成本,利润,备注\n';
-            
-            trades.forEach(t => {
+            csv += '日期,业务类型,详情,收入,支出,快递费/路费,其他成本,利润,备注,凭证\n';
+
+            source.forEach(t => {
                 let businessType, detail, income, expense, shippingCost, otherCost, remark;
                 
                 if (t.businessType === 'phone') {
@@ -3533,18 +4149,745 @@
                     remark = t.customerName || t.remark || '';
                 }
                 
-                csv += `${t.date},${businessType},${detail},${income},${expense},${shippingCost},${otherCost},${t.profit.toFixed(2)},${remark}\n`;
+                csv += [t.date, businessType, detail, income, expense, shippingCost, otherCost,
+                    (t.profit || 0).toFixed(2), remark, t.photo ? '有' : ''].map(csvCell).join(',') + '\n';
             });
-            
+
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `好灵通讯交易记录_${new Date().toLocaleDateString().replace(/\//g, '-')}.csv`;
+            const tag = dateFrom || dateTo ? `${dateFrom || '起'}_${dateTo || '今'}` : new Date().toLocaleDateString().replace(/\//g, '-');
+            link.download = `好灵通讯交易记录_${tag}.csv`;
             link.click();
-            
-            showToast('Excel文件已导出！');
+
+            showToast(`已导出 ${source.length} 条记录`);
         }
         
+
+        /* ===================== v19 扩展功能 ===================== */
+        function readStore(key, def) {
+            try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : def; } catch (e) { return def; }
+        }
+        function persist() {
+            try {
+                localStorage.setItem('haolingTrades', JSON.stringify(trades));
+                localStorage.setItem('haolingTrash', JSON.stringify(trash));
+                localStorage.setItem('haolingCustomers', JSON.stringify(customers));
+                localStorage.setItem('haolingDebts', JSON.stringify(debts));
+                localStorage.setItem('haolingInventory', JSON.stringify(inventory));
+                localStorage.setItem('haolingPayouts', JSON.stringify(payouts));
+                localStorage.setItem('haolingTemplates', JSON.stringify(templates));
+                localStorage.setItem('haolingSettings', JSON.stringify(settings));
+            } catch (e) {
+                showToast('本地存储已满，建议导出备份后清理凭证图片', true);
+            }
+        }
+        function loadExtras() {
+            trash = readStore('haolingTrash', []) || [];
+            customers = readStore('haolingCustomers', []) || [];
+            debts = readStore('haolingDebts', []) || [];
+            inventory = readStore('haolingInventory', []) || [];
+            payouts = readStore('haolingPayouts', {}) || {};
+            templates = readStore('haolingTemplates', []) || [];
+            settings = Object.assign({ target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '' }, readStore('haolingSettings', {}) || {});
+            const invDate = document.getElementById('invDate');
+            if (invDate) invDate.valueAsDate = new Date();
+            renderTemplates(); renderSettings(); renderTrash();
+            renderCustomers(); renderInventory();
+            refreshBackupBanner(); updateDividendList();
+        }
+        function applyImportedExtras(data) {
+            if (Array.isArray(data.trash)) trash = data.trash;
+            if (Array.isArray(data.customers)) customers = data.customers;
+            if (Array.isArray(data.debts)) debts = data.debts;
+            if (Array.isArray(data.inventory)) inventory = data.inventory;
+            if (data.payouts && typeof data.payouts === 'object') payouts = data.payouts;
+            if (Array.isArray(data.templates)) templates = data.templates;
+            if (data.settings) settings = Object.assign(settings, data.settings);
+            persist(); applyAccent(); renderTemplates(); renderSettings(); renderTrash();
+            renderCustomers(); renderInventory(); refreshBackupBanner(); updateDividendList();
+        }
+        function escapeHtml(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+        function toDateStr(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        /* ---------- 表单：编辑 / 模板 ---------- */
+        function setField(id, val) { const el = document.getElementById(id); if (el) el.value = (val == null ? '' : val); }
+        function setSelectValue(id, val) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (val && !Array.prototype.some.call(el.options, o => o.value === val)) {
+                const o = document.createElement('option'); o.value = val; o.textContent = val; el.appendChild(o);
+            }
+            el.value = val || '';
+        }
+        function resetEditUI() {
+            const t = document.getElementById('formTitle'); if (t) t.textContent = '📝 新增交易';
+            const b = document.getElementById('submitBtn'); if (b) b.textContent = '✅ 记录交易';
+            const c = document.getElementById('cancelEditBtn'); if (c) c.style.display = 'none';
+        }
+        function editTrade(id) {
+            const t = trades.find(x => String(x.id) === String(id));
+            if (!t) return;
+            editingId = t.id; pendingInventoryId = null;
+            const type = t.businessType || 'phone';
+            setField('tradeDate', t.date || toDateStr(new Date()));
+            setSelectValue('businessType', type);
+            toggleBusinessType();
+            if (type === 'phone') {
+                setSelectValue('tradeType', t.tradeType || 'self');
+                toggleTradeType();
+                setSelectValue('brand', t.brand || '');
+                setField('model', t.model || '');
+                setSelectValue('storage', t.storage || '');
+                setField('color', t.color || '');
+                setField('buyPrice', t.buyPrice || 0);
+                setField('sellPrice', t.sellPrice || 0);
+                setField('sellPriceAgent', t.sellPrice || 0);
+                setField('ownerPrice', t.ownerPrice || 0);
+                setField('ownerCost', t.ownerCost || 0);
+                setField('ownerName', t.ownerName || '');
+                setField('shippingCost', t.shippingCost || 0);
+                setField('otherCost', t.otherCost || 0);
+                setField('remark', t.remark || '');
+            } else {
+                setField('businessName', t.businessName || '');
+                setField('businessDesc', t.businessDesc || '');
+                setField('incomeAmount', t.incomeAmount || 0);
+                setField('expenseAmount', t.expenseAmount || 0);
+                setField('shippingCostOther', t.shippingCost || 0);
+                setField('otherCostOther', t.otherCost || 0);
+                setField('customerName', t.customerName || '');
+                setField('otherRemark', t.remark || '');
+            }
+            pendingPhoto = t.photo || null;
+            renderPhotoPreview();
+            document.getElementById('formTitle').textContent = '✏️ 编辑交易';
+            document.getElementById('submitBtn').textContent = '💾 保存修改';
+            document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+            switchView('record');
+            calculatePreview();
+        }
+        function cancelEdit() {
+            editingId = null; pendingPhoto = null; pendingInventoryId = null;
+            resetEditUI(); renderPhotoPreview(); clearForm();
+            showToast('已取消编辑');
+        }
+        function collectFormSnapshot() {
+            const type = document.getElementById('businessType').value;
+            const snap = { businessType: type };
+            if (type === 'phone') {
+                snap.tradeType = document.getElementById('tradeType').value;
+                ['brand', 'model', 'storage', 'color', 'buyPrice', 'sellPrice', 'sellPriceAgent', 'ownerPrice', 'ownerCost', 'ownerName', 'shippingCost', 'otherCost', 'remark']
+                    .forEach(id => snap[id] = document.getElementById(id).value);
+            } else {
+                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark']
+                    .forEach(id => snap[id] = document.getElementById(id).value);
+            }
+            return snap;
+        }
+        function saveAsTemplate() {
+            const snap = collectFormSnapshot();
+            let name = snap.businessType === 'phone'
+                ? [snap.brand, snap.model].filter(Boolean).join(' ')
+                : (snap.businessName || '');
+            if (!name) name = snap.businessType === 'phone' ? '数码模板' : '业务模板';
+            templates.unshift({ id: Date.now(), name: name, snap: snap });
+            if (templates.length > 12) templates.pop();
+            persist(); renderTemplates();
+            showToast('已存为模板：' + name);
+        }
+        function applyTemplate(id) {
+            const tpl = templates.find(x => String(x.id) === String(id));
+            if (!tpl) return;
+            const s = tpl.snap || {};
+            setSelectValue('businessType', s.businessType || 'phone');
+            toggleBusinessType();
+            if ((s.businessType || 'phone') === 'phone') {
+                setSelectValue('tradeType', s.tradeType || 'self');
+                toggleTradeType();
+                ['brand', 'model', 'storage', 'color', 'buyPrice', 'sellPrice', 'sellPriceAgent', 'ownerPrice', 'ownerCost', 'ownerName', 'shippingCost', 'otherCost', 'remark']
+                    .forEach(id => { if (s[id] !== undefined) setField(id, s[id]); });
+            } else {
+                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark']
+                    .forEach(id => { if (s[id] !== undefined) setField(id, s[id]); });
+            }
+            calculatePreview();
+            showToast('已套用模板：' + tpl.name);
+        }
+        function removeTemplate(id, ev) {
+            if (ev) ev.stopPropagation();
+            templates = templates.filter(t => String(t.id) !== String(id));
+            persist(); renderTemplates();
+        }
+        function renderTemplates() {
+            const box = document.getElementById('tplRow');
+            if (!box) return;
+            if (!templates.length) {
+                box.innerHTML = '<span style="font-size:10.5px;color:#6b6486">⭐ 常记的机型可以先「存为模板」，下次一键填充</span>';
+                return;
+            }
+            box.innerHTML = templates.map(t =>
+                `<button type="button" class="tpl-chip" onclick="applyTemplate('${t.id}')">⚡ ${escapeHtml(t.name)}<span class="tpl-x" onclick="removeTemplate('${t.id}', event)">✕</span></button>`
+            ).join('');
+        }
+
+        /* ---------- 凭证 ---------- */
+        function handlePhotoPick(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => compressImage(reader.result, 900, 0.62, url => {
+                pendingPhoto = url; renderPhotoPreview(); showToast('凭证已就绪，保存交易时一起存');
+            });
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+        function compressImage(src, max, quality, cb) {
+            const img = new Image();
+            img.onload = () => {
+                const scale = Math.min(1, max / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                cb(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => showToast('图片读取失败，请换一张', true);
+            img.src = src;
+        }
+        function removePhoto() { pendingPhoto = null; renderPhotoPreview(); }
+        function renderPhotoPreview() {
+            const box = document.getElementById('photoPreview');
+            const thumb = document.getElementById('photoThumb');
+            if (!box || !thumb) return;
+            if (pendingPhoto) { thumb.src = pendingPhoto; box.style.display = 'flex'; }
+            else { box.style.display = 'none'; thumb.removeAttribute('src'); }
+        }
+        function showPhoto(id) {
+            const t = trades.find(x => String(x.id) === String(id));
+            if (!t || !t.photo) return showToast('这条记录没有凭证', true);
+            openModal('📷 交易凭证 · ' + t.date, `<img src="${t.photo}" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)">`);
+        }
+
+        /* ---------- 回收站 ---------- */
+        function renderTrash() {
+            const list = document.getElementById('trashList');
+            const cnt = document.getElementById('trashCount');
+            if (cnt) cnt.textContent = trash.length;
+            if (!list) return;
+            if (!trash.length) { list.innerHTML = '<div class="dv-empty">回收站是空的</div>'; return; }
+            list.innerHTML = trash.map((item, i) => {
+                const t = item.trade || {};
+                const name = t.businessType === 'phone'
+                    ? [t.brand, t.model].filter(Boolean).join(' ')
+                    : (t.businessName || '交易');
+                return `<div class="trash-row">
+                    <span style="font-size:13px">🗑️</span>
+                    <span class="tr-main">${escapeHtml(t.date || '')} · ${escapeHtml(name)} · ¥${(t.profit || 0).toFixed(2)}</span>
+                    <button class="mini-btn ok" onclick="restoreTrash(${i})">恢复</button>
+                    <button class="mini-btn danger" onclick="purgeTrash(${i})">彻底删除</button>
+                </div>`;
+            }).join('');
+        }
+        function restoreTrash(index) {
+            const item = trash.splice(index, 1)[0];
+            if (!item) return;
+            trades.push(item.trade);
+            persist(); renderTrades(); updateStats(); renderTrash();
+            showToast('已恢复 1 条记录');
+        }
+        function restoreLastDeleted() { restoreTrash(0); }
+        function purgeTrash(index) {
+            trash.splice(index, 1); persist(); renderTrash();
+        }
+        function clearTrash() {
+            if (!trash.length) return showToast('回收站是空的');
+            if (!confirm('确定清空回收站？清空后无法恢复。')) return;
+            trash = []; persist(); renderTrash(); showToast('回收站已清空');
+        }
+
+        /* ---------- 筛选 / 排序 / 分页 ---------- */
+        function setRange(r) {
+            currentRange = r; page = 1;
+            const now = new Date();
+            let from = '', to = '';
+            if (r === 'today') { from = to = toDateStr(now); }
+            else if (r === 'month') { from = toDateStr(new Date(now.getFullYear(), now.getMonth(), 1)); to = toDateStr(new Date(now.getFullYear(), now.getMonth() + 1, 0)); }
+            else if (r === 'last') { from = toDateStr(new Date(now.getFullYear(), now.getMonth() - 1, 1)); to = toDateStr(new Date(now.getFullYear(), now.getMonth(), 0)); }
+            else if (r === '7d') { const st = new Date(now); st.setDate(st.getDate() - 6); from = toDateStr(st); to = toDateStr(now); }
+            dateFrom = from; dateTo = to;
+            const f = document.getElementById('dateFrom'), t2 = document.getElementById('dateTo');
+            if (f) f.value = from; if (t2) t2.value = to;
+            document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('active', b.getAttribute('data-range') === r));
+            renderTrades();
+        }
+        function onDateInput() {
+            const f = document.getElementById('dateFrom'), t2 = document.getElementById('dateTo');
+            dateFrom = f ? f.value : ''; dateTo = t2 ? t2.value : '';
+            currentRange = 'custom';
+            document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+            page = 1; renderTrades();
+        }
+        function onSearchInput() { page = 1; renderTrades(); }
+        function onSortChange() {
+            const v = document.getElementById('sortSel').value.split('-');
+            sortKey = v[0]; sortDir = v[1]; page = 1; renderTrades();
+        }
+        function onPageSizeChange() {
+            pageSize = parseInt(document.getElementById('pageSizeSel').value, 10) || 20;
+            page = 1; renderTrades();
+        }
+        function gotoPage(p) { page = p; renderTrades(); }
+        function renderPager(total, pages) {
+            const box = document.getElementById('pager');
+            if (!box) return;
+            const from = total ? (page - 1) * pageSize + 1 : 0;
+            const to = Math.min(total, page * pageSize);
+            box.innerHTML = `<span>共 <b>${total}</b> 条${total ? ` · 第 <b>${page}</b>/<b>${pages}</b> 页 · ${from}-${to}` : ''}</span>
+                <button ${page <= 1 ? 'disabled' : ''} onclick="gotoPage(${page - 1})">上一页</button>
+                <button ${page >= pages ? 'disabled' : ''} onclick="gotoPage(${page + 1})">下一页</button>`;
+        }
+        function getFilteredTrades() {
+            let list = [...trades];
+            if (currentFilter !== 'all') list = list.filter(t => t.businessType === currentFilter);
+            const el = document.getElementById('recordSearch');
+            const kw = el ? el.value.trim().toLowerCase() : '';
+            if (kw) list = list.filter(t => [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date].filter(Boolean).join(' ').toLowerCase().includes(kw));
+            if (dateFrom) list = list.filter(t => t.date && t.date >= dateFrom);
+            if (dateTo) list = list.filter(t => t.date && t.date <= dateTo);
+            return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        }
+
+        /* ---------- 分红发放 ---------- */
+        function togglePayout(date) {
+            const stat = trades.filter(t => t.date === date).reduce((s2, t) => s2 + (t.profit || 0), 0) * 0.5;
+            if (payouts[date] && payouts[date].paid) {
+                delete payouts[date];
+                showToast(date + ' 已撤销发放标记', true);
+            } else {
+                payouts[date] = { paid: true, paidAt: new Date().toISOString(), amount: stat };
+                showToast(date + ' 已标记为已发放');
+            }
+            persist(); updateDividendList();
+        }
+
+        /* ---------- 客户账本 ---------- */
+        function addCustomer() {
+            const name = document.getElementById('custName').value.trim();
+            if (!name) return showToast('请填写客户 / 供货商名称', true);
+            customers.unshift({
+                id: Date.now(),
+                name: name,
+                type: document.getElementById('custType').value,
+                phone: document.getElementById('custPhone').value.trim()
+            });
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            activeCustomerId = customers[0].id;
+            persist(); renderCustomers(); showToast('已添加：' + name);
+        }
+        function selectCustomer(id) { activeCustomerId = id; renderCustomers(); }
+        function renderCustomers() {
+            const list = document.getElementById('custList');
+            if (!list) return;
+            const recv = debts.filter(d => !d.settled && d.dir === 'in').reduce((s2, d) => s2 + d.amount, 0);
+            const pay = debts.filter(d => !d.settled && d.dir === 'out').reduce((s2, d) => s2 + d.amount, 0);
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('custReceivable', '¥' + recv.toFixed(2));
+            setTxt('custPayable', '¥' + pay.toFixed(2));
+            setTxt('custCount', customers.length);
+            setTxt('custSettled', debts.filter(d => d.settled).length);
+            if (customers.length && !customers.some(c => String(c.id) === String(activeCustomerId))) {
+                activeCustomerId = customers[0].id;
+            }
+            if (!customers.length) {
+                list.innerHTML = '<div class="dv-empty">还没有客户，先在上方添加</div>';
+            } else {
+                list.innerHTML = customers.map(c => {
+                    const mine = debts.filter(d => String(d.customerId) === String(c.id) && !d.settled);
+                    const bal = mine.reduce((s2, d) => s2 + (d.dir === 'in' ? d.amount : -d.amount), 0);
+                    return `<div class="cust-item ${String(activeCustomerId) === String(c.id) ? 'active' : ''}" onclick="selectCustomer('${c.id}')">
+                        <div class="cust-avatar">${c.type === 'supplier' ? '🏭' : '👤'}</div>
+                        <div style="min-width:0">
+                            <div class="cust-name">${escapeHtml(c.name)}</div>
+                            <div class="cust-sub">${c.type === 'supplier' ? '供货商' : '客户'}${c.phone ? ' · ' + escapeHtml(c.phone) : ''}</div>
+                        </div>
+                        <div class="cust-bal ${bal > 0 ? 'pos' : (bal < 0 ? 'neg' : 'zero')}">${bal ? (bal > 0 ? '欠 ¥' : '付 ¥') + Math.abs(bal).toFixed(0) : '已清'}</div>
+                    </div>`;
+                }).join('');
+            }
+            renderCustomerDetail();
+            renderAllDebts();
+        }
+        function renderAllDebts() {
+            const box = document.getElementById('debtAll');
+            if (!box) return;
+            const rows = [...debts].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 10);
+            if (!rows.length) { box.innerHTML = '<div class="dv-empty">还没有欠款记录</div>'; return; }
+            box.innerHTML = rows.map(d => {
+                const c = customers.find(x => String(x.id) === String(d.customerId));
+                return `<div class="debt-row ${d.settled ? 'settled' : ''}">
+                    <span class="dr-date">${d.date}</span>
+                    <span class="da-name">${escapeHtml(c ? c.name : '未知')}</span>
+                    <span class="debt-dir ${d.dir === 'in' ? 'in' : 'out'}">${d.dir === 'in' ? '应收' : '应付'}</span>
+                    <span class="da-note">${escapeHtml(d.note || '-')}</span>
+                    <span class="dr-amt">¥${d.amount.toFixed(2)}</span>
+                    <span class="da-status" style="color:${d.settled ? '#7ff0a8' : '#f7b733'}">${d.settled ? '已结清' : '未结'}</span>
+                </div>`;
+            }).join('');
+        }
+        function renderCustomerDetail() {
+            const box = document.getElementById('custDetail');
+            const title = document.getElementById('custDetailTitle');
+            if (!box) return;
+            const c = customers.find(x => String(x.id) === String(activeCustomerId));
+            if (!c) {
+                box.innerHTML = '<div class="dv-empty">先在左侧选择一个客户</div>';
+                if (title) title.textContent = '📒 欠款流水';
+                return;
+            }
+            if (title) title.textContent = '📒 ' + c.name + ' · 欠款流水';
+            const rows = debts.filter(d => String(d.customerId) === String(c.id))
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            const bal = rows.filter(d => !d.settled).reduce((s2, d) => s2 + (d.dir === 'in' ? d.amount : -d.amount), 0);
+            box.innerHTML = `
+                <div class="form-mini" style="margin-bottom:10px">
+                    <select id="debtDir">
+                        <option value="in">应收（对方欠我）</option>
+                        <option value="out">应付（我欠对方）</option>
+                    </select>
+                    <input type="number" id="debtAmount" placeholder="金额" step="0.01">
+                    <input type="date" id="debtDate" value="${toDateStr(new Date())}">
+                    <input type="text" id="debtNote" placeholder="事由 / 备注">
+                </div>
+                <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+                    <button class="mini-btn ok" onclick="addDebt('${c.id}')">＋ 记一笔欠款</button>
+                    <button class="mini-btn danger" onclick="deleteCustomer('${c.id}')">删除该客户</button>
+                    <span style="margin-left:auto;font-size:11.5px;color:#9c93b3">净欠：<b style="color:${bal > 0 ? '#ff9b8f' : '#7ff0a8'}">¥${Math.abs(bal).toFixed(2)}</b></span>
+                </div>
+                <div>${rows.length ? rows.map(d => `
+                    <div class="debt-row ${d.settled ? 'settled' : ''}">
+                        <span class="dr-date">${d.date}</span>
+                        <span class="debt-dir ${d.dir === 'in' ? 'in' : 'out'}">${d.dir === 'in' ? '应收' : '应付'}</span>
+                        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(d.note || '-')}</span>
+                        <span class="dr-amt">¥${d.amount.toFixed(2)}</span>
+                        ${d.settled ? '<span style="font-size:10px;color:#7ff0a8">已结清</span>'
+                        : `<button class="mini-btn ok" onclick="settleDebt('${d.id}')">结清</button>`}
+                        <button class="mini-btn danger" onclick="removeDebt('${d.id}')">删</button>
+                    </div>`).join('') : '<div class="dv-empty">暂无欠款记录</div>'}</div>`;
+        }
+        function addDebt(customerId) {
+            const amount = parseFloat(document.getElementById('debtAmount').value);
+            if (!amount || amount <= 0) return showToast('请填写正确金额', true);
+            debts.unshift({
+                id: Date.now(),
+                customerId: customerId,
+                dir: document.getElementById('debtDir').value,
+                amount: amount,
+                date: document.getElementById('debtDate').value || toDateStr(new Date()),
+                note: document.getElementById('debtNote').value.trim(),
+                settled: false
+            });
+            persist(); renderCustomers(); showToast('已记录 ¥' + amount.toFixed(2));
+        }
+        function settleDebt(id) {
+            const d = debts.find(x => String(x.id) === String(id));
+            if (!d) return;
+            d.settled = true; d.settledAt = toDateStr(new Date());
+            persist(); renderCustomers(); showToast('已结清');
+        }
+        function removeDebt(id) {
+            debts = debts.filter(x => String(x.id) !== String(id));
+            persist(); renderCustomers();
+        }
+        function deleteCustomer(id) {
+            if (!confirm('删除客户会同时删除其欠款记录，确定吗？')) return;
+            customers = customers.filter(c => String(c.id) !== String(id));
+            debts = debts.filter(d => String(d.customerId) !== String(id));
+            if (String(activeCustomerId) === String(id)) activeCustomerId = null;
+            persist(); renderCustomers();
+        }
+
+        /* ---------- 库存台账 ---------- */
+        function addInventory() {
+            const model = document.getElementById('invModel').value.trim();
+            const cost = parseFloat(document.getElementById('invCost').value) || 0;
+            if (!model) return showToast('请填写型号', true);
+            inventory.unshift({
+                id: Date.now(),
+                brand: document.getElementById('invBrand').value.trim(),
+                model: model,
+                storage: document.getElementById('invStorage').value.trim(),
+                color: document.getElementById('invColor').value.trim(),
+                cost: cost,
+                date: document.getElementById('invDate').value || toDateStr(new Date()),
+                status: 'in'
+            });
+            ['invBrand', 'invModel', 'invStorage', 'invColor', 'invCost'].forEach(id => document.getElementById(id).value = '');
+            persist(); renderInventory(); showToast('已入库：' + model);
+        }
+        function renderInventory() {
+            const box = document.getElementById('invList');
+            if (!box) return;
+            const inStock = inventory.filter(i => i.status !== 'sold');
+            const sold = inventory.filter(i => i.status === 'sold');
+            const stockCost = inStock.reduce((s2, i) => s2 + (i.cost || 0), 0);
+            const realized = sold.reduce((s2, i) => {
+                const t = trades.find(x => String(x.id) === String(i.tradeId));
+                return s2 + (t ? (t.profit || 0) : 0);
+            }, 0);
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('invCount', inStock.length);
+            setTxt('invCost', '¥' + stockCost.toFixed(0));
+            setTxt('invSold', sold.length);
+            setTxt('invProfit', '¥' + realized.toFixed(0));
+            const invStats = document.getElementById('invStats');
+            if (invStats) {
+                const avg = inStock.length ? stockCost / inStock.length : 0;
+                const priciest = [...inStock].sort((a, b) => (b.cost || 0) - (a.cost || 0))[0];
+                const oldest = [...inStock].sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
+                const days = oldest ? Math.max(0, Math.floor((Date.now() - new Date(oldest.date + 'T00:00:00').getTime()) / 86400000)) : 0;
+                invStats.innerHTML = [
+                    ['平均单台成本', '¥' + avg.toFixed(0)],
+                    ['最贵在库', priciest ? '¥' + (priciest.cost || 0).toFixed(0) : '-'],
+                    ['最久在库', days + ' 天'],
+                    ['已售占比', inventory.length ? Math.round(sold.length / inventory.length * 100) + '%' : '0%'],
+                    ['累计入库', inventory.length + ' 台']
+                ].map(x => `<div class="ds-item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+            }
+            if (!inventory.length) { box.innerHTML = '<div class="dv-empty">台账是空的，先登记一台入库机器</div>'; return; }
+            box.innerHTML = `<table id="invTable"><thead><tr>
+                <th style="width:30%">机器</th><th style="width:12%">成本</th><th style="width:14%">入库日</th>
+                <th style="width:12%">状态</th><th style="width:32%">操作</th></tr></thead><tbody>
+                ${inventory.map(i => `<tr>
+                    <td title="${escapeHtml([i.brand, i.model, i.storage, i.color].filter(Boolean).join(' '))}">${escapeHtml([i.brand, i.model, i.storage, i.color].filter(Boolean).join(' ') || '-')}</td>
+                    <td>¥${(i.cost || 0).toFixed(0)}</td>
+                    <td style="color:#b8a9d9">${i.date}</td>
+                    <td><span class="inv-tag ${i.status === 'sold' ? 'sold' : 'in'}">${i.status === 'sold' ? '已售出' : '在库'}</span></td>
+                    <td style="white-space:nowrap">
+                        ${i.status === 'sold' ? '<span style="font-size:10px;color:#7d7594">已生成交易</span>'
+                        : `<button class="mini-btn ok" onclick="sellFromInventory('${i.id}')">售出记账</button>`}
+                        <button class="mini-btn danger" onclick="removeInventory('${i.id}')">删除</button>
+                    </td></tr>`).join('')}
+            </tbody></table>`;
+        }
+        function sellFromInventory(id) {
+            const item = inventory.find(i => String(i.id) === String(id));
+            if (!item) return;
+            editingId = null;
+            pendingInventoryId = item.id;
+            setSelectValue('businessType', 'phone'); toggleBusinessType();
+            setSelectValue('tradeType', 'self'); toggleTradeType();
+            setSelectValue('brand', item.brand || ''); setField('model', item.model || '');
+            setSelectValue('storage', item.storage || ''); setField('color', item.color || '');
+            setField('buyPrice', item.cost || 0); setField('sellPrice', 0);
+            switchView('record');
+            showToast('已填入机器信息，补上卖出价即可');
+        }
+        function removeInventory(id) {
+            inventory = inventory.filter(i => String(i.id) !== String(id));
+            persist(); renderInventory();
+        }
+
+        /* ---------- 月度报表 ---------- */
+        function openReport(month) {
+            if (month) reportMonth = month;
+            if (!reportMonth) reportMonth = toDateStr(new Date()).slice(0, 7);
+            openModal('📊 月度经营报表', '<div id="reportBody"></div>');
+            renderReport();
+        }
+        function renderReport() {
+            const body = document.getElementById('reportBody');
+            if (!body) return;
+            const list = trades.filter(t => t.date && t.date.startsWith(reportMonth));
+            const sum = (arr, k) => arr.reduce((s2, t) => s2 + (Number(t[k]) || 0), 0);
+            const income = list.reduce((s2, t) => s2 + (t.businessType === 'phone' ? (t.sellPrice || 0) : (t.incomeAmount || 0)), 0);
+            const cost = list.reduce((s2, t) => s2 + (t.businessType === 'phone' ? (t.tradeType === 'self' ? (t.buyPrice || 0) : (t.ownerPrice || 0)) : (t.expenseAmount || 0)) + (t.shippingCost || 0) + (t.otherCost || 0), 0);
+            const profit = sum(list, 'profit');
+            const kpi = (label, val, color) => `<div class="rep-kpi"><span>${label}</span><b style="color:${color}">${val}</b></div>`;
+            const byType = ['phone', 'liquor', 'other'].map(k => ({
+                k,
+                name: k === 'phone' ? '📱 数码' : (k === 'liquor' ? '🍷 酒水' : '📦 其他'),
+                val: list.filter(t => t.businessType === k).reduce((s2, t) => s2 + (t.profit || 0), 0),
+                cnt: list.filter(t => t.businessType === k).length
+            }));
+            const maxType = Math.max(1, ...byType.map(x => Math.abs(x.val)));
+            const top = [...list].sort((a, b) => (b.profit || 0) - (a.profit || 0)).slice(0, 5);
+            const days = new Set(list.map(t => t.date)).size;
+            body.innerHTML = `
+                <div class="tool-row" style="margin-top:0">
+                    <input type="month" class="date-input" id="reportMonth" value="${reportMonth}" onchange="reportMonth=this.value;renderReport()">
+                    <button class="mini-btn ok" onclick="exportMonthCsv()">导出该月 CSV</button>
+                    <button class="mini-btn" onclick="window.print()">打印</button>
+                    <span class="tool-spacer"></span>
+                    <span style="font-size:11px;color:#8f87a6">共 ${days} 个营业日</span>
+                </div>
+                <div class="rep-kpis">
+                    ${kpi('交易笔数', list.length, '#f2ecff')}
+                    ${kpi('销售/收入', '¥' + income.toFixed(0), '#2ecc71')}
+                    ${kpi('成本/支出', '¥' + cost.toFixed(0), '#e74c3c')}
+                    ${kpi('净利润', '¥' + profit.toFixed(2), profit >= 0 ? '#2ecc71' : '#e74c3c')}
+                    ${kpi('股东分红 50%', '¥' + (profit * 0.5).toFixed(2), '#f39c12')}
+                    ${kpi('平均单笔利润', '¥' + (list.length ? profit / list.length : 0).toFixed(0), '#9b59b6')}
+                </div>
+                <div class="rep-sub">业务分布</div>
+                ${byType.map(x => `
+                    <div class="rep-row">
+                        <span style="width:64px">${x.name}</span>
+                        <div class="dv-track" style="flex:1"><div class="dv-fill" style="width:${Math.max(3, Math.abs(x.val) / maxType * 100)}%"></div></div>
+                        <span class="rr-val">¥${x.val.toFixed(0)}</span>
+                        <span style="width:54px;text-align:right;color:#8f87a6">${x.cnt} 笔</span>
+                    </div>`).join('')}
+                <div class="rep-sub">利润 TOP 5</div>
+                ${top.length ? top.map((t, i) => `
+                    <div class="rep-row">
+                        <span style="width:18px;color:#b9adda">${i + 1}</span>
+                        <span class="rr-name">${escapeHtml(t.date)} · ${escapeHtml(t.businessType === 'phone' ? [t.brand, t.model].filter(Boolean).join(' ') : (t.businessName || '业务'))}</span>
+                        <span class="rr-val">¥${(t.profit || 0).toFixed(2)}</span>
+                    </div>`).join('') : '<div class="dv-empty">该月暂无交易</div>'}`;
+        }
+        function exportMonthCsv() {
+            const list = trades.filter(t => t.date && t.date.startsWith(reportMonth));
+            exportToExcel(list);
+        }
+
+        /* ---------- 设置 / 主题 / 密码 ---------- */
+        function renderSettings() {
+            const t = document.getElementById('setTarget');
+            const l = document.getElementById('setLowProfit');
+            if (t) t.value = settings.target;
+            if (l) l.value = settings.lowProfit;
+            document.querySelectorAll('.accent-dot').forEach(d =>
+                d.classList.toggle('active', d.getAttribute('data-accent') === (settings.accent || 'violet')));
+            const pinStatus = document.getElementById('pinStatus');
+            if (pinStatus) pinStatus.textContent = settings.pin ? '已开启密码锁，每次打开都要输入密码。' : '未设置密码，打开即进入。';
+            const lb = document.getElementById('lastBackupText');
+            if (lb) lb.textContent = settings.lastBackup ? new Date(settings.lastBackup).toLocaleString('zh-CN') : '从未备份';
+
+            const ds = document.getElementById('dataStats');
+            if (ds) {
+                const photos = trades.filter(t => t.photo).length;
+                const stats = [
+                    ['交易记录', trades.length],
+                    ['凭证图片', photos],
+                    ['客户档案', customers.length],
+                    ['在库机器', inventory.filter(i => i.status !== 'sold').length],
+                    ['回收站', trash.length]
+                ];
+                ds.innerHTML = stats.map(x => `<div class="ds-item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+            }
+            const bar = document.getElementById('storageBar');
+            const stxt = document.getElementById('storageText');
+            if (bar && stxt) {
+                let bytes = 0;
+                ['haolingTrades', 'haolingTrash', 'haolingCustomers', 'haolingDebts',
+                    'haolingInventory', 'haolingPayouts', 'haolingTemplates', 'haolingSettings'].forEach(k => {
+                        const v = localStorage.getItem(k);
+                        if (v) bytes += v.length * 2;
+                    });
+                const mb = bytes / 1048576;
+                bar.style.width = Math.min(100, mb / 5 * 100).toFixed(1) + '%';
+                bar.style.background = mb > 4 ? 'linear-gradient(90deg,#e67e22,#e74c3c)' : '';
+                stxt.textContent = mb.toFixed(2) + ' MB / 5 MB';
+            }
+        }
+        function saveGoalSettings() {
+            settings.target = Math.max(0, parseFloat(document.getElementById('setTarget').value) || 0);
+            settings.lowProfit = Math.max(0, parseFloat(document.getElementById('setLowProfit').value) || 0);
+            persist(); renderSettings(); renderDashboardCharts(); renderTrades();
+            showToast('目标与预警已保存');
+        }
+        function setAccent(a) {
+            settings.accent = a; persist(); applyAccent(); renderSettings();
+            showToast('已切换强调色');
+        }
+        function applyAccent() {
+            document.documentElement.setAttribute('data-accent', settings.accent || 'violet');
+        }
+        function setPin() {
+            const cur = settings.pin || '';
+            const old = prompt(cur ? '请输入当前密码：' : '首次设置密码，直接留空点确定即可：');
+            if (old === null) return;
+            if (cur && old !== cur) return showToast('当前密码不正确', true);
+            const p = prompt('设置新密码（4-6 位数字）：');
+            if (p === null) return;
+            if (!/^\d{4,6}$/.test(p)) return showToast('密码必须是 4-6 位数字', true);
+            settings.pin = p; persist(); renderSettings(); showToast('密码已设置');
+        }
+        function removePin() {
+            if (!settings.pin) return showToast('当前没有设置密码');
+            const old = prompt('请输入当前密码以关闭密码锁：');
+            if (old !== settings.pin) return showToast('密码不正确', true);
+            settings.pin = ''; persist(); renderSettings(); showToast('密码锁已关闭');
+        }
+        function showLock() {
+            const el = document.getElementById('lockScreen');
+            if (!el) return;
+            el.classList.add('show');
+            setTimeout(() => { const i = document.getElementById('lockInput'); if (i) i.focus(); }, 250);
+        }
+        function unlockApp() {
+            const inp = document.getElementById('lockInput');
+            const err = document.getElementById('lockErr');
+            if (!inp) return;
+            if (inp.value === settings.pin) {
+                document.getElementById('lockScreen').classList.remove('show');
+                inp.value = ''; if (err) err.textContent = '';
+            } else {
+                if (err) err.textContent = '密码不正确，请重试';
+                inp.classList.add('shake');
+                setTimeout(() => inp.classList.remove('shake'), 400);
+                inp.value = '';
+            }
+        }
+
+        /* ---------- 备份提醒 ---------- */
+        function refreshBackupBanner() {
+            const el = document.getElementById('backupBanner');
+            if (!el) return;
+            if (!trades.length) { el.style.display = 'none'; return; }
+            const last = settings.lastBackup ? new Date(settings.lastBackup).getTime() : 0;
+            const days = last ? Math.floor((Date.now() - last) / 86400000) : 999;
+            if (days < 7) { el.style.display = 'none'; return; }
+            el.style.display = 'flex';
+            const txt = document.getElementById('backupBannerText');
+            if (txt) txt.innerHTML = last
+                ? `数据已经有 <b>${days}</b> 天没有备份了，建议立即导出一次。`
+                : `还没有备份过数据，建议立即导出一次，防止手机丢失或清理缓存导致数据丢失。`;
+        }
+        function dismissBackupBanner() {
+            const el = document.getElementById('backupBanner');
+            if (el) el.style.display = 'none';
+        }
+        function markBackup() {
+            settings.lastBackup = new Date().toISOString();
+            persist(); renderSettings(); refreshBackupBanner();
+        }
+
+        /* ---------- 弹窗 / 清空 ---------- */
+        function openModal(title, html) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('modalMask').classList.add('show');
+        }
+        function closeModal() {
+            document.getElementById('modalMask').classList.remove('show');
+        }
+        function wipeAllData() {
+            if (!confirm('确定清空全部数据？建议先备份！')) return;
+            if (!confirm('再次确认：交易、客户、库存、分红发放全部清空且不可恢复。')) return;
+            trades = []; trash = []; customers = []; debts = []; inventory = []; payouts = {}; templates = [];
+            persist(); renderTrades(); updateStats(); renderTrash(); renderCustomers();
+            renderInventory(); renderTemplates(); updateDividendList(); refreshBackupBanner();
+            showToast('已清空全部数据');
+        }
+
         // ==================== PWA Service Worker 注册 ====================
         function registerServiceWorker() {
             if ('serviceWorker' in navigator) {
