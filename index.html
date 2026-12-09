@@ -101,7 +101,7 @@
             justify-content: center;
             font-size: 22px;
             background: linear-gradient(135deg, #a855f7, #e67e22);
-            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+            box-shadow: 0 4px 16px rgba(var(--ac-rgb), 0.4);
         }
         .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
         .brand-sub { font-size: 11px; color: #888; margin-top: 2px; }
@@ -138,7 +138,7 @@
             background: linear-gradient(90deg, rgba(168,85,247,0.28), rgba(168,85,247,0.06));
             color: #fff;
             font-weight: 600;
-            box-shadow: inset 3px 0 0 #a855f7;
+            box-shadow: inset 3px 0 0 var(--ac);
         }
         .nav-icon { font-size: 18px; width: 22px; text-align: center; }
         .nav-badge {
@@ -310,7 +310,7 @@
             border: 1px solid rgba(155,89,182,0.3);
         }
         .dividend-badge span:first-child { font-size: 13px; color: #ccc; }
-        .dividend-badge strong { font-size: 22px; color: #9b59b6; text-shadow: 0 0 14px rgba(155,89,182,0.6); }
+        .dividend-badge strong { font-size: 22px; color: var(--ac); text-shadow: 0 0 14px rgba(var(--ac-rgb),0.6); }
         .breakdown { margin-top: 16px; }
         .breakdown-title { font-size: 12px; color: #888; margin-bottom: 10px; display: flex; justify-content: space-between; }
         .breakdown-row { margin-bottom: 10px; }
@@ -337,7 +337,7 @@
         }
         .submit-zone .btn { margin-top: 0; }
         .submit-zone .btn-primary {
-            background: linear-gradient(90deg, #f39c12, #e74c3c, #a855f7);
+            background: linear-gradient(90deg, #f39c12, #e74c3c, var(--ac));
             background-size: 200% 100%;
             animation: submitFlow 4s linear infinite;
             font-size: 17px;
@@ -373,7 +373,7 @@
             .nav { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; }
             .nav-label, .sidebar-footer { display: none; }
             .nav-item { width: auto; flex-shrink: 0; padding: 9px 12px; margin: 0; }
-            .nav-item.active { box-shadow: inset 0 -3px 0 #a855f7; }
+            .nav-item.active { box-shadow: inset 0 -3px 0 var(--ac); }
             .nav-badge { display: none; }
             .main-area { padding: 14px 16px 30px; }
             .topbar { justify-content: center; text-align: center; }
@@ -607,7 +607,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #f39c12, #e74c3c, #9b59b6);
+            background: linear-gradient(90deg, #f39c12, #e74c3c, var(--ac));
             border-radius: 16px 16px 0 0;
         }
         
@@ -790,7 +790,7 @@
         }
         
         .list-panel:hover {
-            box-shadow: 0 8px 32px rgba(155, 89, 182, 0.2);
+            box-shadow: 0 8px 32px rgba(var(--ac-rgb), 0.2);
         }
         
         .list-panel h2 {
@@ -799,8 +799,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #9b59b6;
-            text-shadow: 0 0 10px rgba(155, 89, 182, 0.3);
+            color: var(--ac);
+            text-shadow: 0 0 10px rgba(var(--ac-rgb), 0.3);
         }
         .list-panel h2 span {
             color: #888;
@@ -1139,7 +1139,7 @@
             width: 100%;
             max-width: 38px;
             border-radius: 6px 6px 2px 2px;
-            background: linear-gradient(180deg, #a855f7, #6d28d9);
+            background: linear-gradient(180deg, var(--ac-soft), var(--ac));
             box-shadow: 0 0 12px rgba(168,85,247,0.5);
             min-height: 3px;
             transition: height 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
@@ -1202,7 +1202,7 @@
         .goal-fill {
             height: 100%;
             border-radius: 8px;
-            background: linear-gradient(90deg, #f39c12, #e67e22, #a855f7);
+            background: linear-gradient(90deg, #f39c12, #e67e22, var(--ac));
             background-size: 200% 100%;
             box-shadow: 0 0 12px rgba(243,156,18,0.6);
             width: 0;
@@ -1315,7 +1315,7 @@
         /* 表格行交替底色 + 左侧色条 */
         #tradeTable tbody tr { position: relative; }
         #tradeTable tbody tr td:first-child { border-left: 3px solid transparent; }
-        #tradeTable tbody tr:hover td:first-child { border-left-color: #a855f7; }
+        #tradeTable tbody tr:hover td:first-child { border-left-color: var(--ac); }
         #tradeTable tbody tr.row-phone td:first-child { border-left-color: rgba(52,152,219,0.5); }
         #tradeTable tbody tr.row-liquor td:first-child { border-left-color: rgba(155,89,182,0.5); }
         #tradeTable tbody tr.row-other td:first-child { border-left-color: rgba(230,126,34,0.5); }
@@ -1419,7 +1419,7 @@
         .dv-fill {
             height: 100%;
             border-radius: 5px;
-            background: linear-gradient(90deg, #9b59b6, #e67e22, #f39c12);
+            background: linear-gradient(90deg, var(--ac), #e67e22, #f39c12);
             background-size: 200% 100%;
             box-shadow: 0 0 10px rgba(155,89,182,0.5);
             transition: width 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -1914,7 +1914,7 @@
             background: linear-gradient(90deg, #fff 8%, var(--ac-soft) 52%, #f39c12 92%);
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .btn-primary { background: linear-gradient(90deg, var(--ac), #7c3aed) !important; }
+        .btn-primary { background: linear-gradient(90deg, var(--ac), rgba(var(--ac-rgb),0.72)) !important; }
 
         /* 顶部备份提醒 */
         .backup-banner {
@@ -2265,7 +2265,7 @@
                 <div class="icon">🤝</div>
                 <div class="stat-text">
                 <div class="label">股东分红总额</div>
-                <div class="value" id="shareholderDividend" style="color: #9b59b6;">¥0</div>
+                <div class="value" id="shareholderDividend" style="color: var(--ac);">¥0</div>
                 </div>
             </div>
             <div class="stat-card cost">
@@ -2575,7 +2575,7 @@
                     <div class="hero-value" id="previewProfit">¥0</div>
                     <div class="hero-formula" id="profitDetail">填写金额后自动计算</div>
                     <div class="dividend-badge">
-                        <span>🤝 股东分红（50%）</span>
+                        <span>🤝 股东分红（<b id="divRateLabel">50</b>%）</span>
                         <strong id="previewDividend">¥0</strong>
                     </div>
                 </div>
@@ -2595,7 +2595,7 @@
                     </div>
                 </div>
                 <div class="calc-tip" id="calcTip">
-                    💡 <strong>计算规则</strong><br>选择业务类型并填写金额后，这里会实时拆解收入、成本与费用，利润的 50% 计入股东分红。
+                    💡 <strong>计算规则</strong><br>选择业务类型并填写金额后，这里会实时拆解收入、成本与费用，利润的 <b id="divRateLabel2">50</b>% 计入股东分红。
                 </div>
                 <div class="submit-zone">
                     <button type="submit" form="tradeForm" class="btn btn-primary" id="submitBtn">✅ 记录交易</button>
@@ -2699,7 +2699,7 @@
             <div class="view" id="view-dividend" style="display:none">
                 <!-- 分红统计概览 -->
                 <div class="dividend-summary">
-                    <div class="summary-chip" style="--chip-color:#9b59b6">
+                    <div class="summary-chip" style="--chip-color:var(--ac)">
                         <div class="chip-label">💰 股东分红总额</div>
                         <div class="chip-value" id="dvTotal">¥0</div>
                     </div>
@@ -2719,7 +2719,7 @@
                         <div class="chip-label">✅ 已发放分红</div>
                         <div class="chip-value" id="dvPaid">¥0</div>
                     </div>
-                    <div class="summary-chip" style="--chip-color:#9b59b6">
+                    <div class="summary-chip" style="--chip-color:var(--ac)">
                         <div class="chip-label">📊 日均分红</div>
                         <div class="chip-value" id="dvAvg">¥0</div>
                     </div>
@@ -2728,20 +2728,20 @@
                 <!-- 分红趋势图 -->
                 <div class="chart-card dividend-trend-card">
                     <h3>📈 每日分红趋势</h3>
-                    <div class="chart-sub">最近有交易日期的分红金额 · 利润 × 50%</div>
+                    <div class="chart-sub">最近有交易日期的分红金额 · 利润 × <span id="divRateLabel3">50</span>%</div>
                     <div class="bar-chart" id="dividendTrend"></div>
                 </div>
 
                 <!-- 分红明细 + 侧栏 -->
                 <div class="dv-bottom-grid">
                     <div class="dividend-panel dv-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px 22px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 0; position: relative;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12, #9b59b6); border-radius: 16px 16px 0 0;"></div>
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12, var(--ac)); border-radius: 16px 16px 0 0;"></div>
                         <div class="dv-panel-head">
                             <div class="dv-ph-left">
                                 <span class="dv-title-icon">📊</span>
                                 <div>
                                     <div class="dv-ph-title">股东分红明细</div>
-                                    <div class="dv-ph-sub">按日期汇总 · 每日利润 × 50%</div>
+                                    <div class="dv-ph-sub">按日期汇总 · 每日利润 × <span id="divRateLabel4">50</span>%</div>
                                 </div>
                             </div>
                             <div class="dv-ph-right">
@@ -2756,7 +2756,7 @@
                     <aside class="dv-side">
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">💡</span>分红规则</h4>
-                            <p>每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总。<br>每行可标记「发放 / 撤销」，用来跟踪还有多少分红没结。</p>
+                            <p>每笔交易利润按 <b><span id="divRateLabel5">50</span>%</b> 计入股东分红（可在「数据管理 → 分红比例」调整），按自然日汇总。<br>每行可标记「发放 / 撤销」，用来跟踪还有多少分红没结。</p>
                         </div>
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">🏆</span>单日分红 TOP 3</h4>
@@ -2843,7 +2843,7 @@
                         <div class="chip-label">✅ 已售出</div>
                         <div class="chip-value" id="invSold">0</div>
                     </div>
-                    <div class="summary-chip" style="--chip-color:#9b59b6">
+                    <div class="summary-chip" style="--chip-color:var(--ac)">
                         <div class="chip-label">📈 已实现利润</div>
                         <div class="chip-value" id="invProfit">¥0</div>
                     </div>
@@ -2891,7 +2891,8 @@
                 <p class="set-desc">浏览器缓存可能被清理，建议每周导出一次 JSON 备份。</p>
                 <div class="set-row"><span>上次备份</span><b id="lastBackupText">从未备份</b></div>
                 <div class="set-row"><span>提醒规则</span><b>超过 7 天在概览页提示</b></div>
-                <div class="set-row" style="border-bottom:none"><span>备份内容</span><b>交易 / 客户 / 库存 / 分红发放</b></div>
+                <div class="set-row"><span>备份内容</span><b>交易 / 客户 / 库存 / 分红发放</b></div>
+                <div class="set-row" style="border-bottom:none"><span>凭证图片</span><b style="color:#f7b733">只存本机，不写入 JSON</b></div>
                 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                     <button class="mini-btn ok" onclick="saveDataToFile()">立即备份 JSON</button>
                     <button class="mini-btn" onclick="exportToExcel()">导出 CSV</button>
@@ -2908,9 +2909,12 @@
                     <label class="set-label">低利润预警（元）
                         <input type="number" id="setLowProfit" min="0" step="10" value="50">
                     </label>
+                    <label class="set-label">股东分红比例（%）
+                        <input type="number" id="setDivRate" min="1" max="100" step="5" value="50">
+                    </label>
                 </div>
                 <button class="mini-btn ok" style="margin-top:10px" onclick="saveGoalSettings()">保存设置</button>
-                <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。</p>
+                <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。分红比例会同步到概览、明细、分红页与月报的所有数字。</p>
             </div>
 
             <div class="panel-box">
@@ -2948,6 +2952,7 @@
 
         <div class="panel-box" style="margin-top:16px">
             <h3>🗑️ 回收站 <span class="trash-count" id="trashCount">0</span>
+                <span class="dv-side-tip" style="margin-left:8px;padding:2px 8px;font-size:10px">保留 7 天，到期自动清除</span>
                 <button class="mini-btn danger" style="margin-left:auto" onclick="clearTrash()">清空回收站</button>
             </h3>
             <div class="trash-list" id="trashList"></div>
@@ -2994,9 +2999,70 @@
         let inventory = [];        // 库存台账
         let payouts = {};          // 分红发放标记 { 'YYYY-MM-DD': {paid, paidAt, amount} }
         let templates = [];        // 常用模板
-        let settings = { target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '' };
+        let settings = { target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '', dividendRate: 0.5 };
         let editingId = null;      // 正在编辑的交易 id
-        let pendingPhoto = null;   // 待保存的凭证 dataURL
+        let pendingPhoto = null;      // 待保存的凭证 dataURL（内存中）
+        let pendingPhotoId = null;    // 编辑时沿用的已有凭证 ID
+        let photoDirty = false;       // 本次是否改动了凭证
+
+        /* ---------- 凭证照片：IndexedDB（不占 localStorage 配额） ---------- */
+        const PHOTO_DB = 'haoling-media', PHOTO_STORE = 'photos';
+        let _pdb = null;
+        function photoDb() {
+            return new Promise((res, rej) => {
+                if (_pdb) return res(_pdb);
+                if (!window.indexedDB) return rej(new Error('no-idb'));
+                const req = indexedDB.open(PHOTO_DB, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(PHOTO_STORE)) db.createObjectStore(PHOTO_STORE);
+                };
+                req.onsuccess = () => { _pdb = req.result; res(_pdb); };
+                req.onerror = () => rej(req.error);
+            });
+        }
+        function putPhoto(key, dataUrl) {
+            return photoDb().then(db => new Promise((res, rej) => {
+                const tx = db.transaction(PHOTO_STORE, 'readwrite');
+                tx.objectStore(PHOTO_STORE).put(dataUrl, String(key));
+                tx.oncomplete = () => res(true);
+                tx.onerror = () => rej(tx.error);
+            })).catch(e => false);
+        }
+        function getPhoto(key) {
+            return photoDb().then(db => new Promise(res => {
+                const tx = db.transaction(PHOTO_STORE, 'readonly');
+                const r = tx.objectStore(PHOTO_STORE).get(String(key));
+                r.onsuccess = () => res(r.result || null);
+                r.onerror = () => res(null);
+            })).catch(() => null);
+        }
+        function delPhoto(key) {
+            if (!key) return;
+            photoDb().then(db => {
+                const tx = db.transaction(PHOTO_STORE, 'readwrite');
+                tx.objectStore(PHOTO_STORE).delete(String(key));
+            }).catch(() => {});
+        }
+        function newPhotoKey() { return 'p' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); }
+        function hasPhoto(t) { return !!(t && (t.photoId || t.photo)); }
+        // 把历史 dataURL 凭证搬进 IndexedDB，写完才清空字段（失败不丢图）
+        function migratePhotos() {
+            const all = [...trades, ...trash.map(it => it.trade || {})];
+            const todo = all.filter(t => t && t.photo && !t.photoId);
+            if (!todo.length) return;
+            let left = todo.length, moved = 0;
+            todo.forEach(t => {
+                const key = newPhotoKey();
+                putPhoto(key, t.photo).then(ok => {
+                    if (ok) { delete t.photo; t.photoId = key; moved++; }
+                    if (--left === 0) {
+                        if (moved) { persist(); renderTrades(); }
+                        if (moved) showToast('已将 ' + moved + ' 张凭证转入本地图库，释放存储空间');
+                    }
+                });
+            });
+        }
         let pendingInventoryId = null;
         let activeCustomerId = null;
         let reportMonth = '';
@@ -3145,7 +3211,7 @@
                 const byDate = {};
                 trades.forEach(t => {
                     if (!byDate[t.date]) byDate[t.date] = 0;
-                    byDate[t.date] += (t.profit || 0) * 0.5;
+                    byDate[t.date] += (t.profit || 0) * divRate();
                 });
                 const dates = Object.keys(byDate).sort().reverse().slice(0, 6);
                 if (!dates.length) {
@@ -3396,9 +3462,9 @@
             detailEl.textContent = detail;
             
             // 更新分红预览
-            const dividend = profit * 0.5;
+            const dividend = profit * divRate();
             dividendEl.textContent = '¥' + dividend.toFixed(2);
-            dividendEl.style.color = dividend >= 0 ? '#9b59b6' : '#e74c3c';
+            dividendEl.style.color = dividend >= 0 ? 'var(--ac)' : '#e74c3c';
 
             // 更新利润构成拆解
             let income = 0, cost = 0, extra = 0;
@@ -3500,8 +3566,20 @@
                 trade.profit = trade.incomeAmount - trade.expenseAmount - trade.shippingCost - trade.otherCost;
             }
             
-            // 凭证 & 库存关联
-            if (pendingPhoto) trade.photo = pendingPhoto;
+            // 凭证 & 库存关联（图片只存 IndexedDB，交易里只留引用）
+            if (photoDirty) {
+                if (pendingPhoto) {
+                    const key = newPhotoKey();
+                    trade.photoId = key;
+                    delete trade.photo;
+                    putPhoto(key, pendingPhoto);
+                } else {
+                    trade.photoId = null;
+                    delete trade.photo;
+                }
+            } else if (pendingPhotoId) {
+                trade.photoId = pendingPhotoId;
+            }
             if (pendingInventoryId) {
                 const inv = inventory.find(i => String(i.id) === String(pendingInventoryId));
                 if (inv) { inv.status = 'sold'; inv.soldAt = trade.date; inv.tradeId = trade.id; }
@@ -3517,7 +3595,7 @@
                 trades.unshift(trade);
             }
             editingId = null;
-            pendingPhoto = null;
+            pendingPhoto = null; pendingPhotoId = null; photoDirty = false;
 
             persist();
 
@@ -3590,7 +3668,7 @@
             set('sumProfit', vals.all);
             set('sumPhone', vals.phone);
             set('sumLiquor', vals.liquor);
-            set('sumDividend', vals.all * 0.5);
+            set('sumDividend', vals.all * divRate());
         }
 
         // 渲染交易列表
@@ -3708,7 +3786,7 @@
                     remark = remarkParts.length > 0 ? remarkParts.join(' | ') : '-';
                 }
                 
-                if (trade.photo) {
+                if (hasPhoto(trade)) {
                     detail += ` <span class="photo-badge" onclick="event.stopPropagation();showPhoto('${trade.id}')">📷 凭证</span>`;
                 }
                 const low = lowLimit > 0 && (trade.profit || 0) < lowLimit;
@@ -3748,7 +3826,7 @@
             const totalIncome = phoneProfit + liquorProfit + otherProfit;
 
             // 计算股东分红（利润的一半）
-            const totalDividend = totalIncome * 0.5;
+            const totalDividend = totalIncome * divRate();
 
             document.getElementById('phoneProfit').textContent = '¥' + phoneProfit.toFixed(2);
             document.getElementById('phoneProfit').style.color = phoneProfit >= 0 ? '#2ecc71' : '#e74c3c';
@@ -3763,7 +3841,7 @@
             document.getElementById('totalIncome').style.color = totalIncome >= 0 ? '#2ecc71' : '#e74c3c';
             
             document.getElementById('shareholderDividend').textContent = '¥' + totalDividend.toFixed(2);
-            document.getElementById('shareholderDividend').style.color = totalDividend >= 0 ? '#9b59b6' : '#e74c3c';
+            document.getElementById('shareholderDividend').style.color = totalDividend >= 0 ? 'var(--ac)' : '#e74c3c';
             
             document.getElementById('totalCount').textContent = trades.length;
             
@@ -3812,7 +3890,7 @@
             });
 
             Object.keys(dailyStats).forEach(date => {
-                dailyStats[date].dividend = dailyStats[date].profit * 0.5;
+                dailyStats[date].dividend = dailyStats[date].profit * divRate();
             });
 
             const sortedDates = Object.keys(dailyStats).sort((a, b) => b.localeCompare(a));
@@ -3867,8 +3945,8 @@
             }
 
             // 分红构成（数码 / 其他）
-            const compPhone = sortedDates.reduce((s, d) => s + dailyStats[d].phoneProfit, 0) * 0.5;
-            const compOther = sortedDates.reduce((s, d) => s + dailyStats[d].otherProfit, 0) * 0.5;
+            const compPhone = sortedDates.reduce((s, d) => s + dailyStats[d].phoneProfit, 0) * divRate();
+            const compOther = sortedDates.reduce((s, d) => s + dailyStats[d].otherProfit, 0) * divRate();
             const compMax = Math.max(Math.abs(compPhone), Math.abs(compOther), 1);
             const cp = document.getElementById('dvCompPhone');
             const co = document.getElementById('dvCompOther');
@@ -3932,7 +4010,17 @@
             const t = trades.find(x => String(x.id) === String(id));
             if (!t) return;
             if (!confirm('删除后可在「数据管理 → 回收站」恢复，确定删除这条记录吗？')) return;
-            trash.unshift({ trade: t, deletedAt: Date.now() });
+            // 回滚该交易绑定的库存（售出 → 在库），并记下以便撤销时还原
+            const rollbackInv = [];
+            inventory.forEach(inv => {
+                if (String(inv.tradeId) === String(id)) {
+                    inv.status = 'in';
+                    delete inv.soldAt;
+                    delete inv.tradeId;
+                    rollbackInv.push(inv.id);
+                }
+            });
+            trash.unshift({ trade: t, deletedAt: Date.now(), invIds: rollbackInv });
             if (trash.length > 200) trash.pop();
             trades = trades.filter(x => String(x.id) !== String(id));
             persist();
@@ -3940,6 +4028,7 @@
             updateStats();
             updateSaveStatus(false);
             renderTrash();
+            if (rollbackInv.length) { renderInventory(); showToast('已移入回收站，库存已回滚为在库', false, '撤销', restoreLastDeleted); return; }
             showToast('已移入回收站', false, '撤销', restoreLastDeleted);
         }
         
@@ -4150,7 +4239,7 @@
                 }
                 
                 csv += [t.date, businessType, detail, income, expense, shippingCost, otherCost,
-                    (t.profit || 0).toFixed(2), remark, t.photo ? '有' : ''].map(csvCell).join(',') + '\n';
+                    (t.profit || 0).toFixed(2), remark, hasPhoto(t) ? '有' : ''].map(csvCell).join(',') + '\n';
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -4182,6 +4271,15 @@
                 showToast('本地存储已满，建议导出备份后清理凭证图片', true);
             }
         }
+        // 分红比例（0-1），默认 50%
+        function divRate() {
+            try {
+                const r = Number(settings && settings.dividendRate);
+                if (isFinite(r) && r > 0 && r <= 1) return r;
+            } catch (e) {}
+            return 0.5;
+        }
+        function divPct() { return Math.round(divRate() * 100); }
         function loadExtras() {
             trash = readStore('haolingTrash', []) || [];
             customers = readStore('haolingCustomers', []) || [];
@@ -4189,12 +4287,18 @@
             inventory = readStore('haolingInventory', []) || [];
             payouts = readStore('haolingPayouts', {}) || {};
             templates = readStore('haolingTemplates', []) || [];
-            settings = Object.assign({ target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '' }, readStore('haolingSettings', {}) || {});
+            settings = Object.assign({ target: 10000, lowProfit: 50, accent: 'violet', pin: '', lastBackup: '', dividendRate: 0.5 }, readStore('haolingSettings', {}) || {});
+            const purged = purgeExpiredTrash();
             const invDate = document.getElementById('invDate');
             if (invDate) invDate.valueAsDate = new Date();
             renderTemplates(); renderSettings(); renderTrash();
+            if (purged > 0) setTimeout(() => showToast('已自动清理 ' + purged + ' 条超过 7 天的回收站记录'), 900);
             renderCustomers(); renderInventory();
-            refreshBackupBanner(); updateDividendList();
+            refreshBackupBanner();
+            migratePhotos();        // 历史 dataURL 凭证搬进 IndexedDB
+            updateStats();          // settings 就位后重算，保证分红比例生效
+            updateDividendList();
+            renderRecordSummary();
         }
         function applyImportedExtras(data) {
             if (Array.isArray(data.trash)) trash = data.trash;
@@ -4205,7 +4309,8 @@
             if (Array.isArray(data.templates)) templates = data.templates;
             if (data.settings) settings = Object.assign(settings, data.settings);
             persist(); applyAccent(); renderTemplates(); renderSettings(); renderTrash();
-            renderCustomers(); renderInventory(); refreshBackupBanner(); updateDividendList();
+            renderCustomers(); renderInventory(); refreshBackupBanner();
+            migratePhotos(); updateStats(); updateDividendList(); renderRecordSummary();
         }
         function escapeHtml(v) {
             return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
@@ -4265,8 +4370,15 @@
                 setField('customerName', t.customerName || '');
                 setField('otherRemark', t.remark || '');
             }
+            pendingPhotoId = t.photoId || null;
+            photoDirty = false;
             pendingPhoto = t.photo || null;
             renderPhotoPreview();
+            if (t.photoId && !t.photo) {
+                getPhoto(t.photoId).then(url => {
+                    if (url && String(editingId) === String(t.id)) { pendingPhoto = url; renderPhotoPreview(); }
+                });
+            }
             document.getElementById('formTitle').textContent = '✏️ 编辑交易';
             document.getElementById('submitBtn').textContent = '💾 保存修改';
             document.getElementById('cancelEditBtn').style.display = 'inline-flex';
@@ -4274,7 +4386,7 @@
             calculatePreview();
         }
         function cancelEdit() {
-            editingId = null; pendingPhoto = null; pendingInventoryId = null;
+            editingId = null; pendingPhoto = null; pendingPhotoId = null; photoDirty = false; pendingInventoryId = null;
             resetEditUI(); renderPhotoPreview(); clearForm();
             showToast('已取消编辑');
         }
@@ -4343,7 +4455,8 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = () => compressImage(reader.result, 900, 0.62, url => {
-                pendingPhoto = url; renderPhotoPreview(); showToast('凭证已就绪，保存交易时一起存');
+                pendingPhoto = url; photoDirty = true; pendingPhotoId = null;
+                renderPhotoPreview(); showToast('凭证已就绪，保存交易时一起存');
             });
             reader.readAsDataURL(file);
             e.target.value = '';
@@ -4361,7 +4474,7 @@
             img.onerror = () => showToast('图片读取失败，请换一张', true);
             img.src = src;
         }
-        function removePhoto() { pendingPhoto = null; renderPhotoPreview(); }
+        function removePhoto() { pendingPhoto = null; photoDirty = true; pendingPhotoId = null; renderPhotoPreview(); }
         function renderPhotoPreview() {
             const box = document.getElementById('photoPreview');
             const thumb = document.getElementById('photoThumb');
@@ -4371,8 +4484,16 @@
         }
         function showPhoto(id) {
             const t = trades.find(x => String(x.id) === String(id));
-            if (!t || !t.photo) return showToast('这条记录没有凭证', true);
-            openModal('📷 交易凭证 · ' + t.date, `<img src="${t.photo}" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)">`);
+            if (!t) return showToast('记录不存在', true);
+            const render = url => `<img src="${url}" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)">`;
+            if (t.photo) { openModal('📷 交易凭证 · ' + t.date, render(t.photo)); return; }
+            if (!t.photoId) return showToast('这条记录没有凭证', true);
+            openModal('📷 交易凭证 · ' + t.date, '<div class="dv-empty">正在读取凭证…</div>');
+            getPhoto(t.photoId).then(url => {
+                const body = document.getElementById('modalBody');
+                if (!body) return;
+                body.innerHTML = url ? render(url) : '<div class="dv-empty">凭证图片已丢失（可能已被清理）</div>';
+            });
         }
 
         /* ---------- 回收站 ---------- */
@@ -4389,7 +4510,7 @@
                     : (t.businessName || '交易');
                 return `<div class="trash-row">
                     <span style="font-size:13px">🗑️</span>
-                    <span class="tr-main">${escapeHtml(t.date || '')} · ${escapeHtml(name)} · ¥${(t.profit || 0).toFixed(2)}</span>
+                    <span class="tr-main">${escapeHtml(t.date || '')} · ${escapeHtml(name)} · ¥${(t.profit || 0).toFixed(2)}<em style="font-style:normal;color:#7d7594;margin-left:6px">剩 ${trashDaysLeft(item)} 天</em></span>
                     <button class="mini-btn ok" onclick="restoreTrash(${i})">恢复</button>
                     <button class="mini-btn danger" onclick="purgeTrash(${i})">彻底删除</button>
                 </div>`;
@@ -4399,16 +4520,44 @@
             const item = trash.splice(index, 1)[0];
             if (!item) return;
             trades.push(item.trade);
+            // 若删除时回滚过库存，恢复时重新标记为已售出
+            if (item.invIds && item.invIds.length) {
+                item.invIds.forEach(iid => {
+                    const inv = inventory.find(i => String(i.id) === String(iid));
+                    if (inv) { inv.status = 'sold'; inv.soldAt = item.trade.date; inv.tradeId = item.trade.id; }
+                });
+                renderInventory();
+            }
             persist(); renderTrades(); updateStats(); renderTrash();
             showToast('已恢复 1 条记录');
         }
         function restoreLastDeleted() { restoreTrash(0); }
         function purgeTrash(index) {
+            const item = trash[index];
+            if (item && item.trade) { delPhoto(item.trade.photoId); }
             trash.splice(index, 1); persist(); renderTrash();
+        }
+        const TRASH_KEEP_DAYS = 7;
+        function purgeExpiredTrash() {
+            if (!trash.length) return 0;
+            const limit = Date.now() - TRASH_KEEP_DAYS * 86400000;
+            const before = trash.length;
+            trash.filter(it => it.deletedAt && it.deletedAt < limit)
+                 .forEach(it => { if (it.trade) delPhoto(it.trade.photoId); });
+            trash = trash.filter(it => !(it.deletedAt && it.deletedAt < limit));
+            const removed = before - trash.length;
+            if (removed > 0) persist();
+            return removed;
+        }
+        function trashDaysLeft(it) {
+            if (!it.deletedAt) return TRASH_KEEP_DAYS;
+            const used = Math.floor((Date.now() - it.deletedAt) / 86400000);
+            return Math.max(0, TRASH_KEEP_DAYS - used);
         }
         function clearTrash() {
             if (!trash.length) return showToast('回收站是空的');
             if (!confirm('确定清空回收站？清空后无法恢复。')) return;
+            trash.forEach(it => { if (it.trade) delPhoto(it.trade.photoId); });
             trash = []; persist(); renderTrash(); showToast('回收站已清空');
         }
 
@@ -4466,7 +4615,7 @@
 
         /* ---------- 分红发放 ---------- */
         function togglePayout(date) {
-            const stat = trades.filter(t => t.date === date).reduce((s2, t) => s2 + (t.profit || 0), 0) * 0.5;
+            const stat = trades.filter(t => t.date === date).reduce((s2, t) => s2 + (t.profit || 0), 0) * divRate();
             if (payouts[date] && payouts[date].paid) {
                 delete payouts[date];
                 showToast(date + ' 已撤销发放标记', true);
@@ -4733,8 +4882,8 @@
                     ${kpi('销售/收入', '¥' + income.toFixed(0), '#2ecc71')}
                     ${kpi('成本/支出', '¥' + cost.toFixed(0), '#e74c3c')}
                     ${kpi('净利润', '¥' + profit.toFixed(2), profit >= 0 ? '#2ecc71' : '#e74c3c')}
-                    ${kpi('股东分红 50%', '¥' + (profit * 0.5).toFixed(2), '#f39c12')}
-                    ${kpi('平均单笔利润', '¥' + (list.length ? profit / list.length : 0).toFixed(0), '#9b59b6')}
+                    ${kpi('股东分红 ' + divPct() + '%', '¥' + (profit * divRate()).toFixed(2), '#f39c12')}
+                    ${kpi('平均单笔利润', '¥' + (list.length ? profit / list.length : 0).toFixed(0), 'var(--ac)')}
                 </div>
                 <div class="rep-sub">业务分布</div>
                 ${byType.map(x => `
@@ -4763,6 +4912,12 @@
             const l = document.getElementById('setLowProfit');
             if (t) t.value = settings.target;
             if (l) l.value = settings.lowProfit;
+            const dr = document.getElementById('setDivRate');
+            if (dr) dr.value = divPct();
+            ['divRateLabel', 'divRateLabel2', 'divRateLabel3', 'divRateLabel4', 'divRateLabel5'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = divPct();
+            });
             document.querySelectorAll('.accent-dot').forEach(d =>
                 d.classList.toggle('active', d.getAttribute('data-accent') === (settings.accent || 'violet')));
             const pinStatus = document.getElementById('pinStatus');
@@ -4772,7 +4927,7 @@
 
             const ds = document.getElementById('dataStats');
             if (ds) {
-                const photos = trades.filter(t => t.photo).length;
+                const photos = trades.filter(t => hasPhoto(t)).length;
                 const stats = [
                     ['交易记录', trades.length],
                     ['凭证图片', photos],
@@ -4800,15 +4955,26 @@
         function saveGoalSettings() {
             settings.target = Math.max(0, parseFloat(document.getElementById('setTarget').value) || 0);
             settings.lowProfit = Math.max(0, parseFloat(document.getElementById('setLowProfit').value) || 0);
+            const drEl = document.getElementById('setDivRate');
+            if (drEl) {
+                const v = parseFloat(drEl.value);
+                if (isFinite(v) && v >= 1 && v <= 100) settings.dividendRate = v / 100;
+            }
             persist(); renderSettings(); renderDashboardCharts(); renderTrades();
-            showToast('目标与预警已保存');
+            updateStats(); updateDividendList(); renderRecordSummary();
+            showToast('设置已保存，分红按 ' + divPct() + '% 计算');
         }
         function setAccent(a) {
             settings.accent = a; persist(); applyAccent(); renderSettings();
             showToast('已切换强调色');
         }
         function applyAccent() {
-            document.documentElement.setAttribute('data-accent', settings.accent || 'violet');
+            const a = settings.accent || 'violet';
+            document.documentElement.setAttribute('data-accent', a);
+            // 同步浏览器/状态栏主题色
+            const map = { violet: '#a855f7', blue: '#3b82f6', green: '#2ecc71', gold: '#f39c12' };
+            const m = document.querySelector('meta[name="theme-color"]');
+            if (m && map[a]) m.setAttribute('content', map[a]);
         }
         function setPin() {
             const cur = settings.pin || '';
