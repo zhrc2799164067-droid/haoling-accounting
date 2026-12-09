@@ -416,25 +416,24 @@
 
         /* ===== 桌面增强（v32） ===== */
         /* 记一笔：右侧「最近同款」 */
-        #view-record .same-panel { grid-column: 2; margin-top: 16px; }
         .same-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
         .same-head h3 { margin-bottom: 0; }
         .same-count { font-size: 10.5px; font-weight: 600; color: #cfc4ee; letter-spacing: .3px;
             padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.07);
             border: 1px solid rgba(255,255,255,0.10); }
-        .same-panel .chart-sub { margin-bottom: 11px; }
-        .same-list { display: flex; flex-direction: column; gap: 7px; max-height: 552px; overflow-y: auto;
+        .same-panel .chart-sub { margin-bottom: 10px; }
+        .same-list { display: flex; flex-direction: column; gap: 6px; max-height: 344px; overflow-y: auto;
             padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(var(--ac-rgb), 0.42) transparent; }
         .same-list::-webkit-scrollbar { width: 6px; }
         .same-list::-webkit-scrollbar-track { background: transparent; }
         .same-list::-webkit-scrollbar-thumb { background: rgba(var(--ac-rgb), 0.40); border-radius: 99px; }
         .same-list::-webkit-scrollbar-thumb:hover { background: rgba(var(--ac-rgb), 0.65); }
-        .same-row { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
-            align-items: center; gap: 10px; padding: 9px 11px 9px 10px; border-radius: 12px;
+        .same-row { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto;
+            align-items: center; gap: 9px; padding: 7px 10px 7px 9px; border-radius: 11px;
             background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.026));
             border: 1px solid rgba(255,255,255,0.075); cursor: pointer; overflow: hidden;
             transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease; }
-        .same-row::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px;
+        .same-row::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px;
             border-radius: 0 3px 3px 0; opacity: 0; transition: opacity .16s ease;
             background: linear-gradient(180deg, var(--ac), rgba(var(--ac-rgb), 0.30)); }
         .same-row:hover { transform: translateY(-1px); border-color: rgba(var(--ac-rgb), 0.44);
@@ -442,36 +441,43 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.30); }
         .same-row:hover::before { opacity: 1; }
         .same-row:active { transform: translateY(0) scale(.994); }
-        .same-badge { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-            font-size: 14px; font-weight: 700; color: #f4efff; letter-spacing: -.4px;
+        .same-badge { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+            font-size: 13px; font-weight: 700; color: #f4efff; letter-spacing: -.4px;
             background: linear-gradient(135deg, rgba(var(--ac-rgb), 0.52), rgba(var(--ac-rgb), 0.20));
             border: 1px solid rgba(255,255,255,0.13);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.18); }
         .same-main { min-width: 0; }
-        .same-name { font-size: 13px; font-weight: 600; color: #f6f2ff; letter-spacing: .2px;
+        .same-name { font-size: 12.5px; font-weight: 600; color: #f6f2ff; letter-spacing: .2px;
             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .same-meta { display: flex; align-items: center; gap: 5px; margin-top: 3px;
+        .same-meta { display: flex; align-items: center; gap: 5px; margin-top: 2px;
             font-size: 10.5px; color: #8f87a6; overflow: hidden; }
         .same-meta .m-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .same-meta .m-dot { color: #4c4466; flex: none; }
-        .same-tag { flex: none; padding: 1px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .2px;
+        .same-tag { flex: none; padding: 1px 5px; border-radius: 5px; font-size: 9px; font-weight: 700; letter-spacing: .2px;
             color: #ffcf85; background: rgba(247,183,51,0.13); border: 1px solid rgba(247,183,51,0.26); }
         .same-tag.self { color: #96e6bf; background: rgba(46,204,113,0.12); border-color: rgba(46,204,113,0.24); }
-        .same-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-        .same-price { font-size: 13.5px; font-weight: 700; line-height: 1.15; color: #2ecc71;
+        .same-sell { flex: none; color: #6f6788; font-variant-numeric: tabular-nums; }
+        .same-price { font-size: 13px; font-weight: 700; line-height: 1.2; color: #2ecc71;
             font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(46,204,113,0.22); }
         .same-price.neg { color: #e74c3c; text-shadow: 0 0 10px rgba(231,76,60,0.22); }
-        .same-price .cur { font-size: 10px; font-weight: 700; opacity: .8; margin-right: 1px; }
-        .same-sub { font-size: 9.5px; color: #6f6788; font-variant-numeric: tabular-nums; letter-spacing: .2px;
-            transition: color .16s ease; }
-        .same-row:hover .same-sub { color: #bfb2e8; }
+        .same-price .cur { font-size: 9.5px; font-weight: 700; opacity: .8; margin-right: 1px; }
+        .same-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-top: 9px; padding-top: 9px; border-top: 1px dashed rgba(255,255,255,0.10);
+            font-size: 10.5px; color: #6f6788; }
+        .same-foot b { color: #b9aee0; font-weight: 600; }
+        .same-foot a { color: #a99ce0; cursor: pointer; text-decoration: none; }
+        .same-foot a:hover { color: #d6c9ff; }
         .same-empty { text-align: center; color: #6b6486; font-size: 11.5px; line-height: 1.7; padding: 26px 6px; }
+        /* 右侧栏：利润 + 同款 合并成一列，避免右侧下方出现大片空白 */
+        #view-record .side-col { grid-column: 2; display: flex; flex-direction: column; gap: 16px;
+            align-self: start; min-width: 0; }
+        #view-record .side-col .preview-panel { position: static; margin: 0; }
         @media (min-width: 1560px) {
-            #view-record { grid-template-columns: minmax(0, 1.1fr) 330px 320px; }
-            #view-record .preview-panel { grid-column: 2; grid-row: 1; }
-            #view-record .same-panel { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; }
+            #view-record { grid-template-columns: minmax(0, 1.3fr) 380px; }
         }
-        @media (max-width: 1100px) { #view-record .same-panel { grid-column: 1; } }
+        @media (max-width: 1100px) {
+            #view-record .side-col { grid-column: 1; }
+        }
 
         /* 明细表：多选 / 合计行 / 批量操作条 */
         #tradeTable .sel-col { width: 36px; text-align: center; }
@@ -2828,6 +2834,7 @@
 
                 </form>
             </div>
+            <div class="side-col">
             <aside class="preview-panel">
                 <h3>📈 实时利润分析中心</h3>
                 <div class="profit-hero">
@@ -2875,7 +2882,12 @@
                 </div>
                 <div class="chart-sub">点一下填进表单，只改价格即可</div>
                 <div id="sameList" class="same-list"><div class="same-empty">记一笔数码交易后<br>这里会自动出现同款</div></div>
+                <div class="same-foot" id="sameFoot" style="display:none">
+                    <span>只显示最近 <b id="sameCap">6</b> 款</span>
+                    <a onclick="switchView('records')">全部记录 →</a>
+                </div>
             </aside>
+            </div>
 
             </div>
 
@@ -3662,10 +3674,14 @@
         // 多选状态（跨页保留）
         let selectedIds = new Set();
 
-        // 最近同款：按 品牌+型号+容量+颜色 去重，取最近 10 款
+        // 最近同款：按 品牌+型号+容量+颜色 去重，取最近 6 款（再多就滚）
+        const SAME_LIMIT = 6;
         function renderSameList() {
             const box = document.getElementById('sameList');
             if (!box) return;
+            const foot = document.getElementById('sameFoot');
+            const capEl = document.getElementById('sameCap');
+            if (capEl) capEl.textContent = SAME_LIMIT;
             const seen = Object.create(null);
             const list = [];
             [...trades]
@@ -3677,28 +3693,33 @@
                     seen[key] = 1;
                     list.push(t);
                 });
-            const top = list.slice(0, 10);
+            const top = list.slice(0, SAME_LIMIT);
             const cnt = document.getElementById('sameCount');
             if (!top.length) {
                 if (cnt) cnt.textContent = '0 款';
+                if (foot) foot.style.display = 'none';
                 box.innerHTML = '<div class="same-empty">记一笔数码交易后<br>这里会自动出现同款</div>';
                 return;
             }
-            if (cnt) cnt.textContent = top.length + ' 款';
+            if (cnt) cnt.textContent = list.length + ' 款';
+            if (foot) foot.style.display = list.length > SAME_LIMIT ? 'flex' : 'none';
             box.innerHTML = top.map(t => {
                 const title = [t.brand, t.model].filter(Boolean).join(' ') || '未命名';
                 const badge = (String(t.brand || '').trim().charAt(0) || '?').toUpperCase();
                 const spec = [t.storage, t.color].filter(Boolean);
+                const pf = num(t.profit);
+                const sell = num(t.sellPrice);
+                const short = v => (Math.round(v * 100) % 100 === 0 ? v.toFixed(0) : v.toFixed(2));
                 const metaHtml = (spec.length
                         ? spec.map((v, i) => (i ? '<span class="m-dot">·</span>' : '') +
                             `<span class="m-txt">${escapeHtml(v)}</span>`).join('')
                         : '<span class="m-txt">无规格</span>')
                     + (t.tradeType === 'agent'
                         ? '<span class="same-tag">代卖</span>'
-                        : '<span class="same-tag self">自营</span>');
-                const pf = num(t.profit);
-                const sell = num(t.sellPrice);
-                const short = v => (Math.round(v * 100) % 100 === 0 ? v.toFixed(0) : v.toFixed(2));
+                        : '<span class="same-tag self">自营</span>')
+                    + (sell > 0
+                        ? `<span class="m-dot">·</span><span class="same-sell">卖 ¥${short(sell)}</span>`
+                        : '');
                 return `<div class="same-row" onclick="fillFromTrade('${t.id}')"
                         title="${escapeHtml(title)} · 上次卖价 ¥${short(sell)}，点击填入表单">
                     <div class="same-badge">${escapeHtml(badge)}</div>
@@ -3706,10 +3727,7 @@
                         <div class="same-name">${escapeHtml(title)}</div>
                         <div class="same-meta">${metaHtml}</div>
                     </div>
-                    <div class="same-right">
-                        <div class="same-price${pf < 0 ? ' neg' : ''}"><span class="cur">¥</span>${short(pf)}</div>
-                        <div class="same-sub">卖 ${sell > 0 ? '¥' + short(sell) : '—'}</div>
-                    </div>
+                    <div class="same-price${pf < 0 ? ' neg' : ''}"><span class="cur">¥</span>${short(pf)}</div>
                 </div>`;
             }).join('');
         }
