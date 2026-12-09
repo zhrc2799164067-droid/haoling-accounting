@@ -2517,6 +2517,7 @@
                                     <option value="vivo">vivo</option>
                                     <option value="三星">三星</option>
                                     <option value="荣耀">荣耀</option>
+                                    <option value="大疆">大疆 DJI</option>
                                     <option value="其他">其他</option>
                                 </select>
                             </div>
@@ -3246,6 +3247,13 @@
                 if (el) el.addEventListener('input', calculatePreview);
             });
             
+            // 品牌切换时更新型号示例
+            const brandEl = document.getElementById('brand');
+            if (brandEl) {
+                brandEl.addEventListener('change', syncBrandHints);
+                syncBrandHints();
+            }
+
             // 尝试从localStorage加载数据
             const savedData = localStorage.getItem('haolingTrades');
             if (savedData) {
@@ -3474,6 +3482,25 @@
                     <span class="recent-profit ${cls}">¥${num(t.profit).toFixed(2)}</span>
                 </div>`;
             }).join('');
+        }
+
+        // 品牌 → 型号输入提示（选中品牌后给出对应示例）
+        const BRAND_MODEL_HINTS = {
+            '苹果': '如：iPhone 15 Pro Max',
+            '华为': '如：Mate 60 Pro',
+            '小米': '如：小米 14 Ultra',
+            'OPPO': '如：Find X7 Ultra',
+            'vivo': '如：X100 Pro',
+            '三星': '如：Galaxy S24 Ultra',
+            '荣耀': '如：Magic6 Pro',
+            '大疆': '如：DJI Mini 4 Pro / Osmo Pocket 3'
+        };
+        const MODEL_PLACEHOLDER_DEFAULT = '如：iPhone 15 Pro Max';
+        function syncBrandHints() {
+            const brandEl = document.getElementById('brand');
+            const modelEl = document.getElementById('model');
+            if (!brandEl || !modelEl) return;
+            modelEl.placeholder = BRAND_MODEL_HINTS[brandEl.value] || MODEL_PLACEHOLDER_DEFAULT;
         }
 
         // 切换业务类型
@@ -3805,6 +3832,7 @@
             // 回填上次用的品牌与容量
             if (settings.lastBrand) setSelectValue('brand', settings.lastBrand);
             if (settings.lastStorage) setSelectValue('storage', settings.lastStorage);
+            syncBrandHints();
         }
         
         // ===== 交易明细：筛选与统计 =====
