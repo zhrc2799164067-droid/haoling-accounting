@@ -2745,7 +2745,7 @@
                 <!-- 分红趋势图 -->
                 <div class="chart-card dividend-trend-card">
                     <h3>📈 每日分红趋势</h3>
-                    <div class="chart-sub">最近有交易日期的分红金额 · 利润 × <span id="divRateLabel3">50</span>%</div>
+                    <div class="chart-sub">最近有交易日期的分红金额 · 累计利润 × <span id="divRateLabel3">50</span>%</div>
                     <div class="bar-chart" id="dividendTrend"></div>
                 </div>
 
@@ -2758,7 +2758,7 @@
                                 <span class="dv-title-icon">📊</span>
                                 <div>
                                     <div class="dv-ph-title">股东分红明细</div>
-                                    <div class="dv-ph-sub">按日期汇总 · 每日利润 × <span id="divRateLabel4">50</span>%</div>
+                                    <div class="dv-ph-sub">按日期汇总 · 累计利润 × <span id="divRateLabel4">50</span>%（亏损自动冲抵）</div>
                                 </div>
                             </div>
                             <div class="dv-ph-right">
@@ -2773,7 +2773,7 @@
                     <aside class="dv-side">
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">💡</span>分红规则</h4>
-                            <p>每笔交易利润按 <b><span id="divRateLabel5">50</span>%</b> 计入股东分红（可在「数据管理 → 分红比例」调整），按自然日汇总。<br>每行可标记「发放 / 撤销」，用来跟踪还有多少分红没结。</p>
+                            <p>按<b>累计利润</b>计提：累计利润 × <b><span id="divRateLabel5">50</span>%</b> 为应分总额，逐日只记增量（可在「数据管理 → 分红比例」调整）。<br>亏损日不产生负分红，亏损先冲抵后面的利润，直到累计利润重新超过已计提额才继续分红。<br>每行可标记「发放 / 撤销」，用来跟踪还有多少分红没结。</p>
                         </div>
                         <div class="dv-side-card">
                             <h4><span class="dv-sc-icon">🏆</span>单日分红 TOP 3</h4>
@@ -3062,6 +3062,34 @@
             }).catch(() => {});
         }
         function newPhotoKey() { return 'p' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); }
+        // 导出备份时把 IndexedDB 里的凭证图片一起打进去（否则换设备后照片全丢）
+        function collectPhotos() {
+            const keys = new Set();
+            [...trades, ...trash.map(it => it.trade || {})].forEach(t => { if (t && t.photoId) keys.add(String(t.photoId)); });
+            const arr = [...keys];
+            if (!arr.length) return Promise.resolve({});
+            return Promise.all(arr.map(k => getPhoto(k).then(u => [k, u]))).then(pairs => {
+                const out = {};
+                pairs.forEach(pr => { if (pr[1]) out[pr[0]] = pr[1]; });
+                return out;
+            }).catch(() => ({}));
+        }
+        // 导入备份时把照片写回本地图库
+        function restorePhotos(map) {
+            if (!map || typeof map !== 'object') return Promise.resolve(0);
+            const keys = Object.keys(map).filter(k => typeof map[k] === 'string' && map[k].indexOf('data:image') === 0);
+            if (!keys.length) return Promise.resolve(0);
+            return Promise.all(keys.map(k => putPhoto(k, map[k]))).then(() => keys.length).catch(() => 0);
+        }
+        // 清空全部数据时连照片库一起清，避免残留占空间
+        function clearAllPhotos() {
+            return photoDb().then(db => new Promise(res => {
+                const tx = db.transaction(PHOTO_STORE, 'readwrite');
+                tx.objectStore(PHOTO_STORE).clear();
+                tx.oncomplete = () => res(true);
+                tx.onerror = () => res(false);
+            })).catch(() => false);
+        }
         function hasPhoto(t) { return !!(t && (t.photoId || t.photo)); }
         // 把历史 dataURL 凭证搬进 IndexedDB，写完才清空字段（失败不丢图）
         function migratePhotos() {
@@ -3221,10 +3249,8 @@
             const heat = document.getElementById('dividendHeat');
             if (heat) {
                 const byDate = {};
-                trades.forEach(t => {
-                    if (!byDate[t.date]) byDate[t.date] = 0;
-                    byDate[t.date] += (t.profit || 0) * divRate();
-                });
+                const _hs = computeDailyStats();
+                Object.keys(_hs).forEach(d => { byDate[d] = _hs[d].dividend; });
                 const dates = Object.keys(byDate).sort().reverse().slice(0, 6);
                 if (!dates.length) {
                     heat.innerHTML = '<div class="recent-empty">暂无分红记录</div>';
@@ -3267,7 +3293,7 @@
             dashboard: ['数据概览', '全部业务收支与利润一目了然'],
             record: ['记一笔', '填写交易信息，实时预览利润与分红'],
             records: ['交易明细', '所有交易记录，支持按日期倒序查看'],
-            dividend: ['股东分红', '按日期汇总分红，标记发放进度'],
+            dividend: ['股东分红', '累计利润计提，亏损自动冲抵'],
             customers: ['客户账本', '客户与供货商的欠款、结清一目了然'],
             inventory: ['库存台账', '在库机器、成本与售出情况'],
             data: ['数据管理', '备份、回收站、目标、密码与主题']
@@ -3538,7 +3564,7 @@
             
             const businessType = document.getElementById('businessType').value;
             const trade = {
-                id: Date.now(),
+                id: uid(),
                 date: document.getElementById('tradeDate').value,
                 businessType: businessType,
                 profit: 0
@@ -3688,7 +3714,7 @@
             set('sumProfit', vals.all);
             set('sumPhone', vals.phone);
             set('sumLiquor', vals.liquor);
-            set('sumDividend', vals.all * divRate());
+            set('sumDividend', dividendOf(trades));
         }
 
         // 渲染交易列表
@@ -3757,7 +3783,7 @@
                     const typeLabel = trade.tradeType === 'self' ? '买卖' : '代卖';
                     const typeClass = trade.tradeType === 'self' ? 'type-self' : 'type-agent';
                     businessTag = `<span class="business-type-tag business-phone">📱 数码</span><span class="${typeClass}">${typeLabel}</span>`;
-                    detail = `<strong>${trade.brand}</strong> ${trade.model} ${trade.storage} ${trade.color}`;
+                    detail = `<strong>${escapeHtml(trade.brand)}</strong> ${escapeHtml(trade.model)} ${escapeHtml(trade.storage)} ${escapeHtml(trade.color)}`;
                     
                     if (trade.tradeType === 'self') {
                         income = `¥${num(trade.sellPrice).toFixed(0)}`;
@@ -3767,14 +3793,14 @@
                         expense = `¥${num(trade.ownerPrice).toFixed(0)}`;
                     }
                     
-                    remark = trade.tradeType === 'agent' && trade.ownerName 
-                        ? `${trade.ownerName}` 
+                    remark = trade.tradeType === 'agent' && trade.ownerName
+                        ? (trade.remark ? trade.ownerName + ' · ' + trade.remark : trade.ownerName)
                         : (trade.remark || '-');
                 } else if (trade.businessType === 'liquor') {
                     businessTag = `<span class="business-type-tag business-liquor">🍷 酒水</span>`;
-                    detail = `<strong>${trade.businessName || '酒水业务'}</strong>`;
+                    detail = `<strong>${escapeHtml(trade.businessName || '酒水业务')}</strong>`;
                     if (trade.businessDesc) {
-                        detail += `<br><span style="color:#888;font-size:12px;">${trade.businessDesc.substring(0, 30)}${trade.businessDesc.length > 30 ? '...' : ''}</span>`;
+                        detail += `<br><span style="color:#888;font-size:12px;">${escapeHtml(trade.businessDesc.substring(0, 30))}${trade.businessDesc.length > 30 ? '...' : ''}</span>`;
                     }
                     income = `¥${num(trade.incomeAmount).toFixed(0)}`;
                     const shippingCost = num(trade.shippingCost);
@@ -3789,9 +3815,9 @@
                     remark = remarkParts.length > 0 ? remarkParts.join(' | ') : '-';
                 } else {
                     businessTag = `<span class="business-type-tag business-other">📦 其他</span>`;
-                    detail = `<strong>${trade.businessName || '其他业务'}</strong>`;
+                    detail = `<strong>${escapeHtml(trade.businessName || '其他业务')}</strong>`;
                     if (trade.businessDesc) {
-                        detail += `<br><span style="color:#888;font-size:12px;">${trade.businessDesc.substring(0, 30)}${trade.businessDesc.length > 30 ? '...' : ''}</span>`;
+                        detail += `<br><span style="color:#888;font-size:12px;">${escapeHtml(trade.businessDesc.substring(0, 30))}${trade.businessDesc.length > 30 ? '...' : ''}</span>`;
                     }
                     income = `¥${num(trade.incomeAmount).toFixed(0)}`;
                     const shippingCost = num(trade.shippingCost);
@@ -3821,7 +3847,7 @@
                     <td class="${num(trade.profit) >= 0 ? 'profit-positive' : 'profit-negative'}">
                         ${low ? '<span class="low-flag">⚠️</span>' : ''}¥${num(trade.profit).toFixed(2)}
                     </td>
-                    <td title="${String(remark).replace(/\s+/g, ' ').trim()}">${remark}</td>
+                    <td title="${String(remark).replace(/\s+/g, ' ').trim()}">${escapeHtml(remark)}</td>
                     <td style="white-space:nowrap">
                         <button class="mini-btn" onclick="editTrade('${trade.id}')">编辑</button>
                         <button class="mini-btn danger" onclick="deleteTrade('${trade.id}')">删除</button>
@@ -3845,8 +3871,9 @@
             const otherProfit = otherTrades.reduce((sum, t) => sum + num(t.profit), 0);
             const totalIncome = phoneProfit + liquorProfit + otherProfit;
 
-            // 计算股东分红（利润的一半）
-            const totalDividend = totalIncome * divRate();
+            // 计算股东分红：与分红页同口径（累计计提、亏损冲抵），避免概览与分红页数字不一致
+            const _ds = computeDailyStats();
+            const totalDividend = Object.keys(_ds).reduce((s, d) => s + _ds[d].dividend, 0);
 
             document.getElementById('phoneProfit').textContent = '¥' + phoneProfit.toFixed(2);
             document.getElementById('phoneProfit').style.color = phoneProfit >= 0 ? '#2ecc71' : '#e74c3c';
@@ -3868,8 +3895,49 @@
             // 更新分红明细
             updateDividendList();
             refreshBackupBanner();
+            // 概览页图表（趋势/占比/热力图/平均值）跟着数据一起刷新，不再停留在打开页面时的旧值
+            renderDashboardCharts();
         }
         
+        // 分红口径：按「累计利润」计提，逐日只记增量。
+        // 亏损日不再出现负分红，前期亏损会自动冲抵后续利润（累计利润重新超过已计提额才继续分红）。
+        function computeDailyStats() {
+            const dailyStats = {};
+            trades.forEach(trade => {
+                const d = trade.date || '';
+                if (!dailyStats[d]) {
+                    dailyStats[d] = { count: 0, profit: 0, dividend: 0, phoneProfit: 0, otherProfit: 0 };
+                }
+                dailyStats[d].count += 1;
+                dailyStats[d].profit += num(trade.profit);
+                if (trade.businessType === 'phone') dailyStats[d].phoneProfit += num(trade.profit);
+                else dailyStats[d].otherProfit += num(trade.profit);
+            });
+            const asc = Object.keys(dailyStats).sort((a, b) => a.localeCompare(b));
+            let accProfit = 0, accDividend = 0;
+            asc.forEach(d => {
+                accProfit += dailyStats[d].profit;
+                const target = accProfit > 0 ? accProfit * divRate() : 0;
+                const step = target > accDividend ? target - accDividend : 0;
+                dailyStats[d].dividend = step;
+                accDividend += step;
+            });
+            return dailyStats;
+        }
+        // 任意一组交易的「累计口径」分红总额（与分红页一致）
+        function dividendOf(list) {
+            const byDay = {};
+            (list || []).forEach(t => { const d = t.date || ''; byDay[d] = (byDay[d] || 0) + num(t.profit); });
+            const asc = Object.keys(byDay).sort((a, b) => a.localeCompare(b));
+            let accP = 0, accD = 0;
+            asc.forEach(d => {
+                accP += byDay[d];
+                const target = accP > 0 ? accP * divRate() : 0;
+                if (target > accD) accD = target;
+            });
+            return accD;
+        }
+
         // 更新分红明细列表
         function updateDividendList() {
             const dividendList = document.getElementById('dividendList');
@@ -3888,30 +3956,7 @@
                 return;
             }
 
-            // 按日期分组统计
-            const dailyStats = {};
-            trades.forEach(trade => {
-                if (!dailyStats[trade.date]) {
-                    dailyStats[trade.date] = {
-                        count: 0,
-                        profit: 0,
-                        dividend: 0,
-                        phoneProfit: 0,
-                        otherProfit: 0
-                    };
-                }
-                dailyStats[trade.date].count += 1;
-                dailyStats[trade.date].profit += trade.profit;
-                if (trade.businessType === 'phone') {
-                    dailyStats[trade.date].phoneProfit += trade.profit;
-                } else {
-                    dailyStats[trade.date].otherProfit += trade.profit;
-                }
-            });
-
-            Object.keys(dailyStats).forEach(date => {
-                dailyStats[date].dividend = dailyStats[date].profit * divRate();
-            });
+            const dailyStats = computeDailyStats();
 
             const sortedDates = Object.keys(dailyStats).sort((a, b) => b.localeCompare(a));
 
@@ -3925,7 +3970,12 @@
             const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
             setTxt('dvTotal', '¥' + totalDividend.toFixed(2));
             setTxt('dvThisMonth', '¥' + monthDividend.toFixed(2));
-            const paidTotal = sortedDates.reduce((sum, d) => sum + (payouts[d] && payouts[d].paid ? dailyStats[d].dividend : 0), 0);
+            // 已发放按发放当时的快照金额统计，之后改分红比例不会篡改历史
+            const paidTotal = sortedDates.reduce((sum, d) => {
+                const pay = payouts[d];
+                if (!pay || !pay.paid) return sum;
+                return sum + (pay.amount === undefined || pay.amount === null ? dailyStats[d].dividend : num(pay.amount));
+            }, 0);
             const unpaidTotal = totalDividend - paidTotal;
             setTxt('dvDays', days);
             setTxt('dvAvg', '¥' + (days ? totalDividend / days : 0).toFixed(2));
@@ -3964,9 +4014,12 @@
                     </div>`).join('') || '<div class="dv-empty" style="padding:6px 0">暂无数据</div>';
             }
 
-            // 分红构成（数码 / 其他）
-            const compPhone = sortedDates.reduce((s, d) => s + dailyStats[d].phoneProfit, 0) * divRate();
-            const compOther = sortedDates.reduce((s, d) => s + dailyStats[d].otherProfit, 0) * divRate();
+            // 分红构成：按数码/其他的利润占比拆分总分红，保证两项加起来等于总额
+            const sumPhoneP = sortedDates.reduce((s, d) => s + dailyStats[d].phoneProfit, 0);
+            const sumOtherP = sortedDates.reduce((s, d) => s + dailyStats[d].otherProfit, 0);
+            const baseP = sumPhoneP + sumOtherP;
+            const compPhone = baseP ? totalDividend * sumPhoneP / baseP : 0;
+            const compOther = baseP ? totalDividend * sumOtherP / baseP : 0;
             const compMax = Math.max(Math.abs(compPhone), Math.abs(compOther), 1);
             const cp = document.getElementById('dvCompPhone');
             const co = document.getElementById('dvCompOther');
@@ -4059,9 +4112,12 @@
                 return;
             }
 
+            const photos = await collectPhotos();
+            const photoCount = Object.keys(photos).length;
             const dataStr = JSON.stringify({
-                version: '4.0',
+                version: '4.1',
                 exportDate: new Date().toISOString(),
+                photos: photos,
                 trades: trades,
                 trash: trash,
                 customers: customers,
@@ -4082,7 +4138,7 @@
                     
                     updateSaveStatus(true);
                     markBackup();
-                    showToast('已自动保存到本地文件！');
+                    showToast('已自动保存到本地文件' + (photoCount ? '（含 ' + photoCount + ' 张凭证）' : '') + '！');
                     return;
                 } catch (err) {
                     console.error('自动保存失败，降级到选择文件', err);
@@ -4107,7 +4163,7 @@
                     
                     updateSaveStatus(true);
                     markBackup();
-                    showToast('数据已保存！下次将自动保存到此文件');
+                    showToast('数据已保存' + (photoCount ? '（含 ' + photoCount + ' 张凭证）' : '') + '！下次将自动保存到此文件');
                     return;
                 } catch (err) {
                     if (err.name === 'AbortError') {
@@ -4127,7 +4183,7 @@
             
             updateSaveStatus(true);
             markBackup();
-            showToast('数据已下载保存！');
+            showToast('数据已下载保存' + (photoCount ? '（含 ' + photoCount + ' 张凭证）' : '') + '！');
         }
         
         // 导入数据（支持自动保存）
@@ -4155,7 +4211,7 @@
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
-                        showToast(`成功导入 ${trades.length} 条记录！后续保存将自动写入此文件`);
+                        showToast(`成功导入 ${trades.length} 条记录！` + (lastImportSkipped ? `（跳过 ${lastImportSkipped} 条缺日期/格式错误的记录）` : '') + '后续保存将自动写入此文件');
                         return;
                     } else {
                         showToast('文件格式不正确！', true);
@@ -4190,7 +4246,7 @@
                         renderTrades();
                         updateStats();
                         updateSaveStatus(true);
-                        showToast(`成功导入 ${trades.length} 条交易记录！`);
+                        showToast(`成功导入 ${trades.length} 条交易记录！` + (lastImportSkipped ? `（跳过 ${lastImportSkipped} 条缺日期/格式错误的记录）` : ''));
                     } else {
                         showToast('文件格式不正确！', true);
                     }
@@ -4318,6 +4374,7 @@
             if (data.payouts && typeof data.payouts === 'object') payouts = data.payouts;
             if (Array.isArray(data.templates)) templates = data.templates;
             if (data.settings) settings = Object.assign(settings, data.settings);
+            if (data.photos) restorePhotos(data.photos).then(n => { if (n) { renderTrades(); showToast('已恢复 ' + n + ' 张凭证照片'); } });
             persist(); applyAccent(); renderTemplates(); renderSettings(); renderTrash();
             renderCustomers(); renderInventory(); refreshBackupBanner();
             migratePhotos(); updateStats(); updateDividendList(); renderRecordSummary();
@@ -4328,11 +4385,23 @@
             const n = Number(v);
             return isFinite(n) ? n : 0;
         }
+        // 唯一 id：时间戳 + 自增序号 + 随机串，避免同毫秒撞号导致编辑/删除命中错误记录
+        let _uidSeq = 0;
+        function uid() {
+            return Date.now().toString(36) + '_' + (++_uidSeq).toString(36) + Math.random().toString(36).slice(2, 5);
+        }
         const TRADE_NUM_FIELDS = ['buyPrice', 'sellPrice', 'ownerPrice', 'ownerCost', 'shippingCost', 'otherCost', 'incomeAmount', 'expenseAmount', 'profit'];
         // 交易记录规整：补业务类型 + 金额字段全转数字 + 缺利润按收入成本反推
+        let lastImportSkipped = 0;
         function normalizeTrades(list) {
             if (!Array.isArray(list)) return [];
-            return list.filter(t => t && typeof t === 'object').map(t => {
+            const bad = [];
+            const clean = list.filter(t => {
+                if (t && typeof t === 'object' && t.date) return true;
+                bad.push(t); return false;
+            });
+            lastImportSkipped = bad.length;
+            return clean.map(t => {
                 if (!t.businessType) t.businessType = 'phone'; // 旧数据默认为数码业务
                 const noProfit = t.profit === undefined || t.profit === null || t.profit === '' || !isFinite(Number(t.profit));
                 TRADE_NUM_FIELDS.forEach(k => { t[k] = num(t[k]); });
@@ -4444,7 +4513,7 @@
                 ? [snap.brand, snap.model].filter(Boolean).join(' ')
                 : (snap.businessName || '');
             if (!name) name = snap.businessType === 'phone' ? '数码模板' : '业务模板';
-            templates.unshift({ id: Date.now(), name: name, snap: snap });
+            templates.unshift({ id: uid(), name: name, snap: snap });
             if (templates.length > 12) templates.pop();
             persist(); renderTemplates();
             showToast('已存为模板：' + name);
@@ -4650,7 +4719,8 @@
 
         /* ---------- 分红发放 ---------- */
         function togglePayout(date) {
-            const stat = trades.filter(t => t.date === date).reduce((s2, t) => s2 + num(t.profit), 0) * divRate();
+            const ds = computeDailyStats();
+            const stat = ds[date] ? ds[date].dividend : 0;
             if (payouts[date] && payouts[date].paid) {
                 delete payouts[date];
                 showToast(date + ' 已撤销发放标记', true);
@@ -4666,7 +4736,7 @@
             const name = document.getElementById('custName').value.trim();
             if (!name) return showToast('请填写客户 / 供货商名称', true);
             customers.unshift({
-                id: Date.now(),
+                id: uid(),
                 name: name,
                 type: document.getElementById('custType').value,
                 phone: document.getElementById('custPhone').value.trim()
@@ -4680,8 +4750,8 @@
         function renderCustomers() {
             const list = document.getElementById('custList');
             if (!list) return;
-            const recv = debts.filter(d => !d.settled && d.dir === 'in').reduce((s2, d) => s2 + d.amount, 0);
-            const pay = debts.filter(d => !d.settled && d.dir === 'out').reduce((s2, d) => s2 + d.amount, 0);
+            const recv = debts.filter(d => !d.settled && d.dir === 'in').reduce((s2, d) => s2 + num(d.amount), 0);
+            const pay = debts.filter(d => !d.settled && d.dir === 'out').reduce((s2, d) => s2 + num(d.amount), 0);
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('custReceivable', '¥' + recv.toFixed(2));
             setTxt('custPayable', '¥' + pay.toFixed(2));
@@ -4695,7 +4765,7 @@
             } else {
                 list.innerHTML = customers.map(c => {
                     const mine = debts.filter(d => String(d.customerId) === String(c.id) && !d.settled);
-                    const bal = mine.reduce((s2, d) => s2 + (d.dir === 'in' ? d.amount : -d.amount), 0);
+                    const bal = mine.reduce((s2, d) => s2 + (d.dir === 'in' ? num(d.amount) : -num(d.amount)), 0);
                     return `<div class="cust-item ${String(activeCustomerId) === String(c.id) ? 'active' : ''}" onclick="selectCustomer('${c.id}')">
                         <div class="cust-avatar">${c.type === 'supplier' ? '🏭' : '👤'}</div>
                         <div style="min-width:0">
@@ -4721,7 +4791,7 @@
                     <span class="da-name">${escapeHtml(c ? c.name : '未知')}</span>
                     <span class="debt-dir ${d.dir === 'in' ? 'in' : 'out'}">${d.dir === 'in' ? '应收' : '应付'}</span>
                     <span class="da-note">${escapeHtml(d.note || '-')}</span>
-                    <span class="dr-amt">¥${d.amount.toFixed(2)}</span>
+                    <span class="dr-amt">¥${num(d.amount).toFixed(2)}</span>
                     <span class="da-status" style="color:${d.settled ? '#7ff0a8' : '#f7b733'}">${d.settled ? '已结清' : '未结'}</span>
                 </div>`;
             }).join('');
@@ -4739,7 +4809,7 @@
             if (title) title.textContent = '📒 ' + c.name + ' · 欠款流水';
             const rows = debts.filter(d => String(d.customerId) === String(c.id))
                 .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-            const bal = rows.filter(d => !d.settled).reduce((s2, d) => s2 + (d.dir === 'in' ? d.amount : -d.amount), 0);
+            const bal = rows.filter(d => !d.settled).reduce((s2, d) => s2 + (d.dir === 'in' ? num(d.amount) : -num(d.amount)), 0);
             box.innerHTML = `
                 <div class="form-mini" style="margin-bottom:10px">
                     <select id="debtDir">
@@ -4760,7 +4830,7 @@
                         <span class="dr-date">${d.date}</span>
                         <span class="debt-dir ${d.dir === 'in' ? 'in' : 'out'}">${d.dir === 'in' ? '应收' : '应付'}</span>
                         <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(d.note || '-')}</span>
-                        <span class="dr-amt">¥${d.amount.toFixed(2)}</span>
+                        <span class="dr-amt">¥${num(d.amount).toFixed(2)}</span>
                         ${d.settled ? '<span style="font-size:10px;color:#7ff0a8">已结清</span>'
                         : `<button class="mini-btn ok" onclick="settleDebt('${d.id}')">结清</button>`}
                         <button class="mini-btn danger" onclick="removeDebt('${d.id}')">删</button>
@@ -4770,7 +4840,7 @@
             const amount = parseFloat(document.getElementById('debtAmount').value);
             if (!amount || amount <= 0) return showToast('请填写正确金额', true);
             debts.unshift({
-                id: Date.now(),
+                id: uid(),
                 customerId: customerId,
                 dir: document.getElementById('debtDir').value,
                 amount: amount,
@@ -4804,7 +4874,7 @@
             const cost = parseFloat(document.getElementById('invCost').value) || 0;
             if (!model) return showToast('请填写型号', true);
             inventory.unshift({
-                id: Date.now(),
+                id: uid(),
                 brand: document.getElementById('invBrand').value.trim(),
                 model: model,
                 storage: document.getElementById('invStorage').value.trim(),
@@ -4821,10 +4891,10 @@
             if (!box) return;
             const inStock = inventory.filter(i => i.status !== 'sold');
             const sold = inventory.filter(i => i.status === 'sold');
-            const stockCost = inStock.reduce((s2, i) => s2 + (i.cost || 0), 0);
+            const stockCost = inStock.reduce((s2, i) => s2 + num(i.cost), 0);
             const realized = sold.reduce((s2, i) => {
                 const t = trades.find(x => String(x.id) === String(i.tradeId));
-                return s2 + (t ? (t.profit || 0) : 0);
+                return s2 + (t ? num(t.profit) : 0);
             }, 0);
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('invCount', inStock.length);
@@ -4917,7 +4987,7 @@
                     ${kpi('销售/收入', '¥' + income.toFixed(0), '#2ecc71')}
                     ${kpi('成本/支出', '¥' + cost.toFixed(0), '#e74c3c')}
                     ${kpi('净利润', '¥' + profit.toFixed(2), profit >= 0 ? '#2ecc71' : '#e74c3c')}
-                    ${kpi('股东分红 ' + divPct() + '%', '¥' + (profit * divRate()).toFixed(2), '#f39c12')}
+                    ${kpi('股东分红 ' + divPct() + '%', '¥' + dividendOf(list).toFixed(2), '#f39c12')}
                     ${kpi('平均单笔利润', '¥' + (list.length ? profit / list.length : 0).toFixed(0), 'var(--ac)')}
                 </div>
                 <div class="rep-sub">业务分布</div>
@@ -5084,12 +5154,32 @@
             if (!confirm('确定清空全部数据？建议先备份！')) return;
             if (!confirm('再次确认：交易、客户、库存、分红发放全部清空且不可恢复。')) return;
             trades = []; trash = []; customers = []; debts = []; inventory = []; payouts = {}; templates = [];
+            clearAllPhotos();
             persist(); renderTrades(); updateStats(); renderTrash(); renderCustomers();
             renderInventory(); renderTemplates(); updateDividendList(); refreshBackupBanner();
             showToast('已清空全部数据');
         }
 
         // ==================== PWA Service Worker 注册 ====================
+        let _updateBarShown = false;
+        function showUpdateBanner() {
+            if (_updateBarShown) return;
+            _updateBarShown = true;
+            const bar = document.createElement('div');
+            bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99998;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(24,22,38,.97);border:1px solid rgba(var(--ac-rgb),.55);box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:13px;color:#f2ecff';
+            const txt = document.createElement('span');
+            txt.textContent = '🔄 新版本已就绪';
+            const go = document.createElement('button');
+            go.className = 'mini-btn ok';
+            go.textContent = '立即刷新';
+            go.onclick = () => window.location.reload();
+            const later = document.createElement('button');
+            later.className = 'mini-btn';
+            later.textContent = '稍后';
+            later.onclick = () => bar.remove();
+            bar.appendChild(txt); bar.appendChild(go); bar.appendChild(later);
+            document.body.appendChild(bar);
+        }
         function registerServiceWorker() {
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js')
@@ -5116,14 +5206,8 @@
                         console.warn('Service Worker 注册失败:', error);
                     });
                 
-                // 当控制权切换到新 SW 时，自动刷新页面
-                let refreshing = false;
-                navigator.serviceWorker.addEventListener('controllerchange', () => {
-                    if (!refreshing) {
-                        refreshing = true;
-                        window.location.reload();
-                    }
-                });
+                // 新版本就绪时只提示、不自动刷新，避免打断正在填写的表单
+                navigator.serviceWorker.addEventListener('controllerchange', showUpdateBanner);
             }
         }
         
