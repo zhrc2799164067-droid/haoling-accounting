@@ -65,12 +65,252 @@
             100% { transform: rotate(360deg); }
         }
         
-        .container {
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 16px 20px;
+        /* ===== 侧边栏布局 ===== */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
             position: relative;
             z-index: 1;
+        }
+        .sidebar {
+            width: 232px;
+            flex-shrink: 0;
+            background: rgba(9, 7, 27, 0.86);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 5;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 22px 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: linear-gradient(135deg, #a855f7, #e67e22);
+            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+        }
+        .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+        .brand-sub { font-size: 11px; color: #888; margin-top: 2px; }
+        .nav {
+            flex: 1;
+            padding: 14px 10px;
+            overflow-y: auto;
+        }
+        .nav-label {
+            font-size: 11px;
+            color: #666;
+            padding: 0 12px 10px;
+            letter-spacing: 2px;
+        }
+        .nav-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 4px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #aaa;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.25s;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(168,85,247,0.28), rgba(168,85,247,0.06));
+            color: #fff;
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 #a855f7;
+        }
+        .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+        .nav-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 11px;
+            color: #ccc;
+        }
+        .nav-item.active .nav-badge { background: rgba(168,85,247,0.45); color: #fff; }
+        .sidebar-footer {
+            padding: 14px 18px 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+        }
+        .sidebar-footer .side-date { color: #f39c12; font-size: 13px; }
+        .main-area {
+            flex: 1;
+            min-width: 0;
+            padding: 18px 26px 40px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        .page-title { font-size: 24px; font-weight: 700; }
+        .page-desc { color: #888; font-size: 13px; margin-top: 4px; }
+        .header-date { text-align: right; line-height: 1.4; }
+        .header-date .date-main { font-size: 15px; color: #f39c12; font-weight: 500; }
+        .header-date .date-sub { font-size: 12px; color: #888; }
+        .view { animation: viewIn 0.3s ease; }
+        @keyframes viewIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 概览页：快捷操作 + 最近交易 */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+        .dash-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .dash-card h3 {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #e67e22;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .quick-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            color: #ddd;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .quick-btn:hover {
+            background: rgba(168,85,247,0.2);
+            border-color: rgba(168,85,247,0.5);
+            transform: translateX(3px);
+        }
+        .quick-btn .q-icon { font-size: 17px; }
+        .recent-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 4px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 13px;
+        }
+        .recent-row:last-child { border-bottom: none; }
+        .recent-tag {
+            width: 30px; height: 30px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .recent-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .recent-date { color: #777; font-size: 12px; }
+        .recent-profit { font-weight: 700; min-width: 80px; text-align: right; }
+        .recent-empty { text-align: center; color: #666; padding: 30px 10px; font-size: 13px; }
+        /* 记一笔 / 明细 / 分红 页面内的 Panel 上边距归零 */
+        #view-record .form-panel,
+        #view-records .list-panel,
+        #view-dividend .dividend-panel,
+        #view-data .data-bar { margin-top: 0; }
+        #view-record { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+        #view-record .form-panel { grid-column: 1; }
+        .preview-panel {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 20px;
+            position: sticky;
+            top: 18px;
+        }
+        .preview-panel h3 {
+            font-size: 15px;
+            color: #2ecc71;
+            margin-bottom: 14px;
+        }
+        .preview-panel > div[style*="linear-gradient"] { margin: 0 0 16px 0 !important; }
+        .preview-tips {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 14px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.7;
+        }
+        .preview-tips div { color: #f39c12; font-weight: 600; margin-bottom: 4px; }
+        @media (max-width: 1100px) {
+            #view-record { grid-template-columns: 1fr; }
+        }
+        #view-data .data-bar { justify-content: flex-start; }
+        /* 响应式 */
+        @media (max-width: 1300px) {
+            .dashboard-grid { grid-template-columns: 220px 1fr; }
+        }
+        @media (max-width: 1100px) {
+            .stats-panel { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .app-shell { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .brand { padding: 12px 16px; }
+            .brand-icon { width: 34px; height: 34px; font-size: 18px; }
+            .nav { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; }
+            .nav-label, .sidebar-footer { display: none; }
+            .nav-item { width: auto; flex-shrink: 0; padding: 9px 12px; margin: 0; }
+            .nav-item.active { box-shadow: inset 0 -3px 0 #a855f7; }
+            .nav-badge { display: none; }
+            .main-area { padding: 14px 16px 30px; }
+            .topbar { justify-content: center; text-align: center; }
+        }
+        @media (max-width: 600px) {
+            .stats-panel { grid-template-columns: 1fr; gap: 10px; }
+            .stat-card { padding: 12px 16px; gap: 12px; }
+            .stat-card .icon { width: 44px; height: 44px; font-size: 28px; }
+            .stat-card .value { font-size: 22px; }
+            .header-date { text-align: center; }
+            .data-bar { flex-direction: column; align-items: center; }
+            .recent-date { display: none; }
         }
         
         /* 头部 */
@@ -636,8 +876,6 @@
             .stat-card { padding: 12px 16px; gap: 12px; }
             .stat-card .icon { width: 44px; height: 44px; font-size: 28px; }
             .stat-card .value { font-size: 22px; }
-            .header { justify-content: center; text-align: center; }
-            .header-left { flex-direction: column; gap: 8px; }
             .header-date { text-align: center; }
             .data-bar { flex-direction: column; align-items: center; }
         }
@@ -727,20 +965,43 @@
 </script></head>
 <body>
     <div class="toast" id="toast"></div>
-    
-    <div class="container">
-        <!-- 头部 -->
-        <div class="header">
-            <div class="header-left">
-                <h1><span class="logo-icon"></span> 好灵通讯</h1>
-                <p>记录每一笔交易，掌控每一分利润</p>
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">📱</div>
+                <div>
+                    <div class="brand-name">好灵通讯</div>
+                    <div class="brand-sub">交易记账系统</div>
+                </div>
             </div>
-            <div class="header-date">
-                <div class="date-main" id="todayDate">--</div>
-                <div class="date-sub" id="todayWeekday">--</div>
+            <nav class="nav">
+                <div class="nav-label">功能菜单</div>
+                <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')"><span class="nav-icon">📊</span><span>数据概览</span></button>
+                <button class="nav-item" data-view="record" onclick="switchView('record')"><span class="nav-icon">➕</span><span>记一笔</span></button>
+                <button class="nav-item" data-view="records" onclick="switchView('records')"><span class="nav-icon">📋</span><span>交易明细</span><span class="nav-badge" id="navRecordCount">0</span></button>
+                <button class="nav-item" data-view="dividend" onclick="switchView('dividend')"><span class="nav-icon">🤝</span><span>股东分红</span></button>
+                <button class="nav-item" data-view="data" onclick="switchView('data')"><span class="nav-icon">💾</span><span>数据管理</span></button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="side-date" id="sideDate">--</div>
+                <div id="sideWeekday">--</div>
             </div>
-        </div>
-        
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <h1 class="page-title" id="pageTitle">数据概览</h1>
+                    <p class="page-desc" id="pageDesc">全部业务收支与利润一目了然</p>
+                </div>
+                <div class="header-date">
+                    <div class="date-main" id="todayDate">--</div>
+                    <div class="date-sub" id="todayWeekday">--</div>
+                </div>
+            </header>
+
+            <div class="view" id="view-dashboard">
         <!-- 统计面板 -->
         <div class="stats-panel">
             <div class="stat-card profit">
@@ -787,20 +1048,23 @@
             </div>
         </div>
         
-        <!-- 分红明细面板 -->
-        <div class="dividend-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; position: relative;">
-            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12); border-radius: 16px 16px 0 0;"></div>
-            <h2 style="font-size: 18px; margin-bottom: 14px; color: #e67e22; text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);">
-                📊 股东分红明细
-                <span style="color: #888; font-size: 14px; font-weight: normal; margin-left: 10px;">按日期统计每日分红</span>
-            </h2>
-            <div id="dividendList" style="max-height: 300px; overflow-y: auto;">
-                <div style="text-align: center; color: #666; padding: 20px;">暂无交易记录</div>
+
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <h3>⚡ 快捷操作</h3>
+                        <button class="quick-btn" onclick="switchView('record')"><span class="q-icon">➕</span><span>记一笔交易</span></button>
+                        <button class="quick-btn" onclick="switchView('records')"><span class="q-icon">📋</span><span>查看交易明细</span></button>
+                        <button class="quick-btn" onclick="switchView('dividend')"><span class="q-icon">🤝</span><span>股东分红明细</span></button>
+                        <button class="quick-btn" onclick="saveDataToFile()"><span class="q-icon">💾</span><span>保存本地备份</span></button>
+                    </div>
+                    <div class="dash-card">
+                        <h3>🕒 最近交易</h3>
+                        <div id="recentList"><div class="recent-empty">暂无交易记录，点击左侧「记一笔」开始</div></div>
+                    </div>
+                </div>
             </div>
-        </div>
-        
-        <!-- 主内容 -->
-        <div class="main-content">
+
+            <div class="view" id="view-record" style="display:none">
             <!-- 录入表单 -->
             <div class="form-panel">
                 <h2>📝 新增交易</h2>
@@ -992,7 +1256,12 @@
                         </div>
                     </div>
                     
-                    <!-- 利润预览 -->
+                    <button type="submit" class="btn btn-primary">✅ 记录交易</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">清空表单</button>
+                </form>
+            </div>
+            <aside class="preview-panel">
+                <h3>📈 实时利润预览</h3>
                     <div style="background: linear-gradient(135deg, rgba(46, 204, 113, 0.15) 0%, rgba(39, 174, 96, 0.1) 100%); border-radius: 12px; padding: 18px; margin: 15px 0; border: 1px solid rgba(46, 204, 113, 0.3); box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); transition: all 0.3s;">
                         <div style="color: #aaa; font-size: 13px; margin-bottom: 8px; font-weight: 500;">预计利润</div>
                         <div id="previewProfit" style="font-size: 32px; font-weight: bold; color: #2ecc71; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); transition: all 0.3s;">¥0</div>
@@ -1004,12 +1273,17 @@
                             </div>
                         </div>
                     </div>
-                    
-                    <button type="submit" class="btn btn-primary">✅ 记录交易</button>
-                    <button type="button" class="btn btn-secondary" onclick="clearForm()">清空表单</button>
-                </form>
-            </div>
+                <div class="preview-tips">
+                    <div>💡 提示</div>
+                    <p>输入金额后这里会实时计算预计利润和股东分红；每笔利润的 50% 计入分红。</p>
+                </div>
+            </aside>
+
             
+
+            </div>
+
+            <div class="view" id="view-records" style="display:none">
             <!-- 交易列表 -->
             <div class="list-panel">
                 <h2>
@@ -1042,8 +1316,26 @@
                     </div>
                 </div>
             </div>
-        </div>
 
+            </div>
+
+            <div class="view" id="view-dividend" style="display:none">
+        <!-- 分红明细面板 -->
+        <div class="dividend-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; position: relative;">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12); border-radius: 16px 16px 0 0;"></div>
+            <h2 style="font-size: 18px; margin-bottom: 14px; color: #e67e22; text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);">
+                📊 股东分红明细
+                <span style="color: #888; font-size: 14px; font-weight: normal; margin-left: 10px;">按日期统计每日分红</span>
+            </h2>
+            <div id="dividendList" style="max-height: 300px; overflow-y: auto;">
+                <div style="text-align: center; color: #666; padding: 20px;">暂无交易记录</div>
+            </div>
+        </div>
+        
+
+            </div>
+
+            <div class="view" id="view-data" style="display:none">
         <!-- 数据管理栏 -->
         <div class="data-bar">
             <div class="data-bar-info">
@@ -1055,8 +1347,11 @@
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
         </div>
 
+
+            </div>
+        </main>
     </div>
-    
+
     <script>
         // 数据存储
         let trades = [];
@@ -1077,6 +1372,9 @@
             document.getElementById('todayDate').textContent =
                 today.getFullYear() + '年' + (today.getMonth()+1) + '月' + today.getDate() + '日';
             document.getElementById('todayWeekday').textContent = weekdays[today.getDay()];
+            document.getElementById('sideDate').textContent =
+                today.getFullYear() + '年' + (today.getMonth()+1) + '月' + today.getDate() + '日';
+            document.getElementById('sideWeekday').textContent = weekdays[today.getDay()];
             
             // 绑定利润预览计算
             ['buyPrice', 'sellPrice', 'sellPriceAgent', 'ownerPrice', 'ownerCost', 'shippingCost', 'otherCost', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther'].forEach(id => {
@@ -1109,8 +1407,63 @@
             });
             
             registerServiceWorker();
+            renderRecent();
         });
         
+        // ===== 侧边栏视图切换 =====
+        const VIEW_META = {
+            dashboard: ['数据概览', '全部业务收支与利润一目了然'],
+            record: ['记一笔', '填写交易信息，实时预览利润与分红'],
+            records: ['交易明细', '所有交易记录，支持按日期倒序查看'],
+            dividend: ['股东分红', '按日期统计每日股东分红'],
+            data: ['数据管理', '本地备份与导入，数据掌握在自己手里']
+        };
+        function switchView(view) {
+            document.querySelectorAll('.view').forEach(v => {
+                v.style.display = 'none';
+            });
+            const target = document.getElementById('view-' + view);
+            if (target) target.style.display = (view === 'record') ? 'grid' : 'block';
+            document.querySelectorAll('.nav-item').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-view') === view);
+            });
+            const meta = VIEW_META[view];
+            if (meta) {
+                document.getElementById('pageTitle').textContent = meta[0];
+                document.getElementById('pageDesc').textContent = meta[1];
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 概览页最近交易
+        function renderRecent() {
+            const box = document.getElementById('recentList');
+            if (!box) return;
+            const badge = document.getElementById('navRecordCount');
+            if (badge) badge.textContent = trades.length;
+            if (trades.length === 0) {
+                box.innerHTML = '<div class="recent-empty">暂无交易记录，点击左侧「记一笔」开始</div>';
+                return;
+            }
+            const sorted = [...trades].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
+            box.innerHTML = sorted.map(t => {
+                const tag = t.businessType === 'phone' ? '📱' : (t.businessType === 'liquor' ? '🍷' : '📦');
+                let name = t.businessName || '数码业务';
+                if (t.businessType === 'phone') {
+                    name = [t.brand, t.model, t.storage].filter(Boolean).join(' ');
+                } else if (t.businessDesc) {
+                    name = t.businessDesc.substring(0, 22);
+                }
+                const cls = t.profit >= 0 ? 'profit-positive' : 'profit-negative';
+                return `<div class="recent-row">
+                    <span class="recent-tag">${tag}</span>
+                    <span class="recent-name" title="${name}">${name}</span>
+                    <span class="recent-date">${t.date}</span>
+                    <span class="recent-profit ${cls}">¥${t.profit.toFixed(2)}</span>
+                </div>`;
+            }).join('');
+        }
+
         // 切换业务类型
         function toggleBusinessType() {
             const businessType = document.getElementById('businessType').value;
@@ -1437,6 +1790,7 @@
             `}).join('');
             
             document.getElementById('recordCount').textContent = `共 ${trades.length} 笔`;
+            renderRecent();
         }
         
         // 更新统计
