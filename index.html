@@ -186,9 +186,9 @@
         /* 概览页：快捷操作 + 最近交易 */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 260px 1fr;
+            grid-template-columns: 300px minmax(0, 1fr);
             gap: 16px;
-            align-items: start;
+            align-items: stretch;
         }
         .dash-card {
             background: rgba(255,255,255,0.05);
@@ -359,7 +359,7 @@
         #view-data .data-bar { justify-content: flex-start; }
         /* 响应式 */
         @media (max-width: 1300px) {
-            .dashboard-grid { grid-template-columns: 220px 1fr; }
+            .dashboard-grid { grid-template-columns: 270px minmax(0, 1fr); }
         }
         @media (max-width: 1100px) {
             .stats-panel { grid-template-columns: repeat(2, 1fr); }
@@ -1619,6 +1619,127 @@
             box-shadow: 0 0 14px rgba(230,126,34,0.3);
         }
 
+        /* ===== 快捷操作卡片 v3：四宫格磁贴 + 消除留白 ===== */
+        .dash-card { display: flex; flex-direction: column; }
+        .quick-card {
+            padding: 16px 16px 14px;
+            gap: 12px;
+            border-radius: 16px;
+            background:
+                radial-gradient(340px 180px at 108% -10%, rgba(230,126,34,0.18), transparent 70%),
+                radial-gradient(300px 220px at -10% 110%, rgba(168,85,247,0.18), transparent 70%),
+                rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.11);
+        }
+        .qc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .quick-card .qc-head h3 { margin: 0; font-size: 14px; color: #f3edff; letter-spacing: 0.4px; }
+        .qc-badge {
+            width: 26px; height: 26px; margin-right: 2px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 9px; font-size: 13px;
+            background: linear-gradient(135deg, rgba(243,156,18,0.5), rgba(230,126,34,0.18));
+            border: 1px solid rgba(243,156,18,0.45);
+            box-shadow: 0 0 14px rgba(230,126,34,0.35);
+        }
+        .qc-chip {
+            font-size: 9.5px; letter-spacing: 0.6px; padding: 3px 8px; border-radius: 20px;
+            color: #cdbcf0; background: rgba(168,85,247,0.14);
+            border: 1px solid rgba(168,85,247,0.28);
+        }
+        .quick-grid {
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: minmax(92px, 1fr);
+            gap: 10px;
+        }
+        .quick-tile {
+            position: relative;
+            display: flex; flex-direction: column;
+            align-items: flex-start; justify-content: center;
+            gap: 7px; padding: 12px;
+            border-radius: 13px;
+            font-family: inherit; text-align: left; cursor: pointer;
+            overflow: hidden;
+            background: linear-gradient(150deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.09);
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, background 0.25s;
+        }
+        .quick-tile::after {
+            content: '';
+            position: absolute; inset: 0; border-radius: inherit;
+            background: radial-gradient(120px 90px at 18% 0%, var(--tone-glow, rgba(168,85,247,0.3)), transparent 72%);
+            opacity: 0; transition: opacity 0.28s; pointer-events: none;
+        }
+        .quick-tile:hover {
+            transform: translateY(-3px);
+            border-color: var(--tone-bd, rgba(168,85,247,0.5));
+            box-shadow: 0 12px 24px rgba(0,0,0,0.35), 0 0 0 1px var(--tone-bd, rgba(168,85,247,0.4));
+        }
+        .quick-tile:hover::after { opacity: 1; }
+        .quick-tile:active { transform: translateY(-1px) scale(0.985); }
+        .qt-icon {
+            width: 34px; height: 34px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; font-size: 16px;
+            background: var(--tone-bg, linear-gradient(135deg, rgba(168,85,247,0.35), rgba(168,85,247,0.1)));
+            border: 1px solid var(--tone-bd, rgba(168,85,247,0.4));
+            box-shadow: 0 0 12px var(--tone-glow, rgba(168,85,247,0.3));
+            transition: transform 0.3s;
+        }
+        .quick-tile:hover .qt-icon { transform: scale(1.1) rotate(-6deg); }
+        .quick-tile b { font-size: 12.5px; font-weight: 600; color: #ece6fa; }
+        .quick-tile i { font-style: normal; font-size: 10px; color: #8b83a3; letter-spacing: 0.3px; }
+        .qt-arrow {
+            position: absolute; top: 9px; right: 10px;
+            font-size: 12px; color: rgba(255,255,255,0.16);
+            transition: color 0.25s, transform 0.25s;
+        }
+        .quick-tile:hover .qt-arrow { color: #fff; transform: translate(2px, -2px); }
+        .quick-tile[data-tone="violet"] { --tone-bg: linear-gradient(135deg, rgba(168,85,247,0.4), rgba(168,85,247,0.1)); --tone-bd: rgba(168,85,247,0.5); --tone-glow: rgba(168,85,247,0.35); }
+        .quick-tile[data-tone="blue"]   { --tone-bg: linear-gradient(135deg, rgba(52,152,219,0.42), rgba(52,152,219,0.1)); --tone-bd: rgba(52,152,219,0.5); --tone-glow: rgba(52,152,219,0.35); }
+        .quick-tile[data-tone="gold"]   { --tone-bg: linear-gradient(135deg, rgba(243,156,18,0.44), rgba(230,126,34,0.1)); --tone-bd: rgba(243,156,18,0.5); --tone-glow: rgba(243,156,18,0.35); }
+        .quick-tile[data-tone="green"]  { --tone-bg: linear-gradient(135deg, rgba(46,204,113,0.4), rgba(46,204,113,0.1)); --tone-bd: rgba(46,204,113,0.5); --tone-glow: rgba(46,204,113,0.32); }
+        .qc-foot {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 12px; border-radius: 12px;
+            background: linear-gradient(120deg, rgba(168,85,247,0.14), rgba(230,126,34,0.08));
+            border: 1px solid rgba(168,85,247,0.18);
+        }
+        .qc-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+        .qc-stat span { font-size: 9.5px; color: #8a819f; letter-spacing: 0.5px; }
+        .qc-stat b { font-size: 14px; color: #f2ecff; font-variant-numeric: tabular-nums; }
+        .qc-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.1); }
+
+        /* 最近交易：高度铺满 + 查看全部 */
+        .recent-card { padding: 16px 18px; }
+        .recent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+        .recent-head h3 { margin: 0; }
+        .recent-more {
+            font-size: 11px; font-family: inherit; cursor: pointer;
+            color: #b39cf5; background: rgba(168,85,247,0.12);
+            border: 1px solid rgba(168,85,247,0.28);
+            padding: 4px 10px; border-radius: 20px;
+            transition: all 0.22s;
+        }
+        .recent-more:hover {
+            color: #fff; background: rgba(168,85,247,0.28);
+            box-shadow: 0 0 14px rgba(168,85,247,0.35);
+        }
+        .recent-list { flex: 1 1 auto; display: flex; flex-direction: column; }
+        .recent-list .recent-row {
+            flex: 1 1 auto; min-height: 46px;
+            border-bottom: 1px dashed rgba(255,255,255,0.07);
+            transition: background 0.2s;
+        }
+        .recent-list .recent-row:hover { background: rgba(168,85,247,0.08); border-radius: 8px; }
+        .recent-list .recent-row:last-child { border-bottom: none; }
+        .recent-list .recent-empty { margin: auto; padding: 30px 0; }
+        @media (max-width: 640px) {
+            .quick-grid { grid-auto-rows: minmax(84px, 1fr); }
+            .qc-foot { padding: 8px 10px; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -1752,16 +1873,49 @@
                 </div>
 
                 <div class="dashboard-grid">
-                    <div class="dash-card">
-                        <h3>⚡ 快捷操作</h3>
-                        <button class="quick-btn" onclick="switchView('record')"><span class="q-icon">➕</span><span class="q-text"><b>记一笔交易</b><i>新增数码 / 酒水 / 其他</i></span></button>
-                        <button class="quick-btn" onclick="switchView('records')"><span class="q-icon">📋</span><span class="q-text"><b>查看交易明细</b><i>筛选、搜索全部记录</i></span></button>
-                        <button class="quick-btn" onclick="switchView('dividend')"><span class="q-icon">🤝</span><span class="q-text"><b>股东分红明细</b><i>按日汇总分红金额</i></span></button>
-                        <button class="quick-btn" onclick="saveDataToFile()"><span class="q-icon">💾</span><span class="q-text"><b>保存本地备份</b><i>导出 JSON 数据文件</i></span></button>
+                    <div class="dash-card quick-card">
+                        <div class="qc-head">
+                            <h3><span class="qc-badge">⚡</span>快捷操作</h3>
+                            <span class="qc-chip">一键直达</span>
+                        </div>
+                        <div class="quick-grid">
+                            <button class="quick-tile" data-tone="violet" onclick="switchView('record')">
+                                <span class="qt-arrow">↗</span>
+                                <span class="qt-icon">➕</span>
+                                <b>记一笔交易</b>
+                                <i>新增记录</i>
+                            </button>
+                            <button class="quick-tile" data-tone="blue" onclick="switchView('records')">
+                                <span class="qt-arrow">↗</span>
+                                <span class="qt-icon">📋</span>
+                                <b>交易明细</b>
+                                <i>筛选搜索</i>
+                            </button>
+                            <button class="quick-tile" data-tone="gold" onclick="switchView('dividend')">
+                                <span class="qt-arrow">↗</span>
+                                <span class="qt-icon">🤝</span>
+                                <b>股东分红</b>
+                                <i>按日汇总</i>
+                            </button>
+                            <button class="quick-tile" data-tone="green" onclick="saveDataToFile()">
+                                <span class="qt-arrow">↗</span>
+                                <span class="qt-icon">💾</span>
+                                <b>本地备份</b>
+                                <i>导出 JSON</i>
+                            </button>
+                        </div>
+                        <div class="qc-foot">
+                            <div class="qc-stat"><span>今日笔数</span><b id="qcTodayCount">0</b></div>
+                            <div class="qc-sep"></div>
+                            <div class="qc-stat"><span>今日利润</span><b id="qcTodayProfit">¥0.00</b></div>
+                        </div>
                     </div>
-                    <div class="dash-card">
-                        <h3>🕒 最近交易</h3>
-                        <div id="recentList"><div class="recent-empty">暂无交易记录，点击左侧「记一笔」开始</div></div>
+                    <div class="dash-card recent-card">
+                        <div class="recent-head">
+                            <h3>🕒 最近交易</h3>
+                            <button class="recent-more" onclick="switchView('records')">查看全部 ›</button>
+                        </div>
+                        <div id="recentList" class="recent-list"><div class="recent-empty">暂无交易记录，点击「记一笔」开始</div></div>
                     </div>
                 </div>
 
@@ -2345,6 +2499,18 @@
             if (!box) return;
             const badge = document.getElementById('navRecordCount');
             if (badge) badge.textContent = trades.length;
+            // 快捷操作底部：今日速览
+            const now = new Date();
+            const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            const todayTrades = trades.filter(t => t.date === todayStr);
+            const todayProfit = todayTrades.reduce((s, t) => s + (Number(t.profit) || 0), 0);
+            const qcCount = document.getElementById('qcTodayCount');
+            const qcProfit = document.getElementById('qcTodayProfit');
+            if (qcCount) qcCount.textContent = todayTrades.length;
+            if (qcProfit) {
+                qcProfit.textContent = '¥' + todayProfit.toFixed(2);
+                qcProfit.style.color = todayProfit >= 0 ? '#2ecc71' : '#e74c3c';
+            }
             if (trades.length === 0) {
                 box.innerHTML = '<div class="recent-empty">暂无交易记录，点击左侧「记一笔」开始</div>';
                 return;
