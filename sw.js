@@ -1,20 +1,29 @@
-const CACHE_NAME = 'haoling-pwa-v24';
+const CACHE_NAME = 'haoling-pwa-v25';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-180.png',
-  './icon-32.png'
+  './manifest.json?v=25',
+  './favicon.ico?v=25',
+  './icon-16.png?v=25',
+  './icon-32.png?v=25',
+  './icon-48.png?v=25',
+  './icon-120.png?v=25',
+  './icon-152.png?v=25',
+  './icon-167.png?v=25',
+  './icon-180.png?v=25',
+  './icon-192.png?v=25',
+  './icon-512.png?v=25'
 ];
 
 // 安装时缓存静态资源，并立即跳过等待
+// 用逐个 cache.add 而非 addAll：任何一个 404 都不会让整批缓存失败
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(STATIC_ASSETS);
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((u) => cache.add(u))))
+      .then((results) => {
+        const failed = results.filter((r) => r.status === 'rejected').length;
+        if (failed) console.warn('SW 预缓存有 ' + failed + ' 项失败，其余正常');
       })
       .catch((err) => {
         console.warn('Service Worker 缓存静态资源失败:', err);
