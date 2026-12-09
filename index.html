@@ -2160,6 +2160,65 @@
         .date-input:focus, .mini-select:focus {
             outline: none; border-color: rgba(var(--ac-rgb),0.55); box-shadow: 0 0 10px rgba(var(--ac-rgb),0.2);
         }
+        /* 原生 select 弹层：强制深色，避免白底浅字看不清 */
+        select { color-scheme: dark; }
+        select option { background-color: #1b1233; color: #efe9ff; }
+
+        /* ===== 自定义下拉（替换工具栏里那两个原生白底弹层） ===== */
+        .dd { position: relative; display: inline-flex; vertical-align: middle; }
+        .dd-native {
+            position: absolute !important; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0 !important;
+            border: 0 !important; opacity: 0; pointer-events: none;
+        }
+        .dd-btn {
+            display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px 7px 11px;
+            font-family: inherit; font-size: 11.5px; line-height: 1.25; color: #e8e2f5; cursor: pointer;
+            border-radius: 9px; white-space: nowrap; max-width: 190px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.03));
+            border: 1px solid rgba(255,255,255,0.14);
+            transition: color .18s, border-color .18s, box-shadow .18s, background .18s;
+        }
+        .dd-btn:hover {
+            color: #fff; border-color: rgba(var(--ac-rgb), 0.5);
+            background: linear-gradient(180deg, rgba(var(--ac-rgb),0.20), rgba(var(--ac-rgb),0.06));
+            box-shadow: 0 0 14px rgba(var(--ac-rgb), 0.18);
+        }
+        .dd-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--ac-rgb), 0.22); }
+        .dd.open .dd-btn {
+            color: #fff; border-color: rgba(var(--ac-rgb), 0.72);
+            background: linear-gradient(180deg, rgba(var(--ac-rgb),0.26), rgba(var(--ac-rgb),0.09));
+            box-shadow: 0 0 0 3px rgba(var(--ac-rgb), 0.13), 0 8px 22px rgba(0,0,0,0.34);
+        }
+        .dd-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .dd-arrow { width: 11px; height: 11px; flex: none; color: #9d93bb; transition: transform .22s ease, color .18s ease; }
+        .dd-btn:hover .dd-arrow { color: #d8cdf5; }
+        .dd.open .dd-arrow { transform: rotate(180deg); color: var(--ac); }
+        .dd-panel {
+            position: absolute; top: calc(100% + 6px); right: 0; z-index: 90;
+            display: none; min-width: 100%; width: max-content; max-width: 260px; padding: 5px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(34,23,62,0.985), rgba(20,13,40,0.985));
+            border: 1px solid rgba(var(--ac-rgb), 0.30);
+            box-shadow: 0 18px 44px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.07),
+                        0 0 24px rgba(var(--ac-rgb), 0.13);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        }
+        .dd.open .dd-panel { display: block; animation: ddIn .16s cubic-bezier(.22,.8,.3,1); transform-origin: top right; }
+        @keyframes ddIn { from { opacity: 0; transform: translateY(-5px) scale(.97); } to { opacity: 1; transform: none; } }
+        .dd-item {
+            display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px;
+            font-size: 11.5px; color: #c9bfe4; cursor: pointer; white-space: nowrap; outline: none;
+            transition: background .14s, color .14s;
+        }
+        .dd-tx { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+        .dd-tick {
+            flex: none; font-size: 10.5px; color: var(--ac); opacity: 0; transform: scale(.5);
+            transition: opacity .14s, transform .16s cubic-bezier(.3,1.6,.5,1);
+        }
+        .dd-item:hover, .dd-item.hot { background: rgba(var(--ac-rgb), 0.20); color: #fff; }
+        .dd-item.on { color: #fff; font-weight: 600; background: rgba(var(--ac-rgb), 0.15); }
+        .dd-item.on .dd-tick { opacity: 1; transform: none; }
+        .dd-item.on.hot { background: rgba(var(--ac-rgb), 0.28); }
         .chip-btn {
             font-family: inherit; font-size: 11px; padding: 6px 11px; border-radius: 20px; cursor: pointer;
             color: #b9adda; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
@@ -3621,6 +3680,9 @@
                 brandEl.addEventListener('change', syncBrandHints);
                 syncBrandHints();
             }
+
+            // 工具栏排序/每页条数：换成深色自定义下拉，值仍写回原 select
+            initDropdowns();
 
             // 尝试从localStorage加载数据
             const savedData = localStorage.getItem('haolingTrades');
@@ -5819,6 +5881,113 @@
         function onSortChange() {
             const v = document.getElementById('sortSel').value.split('-');
             sortKey = v[0]; sortDir = v[1]; page = 1; renderTrades();
+        }
+        /* ===== 自定义下拉：把原生 select 换成深色面板，值仍写回 select ===== */
+        function initDropdowns() {
+            document.querySelectorAll('select.mini-select').forEach(sel => {
+                if (sel.dataset.dd) return;
+                sel.dataset.dd = '1';
+
+                const wrap = document.createElement('div');
+                wrap.className = 'dd';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'dd-btn';
+                btn.setAttribute('aria-haspopup', 'listbox');
+                btn.innerHTML = '<span class="dd-label"></span>' +
+                    '<svg class="dd-arrow" viewBox="0 0 12 12" aria-hidden="true">' +
+                    '<path d="M2.6 4.6 6 8l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+                    'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                const panel = document.createElement('div');
+                panel.className = 'dd-panel';
+
+                sel.parentNode.insertBefore(wrap, sel);
+                wrap.appendChild(sel);
+                sel.classList.add('dd-native');
+                sel.setAttribute('tabindex', '-1');
+                wrap.appendChild(btn);
+                wrap.appendChild(panel);
+
+                const labelEl = btn.querySelector('.dd-label');
+                const syncLabel = () => {
+                    const cur = sel.options[sel.selectedIndex];
+                    labelEl.textContent = cur ? cur.textContent : '';
+                    btn.title = cur ? cur.textContent : '';
+                };
+                const paint = () => {
+                    panel.innerHTML = Array.from(sel.options).map((o, i) =>
+                        `<div class="dd-item${o.value === sel.value ? ' on' : ''}" data-i="${i}" tabindex="-1">` +
+                        `<span class="dd-tx">${escapeHtml(o.textContent)}</span><span class="dd-tick">✓</span></div>`
+                    ).join('');
+                };
+                const close = () => wrap.classList.remove('open');
+                const open = () => {
+                    document.querySelectorAll('.dd.open').forEach(d => { if (d !== wrap) d.classList.remove('open'); });
+                    paint();
+                    wrap.classList.add('open');
+                    const cur = panel.querySelector('.dd-item.on') || panel.querySelector('.dd-item');
+                    if (cur) { cur.classList.add('hot'); cur.focus(); }
+                };
+                const choose = it => {
+                    if (!it) return;
+                    const opt = sel.options[Number(it.dataset.i)];
+                    if (opt && opt.value !== sel.value) {
+                        sel.value = opt.value;
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    syncLabel();
+                    close();
+                    btn.focus();
+                };
+
+                btn.addEventListener('mousedown', e => e.preventDefault());
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    wrap.classList.contains('open') ? close() : open();
+                });
+                btn.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault(); open();
+                    }
+                });
+                panel.addEventListener('mousedown', e => e.preventDefault());
+                panel.addEventListener('click', e => {
+                    const it = e.target.closest('.dd-item');
+                    if (it) { e.stopPropagation(); choose(it); }
+                });
+                panel.addEventListener('mousemove', e => {
+                    const it = e.target.closest('.dd-item');
+                    if (!it || it.classList.contains('hot')) return;
+                    panel.querySelectorAll('.dd-item.hot').forEach(x => x.classList.remove('hot'));
+                    it.classList.add('hot');
+                });
+                panel.addEventListener('keydown', e => {
+                    const items = Array.from(panel.querySelectorAll('.dd-item'));
+                    const i = items.indexOf(document.activeElement);
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const n = e.key === 'ArrowDown' ? Math.min(items.length - 1, i + 1) : Math.max(0, i - 1);
+                        items.forEach(x => x.classList.remove('hot'));
+                        if (items[n]) { items[n].classList.add('hot'); items[n].focus(); }
+                    } else if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault(); choose(items[i]);
+                    } else if (e.key === 'Escape' || e.key === 'Tab') {
+                        close(); if (e.key === 'Escape') { e.preventDefault(); btn.focus(); }
+                    }
+                });
+                document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+
+                syncLabel();
+            });
+            // 点击其它区域或按 Esc 收起全部下拉
+            if (!document.body.dataset.ddBound) {
+                document.body.dataset.ddBound = '1';
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open'));
+                    }
+                });
+            }
         }
         function onPageSizeChange() {
             pageSize = parseInt(document.getElementById('pageSizeSel').value, 10) || 20;
