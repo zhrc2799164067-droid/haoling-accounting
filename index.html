@@ -1740,6 +1740,163 @@
             .qc-foot { padding: 8px 10px; }
         }
 
+        /* ===== 分红页 v2：发光标题图标 + 明细/侧栏双栏 ===== */
+        .dv-title-icon {
+            width: 38px; height: 38px; border-radius: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 18px; position: relative; overflow: hidden;
+            background: linear-gradient(150deg, #ffd479 0%, #f39c12 36%, #e67e22 62%, #9b59b6 100%);
+            border: 1px solid rgba(255, 228, 175, 0.6);
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            transition: transform 0.35s, box-shadow 0.35s;
+        }
+        .dv-title-icon::after {
+            content: '';
+            position: absolute; top: -40%; left: -60%;
+            width: 55%; height: 180%;
+            transform: rotate(18deg);
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.6), rgba(255,255,255,0));
+            animation: dvShine 4s ease-in-out infinite;
+        }
+        @keyframes dvShine { 0%, 62% { left: -60%; } 100% { left: 145%; } }
+        .dv-panel:hover .dv-title-icon {
+            transform: translateY(-2px) rotate(-5deg);
+            box-shadow: 0 12px 26px rgba(230, 126, 34, 0.55), inset 0 1px 0 rgba(255,255,255,0.65);
+        }
+
+        .dv-bottom-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 288px;
+            gap: 16px;
+            align-items: start;
+        }
+        .dv-panel-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; flex-wrap: wrap;
+            padding-bottom: 14px; margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+        .dv-ph-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .dv-ph-title { font-size: 16px; font-weight: 700; color: #f7f1ff; letter-spacing: 0.4px; }
+        .dv-ph-sub { font-size: 11px; color: #8d84a6; margin-top: 3px; letter-spacing: 0.3px; }
+        .dv-ph-right {
+            display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+            padding: 7px 15px; border-radius: 12px;
+            background: linear-gradient(120deg, rgba(243,156,18,0.16), rgba(155,89,182,0.18));
+            border: 1px solid rgba(243,156,18,0.3);
+            box-shadow: 0 0 18px rgba(243,156,18,0.12);
+        }
+        .dv-total-label { font-size: 9.5px; color: #b0a3c7; letter-spacing: 1.2px; }
+        .dv-total-value {
+            font-size: 17px; color: #f7b733;
+            text-shadow: 0 0 14px rgba(243,156,18,0.45);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 明细行 */
+        .dv-list { gap: 11px; }
+        .dv-item {
+            padding: 13px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            background: linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.018));
+            border: 1px solid rgba(255,255,255,0.075);
+            border-left: 3px solid rgba(243,156,18,0.75);
+            transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s, background 0.28s;
+        }
+        .dv-item:nth-child(2) { border-left-color: rgba(155,89,182,0.85); }
+        .dv-item:nth-child(3) { border-left-color: rgba(52,152,219,0.8); }
+        .dv-item:nth-child(n+4) { border-left-color: rgba(255,255,255,0.18); }
+        .dv-item::after {
+            content: '';
+            position: absolute; inset: 0; border-radius: inherit;
+            background: radial-gradient(220px 90px at 6% 0%, rgba(243,156,18,0.16), transparent 72%);
+            opacity: 0; transition: opacity 0.28s; pointer-events: none;
+        }
+        .dv-item:hover {
+            transform: translateX(5px);
+            background: linear-gradient(120deg, rgba(243,156,18,0.13), rgba(155,89,182,0.07));
+            border-color: rgba(243,156,18,0.38);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.32), 0 0 26px rgba(243,156,18,0.14);
+        }
+        .dv-item:hover::after { opacity: 1; }
+        .dv-item:hover .dv-day { text-shadow: 0 0 18px rgba(243,156,18,0.85); }
+        .dv-date-badge {
+            width: 64px; padding: 7px 0;
+            background: linear-gradient(150deg, rgba(155,89,182,0.34), rgba(230,126,34,0.2));
+            border: 1px solid rgba(243,156,18,0.32);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .dv-day { font-size: 24px; }
+        .dv-mon { font-size: 9px; color: #b6a9cf; letter-spacing: 0.5px; }
+        .dv-head-title { font-size: 11.5px; color: #b9adda; letter-spacing: 0.3px; }
+        .dv-count {
+            font-size: 10px; color: #d8b4fe;
+            background: rgba(168,85,247,0.16);
+            border: 1px solid rgba(168,85,247,0.25);
+            padding: 2px 8px; border-radius: 10px;
+        }
+        .dv-metas { margin-bottom: 9px; gap: 18px; }
+        .dv-meta { font-size: 11px; color: #8f87a6; }
+        .dv-meta b { font-size: 13px; }
+        .dv-amount { min-width: 118px; }
+        .dv-amount-label { font-size: 9.5px; color: #8f87a6; letter-spacing: 0.6px; }
+        .dv-amount strong { font-size: 21px; }
+        .dv-empty { text-align: center; color: #6b6486; padding: 34px 0; font-size: 12px; }
+
+        /* 侧栏 */
+        .dv-side { display: flex; flex-direction: column; gap: 12px; }
+        .dv-side-card {
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 14px;
+            padding: 14px 15px;
+        }
+        .dv-side-card h4 {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12.5px; color: #e9e2f8; margin-bottom: 9px;
+        }
+        .dv-sc-icon {
+            width: 22px; height: 22px; border-radius: 7px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            background: linear-gradient(135deg, rgba(243,156,18,0.35), rgba(155,89,182,0.25));
+            border: 1px solid rgba(243,156,18,0.3);
+        }
+        .dv-side-card p { font-size: 11.5px; color: #9c93b3; line-height: 1.85; }
+        .dv-side-card p b { color: #f39c12; }
+        .dv-top-list { display: flex; flex-direction: column; gap: 9px; }
+        .dv-top-row { display: flex; align-items: center; gap: 9px; font-size: 11.5px; }
+        .dv-top-rank {
+            width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 700; color: #1b1526;
+            background: linear-gradient(135deg, #ffd479, #f39c12);
+            box-shadow: 0 0 10px rgba(243,156,18,0.4);
+        }
+        .dv-top-row:nth-child(2) .dv-top-rank { background: linear-gradient(135deg, #e6e6f0, #b9b9cc); box-shadow: 0 0 8px rgba(200,200,220,0.3); }
+        .dv-top-row:nth-child(3) .dv-top-rank { background: linear-gradient(135deg, #e8b18a, #b9773f); box-shadow: 0 0 8px rgba(185,119,63,0.3); }
+        .dv-top-date { color: #a79ec0; font-variant-numeric: tabular-nums; }
+        .dv-top-amount { margin-left: auto; color: #f7b733; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .dv-side-tip {
+            font-size: 10.5px; line-height: 1.7; color: #7d7594;
+            padding: 10px 12px; border-radius: 12px;
+            background: rgba(155,89,182,0.08);
+            border: 1px dashed rgba(155,89,182,0.22);
+        }
+        .dv-comp { display: flex; flex-direction: column; gap: 11px; }
+        .dv-comp-row { display: flex; align-items: center; gap: 8px; font-size: 10.5px; }
+        .dv-comp-label { width: 46px; flex-shrink: 0; color: #9c93b3; }
+        .dv-comp-track { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.07); overflow: hidden; }
+        .dv-comp-fill { height: 100%; border-radius: 6px; width: 0; transition: width 0.9s cubic-bezier(0.175,0.885,0.32,1.275); }
+        .dv-comp-fill.phone { background: linear-gradient(90deg, #3498db, #2ecc71); box-shadow: 0 0 10px rgba(52,152,219,0.5); }
+        .dv-comp-fill.other { background: linear-gradient(90deg, #9b59b6, #f39c12); box-shadow: 0 0 10px rgba(155,89,182,0.5); }
+        .dv-comp-row b { width: 66px; text-align: right; color: #e9e2f8; font-weight: 600; font-variant-numeric: tabular-nums; }
+        @media (max-width: 1180px) {
+            .dv-bottom-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -2256,22 +2413,53 @@
                     <div class="bar-chart" id="dividendTrend"></div>
                 </div>
 
-                <!-- 分红明细面板 -->
-                <div class="dividend-panel dv-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; position: relative;">
-                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12, #9b59b6); border-radius: 16px 16px 0 0;"></div>
-                    <h2 style="font-size: 18px; margin-bottom: 16px; color: #e67e22; text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);">
-                        <span class="dv-title-icon">📊</span>股东分红明细
-                        <span style="color: #888; font-size: 13px; font-weight: normal; margin-left: 10px;">按日期汇总 · 每日利润 × 50%</span>
-                    </h2>
-                    <div id="dividendList" class="dv-list">
-                        <div style="text-align: center; color: #666; padding: 30px;">暂无交易记录</div>
+                <!-- 分红明细 + 侧栏 -->
+                <div class="dv-bottom-grid">
+                    <div class="dividend-panel dv-panel" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px 22px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 0; position: relative;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #e67e22, #f39c12, #9b59b6); border-radius: 16px 16px 0 0;"></div>
+                        <div class="dv-panel-head">
+                            <div class="dv-ph-left">
+                                <span class="dv-title-icon">📊</span>
+                                <div>
+                                    <div class="dv-ph-title">股东分红明细</div>
+                                    <div class="dv-ph-sub">按日期汇总 · 每日利润 × 50%</div>
+                                </div>
+                            </div>
+                            <div class="dv-ph-right">
+                                <span class="dv-total-label">累计分红</span>
+                                <b class="dv-total-value" id="dvPanelTotal">¥0.00</b>
+                            </div>
+                        </div>
+                        <div id="dividendList" class="dv-list">
+                            <div class="dv-empty">暂无交易记录</div>
+                        </div>
                     </div>
-                </div>
-
-                <!-- 分红规则说明 -->
-                <div class="dv-rule">
-                    💡 <b>分红规则</b>：每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总展示。<br>
-                    本页面仅做分红金额统计，不记录发放状态；如需核对明细，可前往「交易明细」查看每一笔利润构成。
+                    <aside class="dv-side">
+                        <div class="dv-side-card">
+                            <h4><span class="dv-sc-icon">💡</span>分红规则</h4>
+                            <p>每笔交易利润固定按 <b>50%</b> 计入股东分红，按自然日汇总展示，不记录发放状态。</p>
+                        </div>
+                        <div class="dv-side-card">
+                            <h4><span class="dv-sc-icon">🏆</span>单日分红 TOP 3</h4>
+                            <div id="dvTopDays" class="dv-top-list"></div>
+                        </div>
+                        <div class="dv-side-card">
+                            <h4><span class="dv-sc-icon">📐</span>分红构成</h4>
+                            <div class="dv-comp">
+                                <div class="dv-comp-row">
+                                    <span class="dv-comp-label">📱 数码</span>
+                                    <div class="dv-comp-track"><div class="dv-comp-fill phone" id="dvCompPhoneBar"></div></div>
+                                    <b id="dvCompPhone">¥0</b>
+                                </div>
+                                <div class="dv-comp-row">
+                                    <span class="dv-comp-label">🍷 其他</span>
+                                    <div class="dv-comp-track"><div class="dv-comp-fill other" id="dvCompOtherBar"></div></div>
+                                    <b id="dvCompOther">¥0</b>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dv-side-tip">👉 点击任意日期，可跳转到「交易明细」查看当天全部记录</div>
+                    </aside>
                 </div>
 
             </div>
@@ -3004,9 +3192,13 @@
             if (!dividendList) return;
 
             if (trades.length === 0) {
-                dividendList.innerHTML = '<div style="text-align: center; color: #666; padding: 30px;">暂无交易记录</div>';
+                dividendList.innerHTML = '<div class="dv-empty">暂无交易记录，先去「记一笔」添加吧</div>';
                 const emptyIds = ['dvTotal','dvThisMonth','dvDays','dvAvg'];
                 emptyIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = (id === 'dvDays' ? '0' : '¥0'); });
+                const pt = document.getElementById('dvPanelTotal');
+                if (pt) pt.textContent = '¥0.00';
+                const tb = document.getElementById('dvTopDays');
+                if (tb) tb.innerHTML = '<div class="dv-empty" style="padding:6px 0">暂无数据</div>';
                 const trendEmpty = document.getElementById('dividendTrend');
                 if (trendEmpty) trendEmpty.innerHTML = '';
                 return;
@@ -3069,23 +3261,54 @@
             }
 
             // ---- 分红明细卡片 ----
+            const panelTotal = document.getElementById('dvPanelTotal');
+            if (panelTotal) panelTotal.textContent = '¥' + totalDividend.toFixed(2);
+
+            // 单日分红 TOP 3
+            const topBox = document.getElementById('dvTopDays');
+            if (topBox) {
+                const top3 = [...sortedDates].sort((a, b) => dailyStats[b].dividend - dailyStats[a].dividend).slice(0, 3);
+                topBox.innerHTML = top3.map((d, i) => `
+                    <div class="dv-top-row">
+                        <span class="dv-top-rank">${i + 1}</span>
+                        <span class="dv-top-date">${d.slice(5)}</span>
+                        <span class="dv-top-amount">¥${dailyStats[d].dividend.toFixed(2)}</span>
+                    </div>`).join('') || '<div class="dv-empty" style="padding:6px 0">暂无数据</div>';
+            }
+
+            // 分红构成（数码 / 其他）
+            const compPhone = sortedDates.reduce((s, d) => s + dailyStats[d].phoneProfit, 0) * 0.5;
+            const compOther = sortedDates.reduce((s, d) => s + dailyStats[d].otherProfit, 0) * 0.5;
+            const compMax = Math.max(Math.abs(compPhone), Math.abs(compOther), 1);
+            const cp = document.getElementById('dvCompPhone');
+            const co = document.getElementById('dvCompOther');
+            const cpb = document.getElementById('dvCompPhoneBar');
+            const cob = document.getElementById('dvCompOtherBar');
+            if (cp) cp.textContent = '¥' + compPhone.toFixed(0);
+            if (co) co.textContent = '¥' + compOther.toFixed(0);
+            if (cpb) cpb.style.width = Math.max(3, Math.abs(compPhone) / compMax * 100) + '%';
+            if (cob) cob.style.width = Math.max(3, Math.abs(compOther) / compMax * 100) + '%';
+
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
             const maxDayDiv = Math.max(...sortedDates.map(d => Math.abs(dailyStats[d].dividend)), 1);
             dividendList.innerHTML = sortedDates.map(date => {
                 const stat = dailyStats[date];
                 const parts = date.split('-');
-                const mon = parts[0] + '-' + parts[1];
+                const mon = Number(parts[1]) + '月';
                 const day = parts[2];
+                const wd = weekdays[new Date(date + 'T00:00:00').getDay()] || '';
                 const w = Math.max(4, Math.abs(stat.dividend) / maxDayDiv * 100);
                 const divColor = stat.dividend >= 0 ? '#e67e22' : '#e74c3c';
-                return `<div class="dv-item">
+                const ratio = totalDividend ? (stat.dividend / totalDividend * 100) : 0;
+                return `<div class="dv-item" onclick="jumpToDate('${date}')" title="点击查看 ${date} 的交易明细">
                     <div class="dv-date-badge">
                         <span class="dv-day">${day}</span>
                         <span class="dv-mon">${mon}</span>
                     </div>
                     <div class="dv-main">
                         <div class="dv-head">
-                            <span class="dv-head-title">📅 ${date}</span>
-                            <span class="dv-count">交易 ${stat.count} 笔</span>
+                            <span class="dv-head-title">${Number(parts[1])}月${Number(day)}日 · ${wd}</span>
+                            <span class="dv-count">${stat.count} 笔交易</span>
                         </div>
                         <div class="dv-metas">
                             <span class="dv-meta phone">📱 手机 <b>¥${stat.phoneProfit.toFixed(2)}</b></span>
@@ -3094,11 +3317,20 @@
                         <div class="dv-track"><div class="dv-fill" style="width:${w}%"></div></div>
                     </div>
                     <div class="dv-amount">
-                        <span class="dv-amount-label">当日分红</span>
+                        <span class="dv-amount-label">当日分红 · 占 ${ratio.toFixed(0)}%</span>
                         <strong style="color:${divColor}">¥${stat.dividend.toFixed(2)}</strong>
                     </div>
                 </div>`;
             }).join('');
+        }
+
+        // 从分红明细跳转到交易明细并按日期筛选
+        function jumpToDate(date) {
+            switchView('records');
+            const s = document.getElementById('recordSearch');
+            if (s) s.value = date;
+            setFilter('all');
+            showToast('已筛选 ' + date + ' 的交易明细');
         }
 
         // 删除交易
