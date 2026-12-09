@@ -269,15 +269,90 @@
             color: #2ecc71;
             margin-bottom: 14px;
         }
-        .preview-panel > div[style*="linear-gradient"] { margin: 0 0 16px 0 !important; }
-        .preview-tips {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 14px;
+        .profit-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(46,204,113,0.18), rgba(39,174,96,0.08));
+            border: 1px solid rgba(46,204,113,0.35);
+            border-radius: 14px;
+            padding: 22px 20px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 0 28px rgba(46,204,113,0.15);
+        }
+        .profit-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(46,204,113,0.12), transparent 40%);
+            animation: heroSpin 8s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes heroSpin { to { transform: rotate(360deg); } }
+        .profit-hero .hero-label { font-size: 12px; color: #aaa; letter-spacing: 2px; }
+        .profit-hero .hero-value {
+            font-size: 46px;
+            font-weight: 800;
+            margin: 8px 0;
+            position: relative;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 30px currentColor;
+        }
+        .profit-hero .hero-formula { font-size: 11px; color: #777; font-style: italic; position: relative; }
+        .dividend-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(155,89,182,0.25), rgba(155,89,182,0.08));
+            border: 1px solid rgba(155,89,182,0.3);
+        }
+        .dividend-badge span:first-child { font-size: 13px; color: #ccc; }
+        .dividend-badge strong { font-size: 22px; color: #9b59b6; text-shadow: 0 0 14px rgba(155,89,182,0.6); }
+        .breakdown { margin-top: 16px; }
+        .breakdown-title { font-size: 12px; color: #888; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .breakdown-row { margin-bottom: 10px; }
+        .breakdown-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+        .breakdown-head span { color: #aaa; }
+        .breakdown-head strong { font-variant-numeric: tabular-nums; }
+        .breakdown-track { height: 7px; background: rgba(255,255,255,0.07); border-radius: 6px; overflow: hidden; }
+        .breakdown-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; box-shadow: 0 0 10px currentColor; }
+        .calc-tip {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: rgba(243,156,18,0.08);
+            border: 1px solid rgba(243,156,18,0.2);
+            border-radius: 10px;
             font-size: 12px;
-            color: #777;
+            color: #999;
             line-height: 1.7;
         }
-        .preview-tips div { color: #f39c12; font-weight: 600; margin-bottom: 4px; }
+        .calc-tip strong { color: #f39c12; }
+        .submit-zone {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .submit-zone .btn { margin-top: 0; }
+        .submit-zone .btn-primary {
+            background: linear-gradient(90deg, #f39c12, #e74c3c, #a855f7);
+            background-size: 200% 100%;
+            animation: submitFlow 4s linear infinite;
+            font-size: 17px;
+            padding: 15px;
+        }
+        @keyframes submitFlow { to { background-position: 200% 0; } }
+        .submit-zone .btn-secondary { margin-top: 8px; }
+        /* 交易类型切换时的灵动效果 */
+        .trade-type-hint {
+            transition: all 0.3s;
+            animation: hintIn 0.4s ease;
+        }
+        @keyframes hintIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+        /* 表单报错提示 */
+        .form-group input:invalid:not(:placeholder-shown) { border-color: rgba(231,76,60,0.6); }
         @media (max-width: 1100px) {
             #view-record { grid-template-columns: 1fr; }
         }
@@ -541,13 +616,13 @@
         }
         
         .form-panel h2 {
-            font-size: 20px;
-            margin-bottom: 20px;
+            font-size: 18px;
+            margin-bottom: 14px;
             color: #f39c12;
             text-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
         }
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
         .form-group label {
             display: block;
@@ -558,7 +633,7 @@
         }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 12px 15px;
+            padding: 9px 13px;
             background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.15);
             border-radius: 10px;
@@ -587,7 +662,7 @@
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 12px;
         }
         .btn {
             width: 100%;
@@ -1510,28 +1585,43 @@
                         </div>
                     </div>
                     
-                    <button type="submit" class="btn btn-primary">✅ 记录交易</button>
-                    <button type="button" class="btn btn-secondary" onclick="clearForm()">清空表单</button>
                 </form>
             </div>
             <aside class="preview-panel">
-                <h3>📈 实时利润预览</h3>
-                    <div style="background: linear-gradient(135deg, rgba(46, 204, 113, 0.15) 0%, rgba(39, 174, 96, 0.1) 100%); border-radius: 12px; padding: 18px; margin: 15px 0; border: 1px solid rgba(46, 204, 113, 0.3); box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); transition: all 0.3s;">
-                        <div style="color: #aaa; font-size: 13px; margin-bottom: 8px; font-weight: 500;">预计利润</div>
-                        <div id="previewProfit" style="font-size: 32px; font-weight: bold; color: #2ecc71; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); transition: all 0.3s;">¥0</div>
-                        <div id="profitDetail" style="color: #888; font-size: 12px; margin-top: 8px; font-style: italic;"></div>
-                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1);">
-                            <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                                <span style="color: #888;">股东分红（50%）：</span>
-                                <span id="previewDividend" style="color: #9b59b6; font-weight: bold; font-size: 18px; text-shadow: 0 0 10px rgba(155, 89, 182, 0.3);">¥0</span>
-                            </div>
-                        </div>
+                <h3>📈 实时利润分析中心</h3>
+                <div class="profit-hero">
+                    <div class="hero-label">预 计 利 润</div>
+                    <div class="hero-value" id="previewProfit">¥0</div>
+                    <div class="hero-formula" id="profitDetail">填写金额后自动计算</div>
+                    <div class="dividend-badge">
+                        <span>🤝 股东分红（50%）</span>
+                        <strong id="previewDividend">¥0</strong>
                     </div>
-                <div class="preview-tips">
-                    <div>💡 提示</div>
-                    <p>输入金额后这里会实时计算预计利润和股东分红；每笔利润的 50% 计入分红。</p>
+                </div>
+                <div class="breakdown">
+                    <div class="breakdown-title"><span>💰 利润构成拆解</span><span id="breakdownTotal">¥0</span></div>
+                    <div class="breakdown-row">
+                        <div class="breakdown-head"><span>销售收入</span><strong id="bdIncome" style="color:#2ecc71">¥0</strong></div>
+                        <div class="breakdown-track"><div class="breakdown-fill" id="bdIncomeBar" style="width:0;background:#2ecc71;color:#2ecc71"></div></div>
+                    </div>
+                    <div class="breakdown-row">
+                        <div class="breakdown-head"><span>采购/支出</span><strong id="bdCost" style="color:#e74c3c">¥0</strong></div>
+                        <div class="breakdown-track"><div class="breakdown-fill" id="bdCostBar" style="width:0;background:#e74c3c;color:#e74c3c"></div></div>
+                    </div>
+                    <div class="breakdown-row">
+                        <div class="breakdown-head"><span>快递/其他成本</span><strong id="bdExtra" style="color:#f39c12">¥0</strong></div>
+                        <div class="breakdown-track"><div class="breakdown-fill" id="bdExtraBar" style="width:0;background:#f39c12;color:#f39c12"></div></div>
+                    </div>
+                </div>
+                <div class="calc-tip" id="calcTip">
+                    💡 <strong>计算规则</strong><br>选择业务类型并填写金额后，这里会实时拆解收入、成本与费用，利润的 50% 计入股东分红。
+                </div>
+                <div class="submit-zone">
+                    <button type="submit" form="tradeForm" class="btn btn-primary">✅ 记录交易</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">♻️ 清空表单</button>
                 </div>
             </aside>
+            
 
             
 
@@ -1969,6 +2059,51 @@
             const dividend = profit * 0.5;
             dividendEl.textContent = '¥' + dividend.toFixed(2);
             dividendEl.style.color = dividend >= 0 ? '#9b59b6' : '#e74c3c';
+
+            // 更新利润构成拆解
+            let income = 0, cost = 0, extra = 0;
+            if (businessType === 'phone') {
+                const tradeType = document.getElementById('tradeType').value;
+                extra = (parseFloat(document.getElementById('shippingCost').value) || 0) +
+                        (parseFloat(document.getElementById('otherCost').value) || 0);
+                if (tradeType === 'self') {
+                    income = parseFloat(document.getElementById('sellPrice').value) || 0;
+                    cost = parseFloat(document.getElementById('buyPrice').value) || 0;
+                } else {
+                    income = parseFloat(document.getElementById('sellPriceAgent').value) || 0;
+                    cost = parseFloat(document.getElementById('ownerPrice').value) || 0;
+                }
+            } else {
+                income = parseFloat(document.getElementById('incomeAmount').value) || 0;
+                cost = parseFloat(document.getElementById('expenseAmount').value) || 0;
+                extra = (parseFloat(document.getElementById('shippingCostOther').value) || 0) +
+                        (parseFloat(document.getElementById('otherCostOther').value) || 0);
+            }
+            const maxVal = Math.max(income, cost, extra, 1);
+            const setBar = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.style.width = (val / maxVal * 100) + '%';
+            };
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '¥' + val.toFixed(2);
+            };
+            setTxt('bdIncome', income); setBar('bdIncomeBar', income);
+            setTxt('bdCost', cost); setBar('bdCostBar', cost);
+            setTxt('bdExtra', extra); setBar('bdExtraBar', extra);
+            const totalEl = document.getElementById('breakdownTotal');
+            if (totalEl) { totalEl.textContent = '¥' + profit.toFixed(2); totalEl.style.color = profit >= 0 ? '#2ecc71' : '#e74c3c'; }
+            
+            // 业务类型提示
+            const tipEl = document.getElementById('calcTip');
+            if (tipEl) {
+                const tips = {
+                    phone: '📱 <strong>数码业务</strong><br>自己买卖：利润 = 卖出价 − 买入价 − 成本；代卖服务：服务费 = 卖出价 − 结算金额 − 成本。',
+                    liquor: '🍷 <strong>酒水业务</strong><br>在「其他业务」中填写酒水收入与成本，系统自动计算利润与分红。',
+                    other: '📦 <strong>其他业务</strong><br>利润 = 收入金额 − 支出金额 − 快递费 − 其他成本，灵活记账。'
+                };
+                tipEl.innerHTML = '💡 ' + (tips[businessType] || tips.other);
+            }
         }
         
         // 提交表单
