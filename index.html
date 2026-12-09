@@ -1216,7 +1216,8 @@
         .legend-pct { color: #777; font-size: 11px; width: 36px; text-align: right; }
 
         /* 目标进度条 */
-        .goal-row { margin-top: 14px; }
+        .goal-row { margin-top: 14px; cursor: pointer; border-radius: 8px; transition: background .18s; }
+        .goal-row:hover { background: rgba(255,255,255,0.035); }
         .goal-head { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-bottom: 6px; }
         .goal-head strong { color: #f39c12; }
         .goal-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; }
@@ -2405,7 +2406,7 @@
                             </div>
                             <div class="legend" id="profitLegend"></div>
                         </div>
-                        <div class="goal-row">
+                        <div class="goal-row" id="goalRow" onclick="editGoal()" title="点击修改本月目标">
                             <div class="goal-head"><span id="goalLabel">本月目标 ¥10,000</span><strong id="goalPct">0%</strong></div>
                             <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
                         </div>
@@ -3011,7 +3012,7 @@
                 </div>
             </div>
 
-            <div class="panel-box">
+            <div class="panel-box" id="goalPanel">
                 <h3>🎯 目标与预警</h3>
                 <div class="form-mini">
                     <label class="set-label">本月利润目标（元）
@@ -3025,7 +3026,7 @@
                     </label>
                 </div>
                 <button class="mini-btn ok" style="margin-top:10px" onclick="saveGoalSettings()">保存设置</button>
-                <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。分红比例会同步到概览、明细、分红页与月报的所有数字。</p>
+                <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。分红比例会同步到概览、明细、分红页与月报的所有数字。<br>本月利润目标填 <b>0</b> 表示不设目标，概览页会隐藏进度条；不填则按默认 ¥10,000 计算。</p>
             </div>
 
             <div class="panel-box">
@@ -3329,14 +3330,23 @@
                 const now = new Date();
                 const prefix = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
                 const monthProfit = trades.filter(t => t.date && t.date.startsWith(prefix)).reduce((s,t) => s + num(t.profit), 0);
-                const goalVal = Number(settings.target) || 10000;
-                const pct = Math.min(100, Math.max(0, monthProfit / goalVal * 100));
+                // 未设置过 → 默认 1 万；显式设 0 → 视为不设目标，隐藏进度条
+                const rawTarget = (settings.target === undefined || settings.target === null || settings.target === '')
+                    ? 10000 : Number(settings.target);
+                const goalVal = isFinite(rawTarget) && rawTarget > 0 ? rawTarget : 0;
+                const goalRow = document.getElementById('goalRow');
                 const goalLabel = document.getElementById('goalLabel');
-                if (goalLabel) goalLabel.textContent = '本月目标 ¥' + goalVal.toLocaleString('zh-CN');
                 const fill = document.getElementById('goalFill');
                 const pctEl = document.getElementById('goalPct');
-                if (fill) setTimeout(() => { fill.style.width = pct + '%'; }, 200);
-                if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
+                if (goalVal > 0) {
+                    const pct = Math.min(100, Math.max(0, monthProfit / goalVal * 100));
+                    if (goalRow) goalRow.style.display = '';
+                    if (goalLabel) goalLabel.textContent = '本月目标 ¥' + goalVal.toLocaleString('zh-CN');
+                    if (fill) setTimeout(() => { fill.style.width = pct + '%'; }, 200);
+                    if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
+                } else if (goalRow) {
+                    goalRow.style.display = 'none';
+                }
             }
 
             // --- 每日分红热力条 ---
@@ -5179,7 +5189,7 @@
         function renderSettings() {
             const t = document.getElementById('setTarget');
             const l = document.getElementById('setLowProfit');
-            if (t) t.value = settings.target;
+            if (t) t.value = (settings.target == null || settings.target === '') ? 10000 : settings.target;
             if (l) l.value = settings.lowProfit;
             const dr = document.getElementById('setDivRate');
             if (dr) dr.value = divPct();
@@ -5220,6 +5230,15 @@
                 bar.style.background = mb > 4 ? 'linear-gradient(90deg,#e67e22,#e74c3c)' : '';
                 stxt.textContent = mb.toFixed(2) + ' MB / 5 MB';
             }
+        }
+        function editGoal() {
+            switchView('data');
+            setTimeout(function () {
+                var p = document.getElementById('goalPanel');
+                if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                var el = document.getElementById('setTarget');
+                if (el) { try { el.focus(); el.select(); } catch (e) {} }
+            }, 140);
         }
         function saveGoalSettings() {
             settings.target = Math.max(0, parseFloat(document.getElementById('setTarget').value) || 0);
