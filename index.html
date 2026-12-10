@@ -487,8 +487,43 @@
         }
 
         /* 明细表：多选 / 合计行 / 批量操作条 */
-        #tradeTable .sel-col { width: 36px; text-align: center; }
-        #tradeTable .sel-col input { width: 15px; height: 15px; accent-color: var(--ac); cursor: pointer; }
+        /* 勾选列：固定窄列 + 左侧留呼吸位，禁止 ellipsis（原生 checkbox 的默认 margin 会撑破内容区，溢出后被画出省略号黑点） */
+        #tradeTable th.sel-col, #tradeTable td.sel-col {
+            width: 46px; padding: 0 0 0 7px; text-align: center;
+            overflow: visible; text-overflow: clip; white-space: nowrap;
+        }
+        /* 自绘复选框：深色玻璃底 + 紫色勾选，替掉深色底上的原生白方块 */
+        #tradeTable .sel-col input[type="checkbox"] {
+            -webkit-appearance: none; appearance: none;
+            width: 16px; height: 16px; margin: 0; padding: 0;
+            border: 1.5px solid rgba(196,170,240,0.32);
+            border-radius: 4.5px;
+            background-color: rgba(255,255,255,0.05);
+            background-repeat: no-repeat; background-position: center; background-size: 12px 12px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.28);
+            cursor: pointer; vertical-align: middle;
+            transition: border-color .18s, background-color .18s, box-shadow .18s, transform .12s;
+        }
+        #tradeTable .sel-col input[type="checkbox"]:hover {
+            border-color: rgba(var(--ac-rgb),0.85);
+            box-shadow: 0 0 0 3px rgba(var(--ac-rgb),0.14), inset 0 1px 2px rgba(0,0,0,0.28);
+        }
+        #tradeTable .sel-col input[type="checkbox"]:checked {
+            border-color: rgba(var(--ac-rgb),1);
+            background-color: rgb(var(--ac-rgb));
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 8.6l3.1 3.1 6.1-6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            box-shadow: 0 0 10px rgba(var(--ac-rgb),0.5);
+        }
+        #tradeTable .sel-col input[type="checkbox"]:indeterminate {
+            border-color: rgba(var(--ac-rgb),1);
+            background-color: rgba(var(--ac-rgb),0.9);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+        #tradeTable .sel-col input[type="checkbox"]:active { transform: scale(0.92); }
+        #tradeTable .sel-col input[type="checkbox"]:focus-visible {
+            outline: none; border-color: rgba(var(--ac-rgb),1);
+            box-shadow: 0 0 0 3px rgba(var(--ac-rgb),0.3);
+        }
         #tradeTable tbody tr.selected { background: rgba(var(--ac-rgb), 0.10); }
         #tradeTable tfoot td { background: rgba(255,255,255,0.06); border-top: 1px solid rgba(255,255,255,0.16);
             padding: 10px 12px; font-size: 12px; font-weight: 700; color: #f2ecff; white-space: nowrap;
@@ -1476,13 +1511,18 @@
             box-shadow: 0 0 12px rgba(155,89,182,0.25);
         }
         .search-box input::placeholder { color: #666; }
-        /* 表格行交替底色 + 左侧色条 */
-        #tradeTable tbody tr { position: relative; }
-        #tradeTable tbody tr td:first-child { border-left: 3px solid transparent; }
-        #tradeTable tbody tr:hover td:first-child { border-left-color: var(--ac); }
-        #tradeTable tbody tr.row-phone td:first-child { border-left-color: rgba(52,152,219,0.5); }
-        #tradeTable tbody tr.row-liquor td:first-child { border-left-color: rgba(155,89,182,0.5); }
-        #tradeTable tbody tr.row-other td:first-child { border-left-color: rgba(230,126,34,0.5); }
+        /* 表格行交替底色 + 左侧色条（改成带圆角的短色块，避免整列色条首尾相接像条彩色尺子） */
+        #tradeTable tbody tr { position: relative; --row-tone: transparent; }
+        #tradeTable tbody tr.row-phone { --row-tone: rgba(52,152,219,0.72); }
+        #tradeTable tbody tr.row-liquor { --row-tone: rgba(155,89,182,0.72); }
+        #tradeTable tbody tr.row-other { --row-tone: rgba(230,126,34,0.72); }
+        #tradeTable tbody tr td:first-child { position: relative; border-left: 0; }
+        #tradeTable tbody tr td:first-child::before {
+            content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+            border-radius: 0 3px 3px 0; background: var(--row-tone);
+            transition: background-color .18s, top .18s, bottom .18s;
+        }
+        #tradeTable tbody tr:hover td:first-child::before { background: var(--ac); top: 4px; bottom: 4px; }
         /* 收入/支出浮动 */
         .money-in { color: #2ecc71; font-weight: 600; font-variant-numeric: tabular-nums; }
         .money-out { color: #e74c3c; font-variant-numeric: tabular-nums; }
@@ -1708,16 +1748,17 @@
             white-space: normal;
             word-break: break-all;
         }
-        /* 列宽分配（共 9 列：勾选 + 日期/类型/详情/收入/支出/利润/备注/操作） */
-        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 8%; }
+        /* 列宽分配（共 9 列：勾选 + 日期/类型/详情/收入/支出/利润/备注/操作）
+           勾选列用固定 px，其余合计 95%，余量由浏览器按比例摊掉，避免总和超 100% 把操作列挤扁 */
+        #tradeTable th:nth-child(2), #tradeTable td:nth-child(2) { width: 9%; }
         #tradeTable th:nth-child(3), #tradeTable td:nth-child(3) { width: 8%; }
-        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 21%; }
+        #tradeTable th:nth-child(4), #tradeTable td:nth-child(4) { width: 19%; }
         #tradeTable th:nth-child(5), #tradeTable td:nth-child(5) { width: 11%; }
         #tradeTable th:nth-child(6), #tradeTable td:nth-child(6) { width: 11%; }
         #tradeTable th:nth-child(7), #tradeTable td:nth-child(7) { width: 11%; }
-        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 12%; }
+        #tradeTable th:nth-child(8), #tradeTable td:nth-child(8) { width: 9%; }
         /* 操作列必须有明确宽度，否则固定布局下表头会把它挤成 0 宽，按钮被 overflow:hidden 裁掉 */
-        #tradeTable th:nth-child(9), #tradeTable td:nth-child(9) { width: 18%; }
+        #tradeTable th:nth-child(9), #tradeTable td:nth-child(9) { width: 17%; }
         #tradeTable td:nth-child(9) .mini-btn { padding: 5px 8px; font-size: 11px; }
         /* 表头：渐变底 + 底部发光 */
         #tradeTable thead th {
@@ -1736,8 +1777,9 @@
             box-shadow: inset 0 0 20px rgba(168,85,247,0.08);
         }
         #tradeTable tbody tr:hover td { color: #fff; }
-        /* 日期更清爽 */
-        #tradeTable .date-cell { color: #b8a9d9; font-weight: 500; }
+        /* 日期列：与表头文字同一起跑线，等宽数字，悬浮提亮 */
+        #tradeTable td.date-cell, #tradeTable th:nth-child(2) { padding-left: 13px; }
+        #tradeTable .date-cell { color: #c0b2e0; font-weight: 500; font-size: 13px; letter-spacing: 0.3px; }
         /* 详情列品牌名高亮 */
         #tradeTable td:nth-child(4) strong { color: #e8dfff; }
         /* 利润列更醒目 */
