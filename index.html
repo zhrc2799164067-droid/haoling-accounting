@@ -2753,6 +2753,205 @@
             .brand-icon, .brand-icon::after, .stat-card .icon::before { animation: none !important; }
         }
 
+        /* ============================================================
+           v43 总体视觉统一层
+           原则：不新增特效，只做「收敛」——统一描边/圆角/阴影/发光强度，
+           把历年叠加的五套配色归到「紫主 + 金点缀」，删掉互相打架的橙光与多处并发动画。
+           ============================================================ */
+        :root {
+            --r-card: 16px; --r-inner: 12px; --r-ctl: 10px;
+            --line:   rgba(255,255,255,0.07);
+            --line-2: rgba(255,255,255,0.12);
+            --txt-1: #f5f2fc; --txt-2: #b0a7c6; --txt-3: #7c7492;
+            --ease: cubic-bezier(.22,.61,.36,1);
+            --sh-1: 0 1px 2px rgba(0,0,0,0.30), 0 10px 30px -14px rgba(0,0,0,0.60);
+            --sh-2: 0 2px 8px rgba(0,0,0,0.34), 0 20px 46px -18px rgba(0,0,0,0.72);
+        }
+
+        /* 1) 背景：一块静态深底 + 两层同色系极光。
+              去掉整页 400% 渐变位移（廉价感主要来源）与那团橙色旋转光斑（和紫主色打架）。 */
+        body {
+            background:
+                radial-gradient(1100px 620px at 10% -10%, rgba(168,85,247,0.18), transparent 62%),
+                radial-gradient(900px 560px at 94% 4%, rgba(56,189,248,0.075), transparent 60%),
+                radial-gradient(1000px 700px at 50% 112%, rgba(99,102,241,0.14), transparent 64%),
+                linear-gradient(165deg, #0b0919 0%, #130e26 48%, #0b0918 100%);
+            background-attachment: fixed;
+            animation: none;
+        }
+        body::before {
+            top: -30%; left: -28%; width: 156%; height: 156%;
+            background:
+                radial-gradient(38% 34% at 32% 38%, rgba(168,85,247,0.15), transparent 70%),
+                radial-gradient(32% 28% at 74% 64%, rgba(129,140,248,0.11), transparent 72%);
+            animation: auroraDrift 48s ease-in-out infinite alternate;
+        }
+        @keyframes auroraDrift {
+            from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+            to   { transform: translate3d(2.5%, 1.5%, 0) scale(1.03); }
+        }
+        /* 星点：只留白/淡紫两色，去掉蓝、绿、橙杂点，速度放慢一倍 */
+        body::after {
+            background-image:
+                radial-gradient(1.6px 1.6px at 18% 22%, rgba(255,255,255,0.50), transparent),
+                radial-gradient(1.4px 1.4px at 66% 14%, rgba(216,180,254,0.50), transparent),
+                radial-gradient(1.2px 1.2px at 42% 58%, rgba(255,255,255,0.30), transparent),
+                radial-gradient(1.4px 1.4px at 84% 70%, rgba(196,181,253,0.36), transparent),
+                radial-gradient(1.2px 1.2px at 26% 84%, rgba(255,255,255,0.24), transparent);
+            background-size: 540px 540px;
+            opacity: 0.9;
+            animation: dotsDrift 70s linear infinite;
+        }
+        @keyframes dotsDrift { to { background-position: 540px 540px; } }
+
+        /* 2) 侧栏与顶栏：描边统一到 0.07 一档 */
+        .sidebar {
+            background: linear-gradient(180deg, rgba(10,8,24,0.92), rgba(14,10,32,0.88));
+            border-right: 1px solid var(--line);
+            backdrop-filter: blur(18px) saturate(1.05);
+        }
+        .brand { border-bottom: 1px solid var(--line); }
+        .topbar { border-bottom: 1px solid var(--line); }
+        .brand-sub { color: var(--txt-2); }
+        .nav-label { color: var(--txt-3); letter-spacing: 1.6px; }
+        .nav-item { transition: background-color .22s var(--ease), color .22s var(--ease); }
+        .nav-item:hover { background: rgba(255,255,255,0.05); }
+        .sidebar-footer .side-date { color: var(--txt-2); }
+
+        /* 3) 卡片族：一套描边 + 一套阴影 + 顶部 1px 高光，圆角统一 16。
+              原来 14/13/12/16 四档圆角、0.04~0.15 六档描边、hover 各自不同颜色的 glow。 */
+        .stat-card, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip {
+            border-radius: var(--r-card);
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255,255,255,0.050), rgba(255,255,255,0.022));
+            box-shadow: var(--sh-1), inset 0 1px 0 rgba(255,255,255,0.055);
+            -webkit-backdrop-filter: blur(14px) saturate(1.05);
+            backdrop-filter: blur(14px) saturate(1.05);
+        }
+        .stat-card, .chart-card, .dash-card {
+            transition: border-color .26s var(--ease), box-shadow .26s var(--ease), transform .26s var(--ease);
+        }
+        .stat-card:hover, .chart-card:hover, .dash-card:hover {
+            border-color: rgba(var(--ac-rgb), 0.32);
+            box-shadow: var(--sh-2), 0 0 0 1px rgba(var(--ac-rgb), 0.14), inset 0 1px 0 rgba(255,255,255,0.07);
+            transform: translateY(-2px);
+        }
+        .panel-box, .preview-panel, .summary-chip { transform: none; }
+        .summary-chip::before { box-shadow: none; }
+
+        /* 4) 标题：白→淡紫→紫 收尾，删掉结尾那道橙金（紫金并排最容易显脏） */
+        .page-title {
+            background: linear-gradient(96deg, #ffffff 8%, #ecdcff 46%, #c4a6ff 78%, #a855f7 100%);
+            -webkit-background-clip: text; background-clip: text;
+            background-size: 220% 100%;      /* 保留原来的渐变流光，否则简写会把 size 重置成 auto、动画空转 */
+            letter-spacing: -0.3px;
+        }
+        /* 标题右侧那颗「在线绿点」改回主色，全站不再出现第二套强调色 */
+        .page-title::after {
+            background: var(--ac-soft);
+            animation: livePulseAc 2.4s ease-out infinite;
+        }
+        @keyframes livePulseAc {
+            0%   { box-shadow: 0 0 0 0 rgba(var(--ac-rgb), 0.50); }
+            70%  { box-shadow: 0 0 0 8px rgba(var(--ac-rgb), 0); }
+            100% { box-shadow: 0 0 0 0 rgba(var(--ac-rgb), 0); }
+        }
+        /* 各卡片标题原来分别是橙(h3)与绿(h3)，归位成同一种淡紫 */
+        .dash-card h3, .preview-panel h3, .chart-card h3 { color: #e6dbff; }
+        .chart-sub { color: var(--txt-3); }
+        .stat-card .label { color: var(--txt-2); }
+
+        /* 5) 数字：去掉 20px 同色外发光（六张卡同时发光＝糊成一片） */
+        .stat-card .value, .summary-chip .chip-value { text-shadow: none !important; }
+        .stat-card .value { letter-spacing: -0.4px; }
+
+        /* 6) 图表：柱体去 glow，只留渐变；环形图只留一圈细边 */
+        .bar { box-shadow: none; background: linear-gradient(180deg, var(--ac-soft) 0%, rgba(var(--ac-rgb), 0.9) 100%); }
+        .bar.negative { box-shadow: none; }
+        .bar-wrap:hover .bar { filter: brightness(1.12); }
+        .donut { box-shadow: 0 0 0 1px rgba(255,255,255,0.05); }
+
+        /* 7) 按钮：主按钮原来是「金→红」底 + 紫色底 + 橙色投影三层打架（2184 行覆盖了底色却没覆盖阴影），
+              统一成主色渐变 + 主色投影，保留缓慢流光。 */
+        .btn-primary, .submit-zone .btn-primary {
+            background: linear-gradient(100deg, #7c3aed 0%, #a855f7 48%, #c084fc 100%) !important;
+            background-size: 200% 100% !important;
+            border-radius: var(--r-ctl);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 20px -6px rgba(var(--ac-rgb), 0.75), inset 0 1px 0 rgba(255,255,255,0.22) !important;
+            animation: submitFlow 6s linear infinite;
+            transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+        }
+        .btn-primary:hover, .submit-zone .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px -8px rgba(var(--ac-rgb), 0.9), inset 0 1px 0 rgba(255,255,255,0.26) !important;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.055);
+            border: 1px solid var(--line-2);
+            border-radius: var(--r-ctl);
+            transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(var(--ac-rgb),0.4); transform: translateY(-1px); }
+        .btn-save { box-shadow: 0 6px 20px -8px rgba(46,204,113,0.6); border-radius: var(--r-ctl); }
+        .btn-load { box-shadow: 0 6px 20px -8px rgba(52,152,219,0.6); border-radius: var(--r-ctl); }
+
+        /* 8) 提示块：橙色说明框改中性（提示不该抢主色） */
+        .calc-tip {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--line);
+            border-radius: var(--r-inner);
+            color: var(--txt-2);
+        }
+        .calc-tip strong { color: var(--ac-soft); }
+
+        /* 9) 控件：输入框/focus 从橙色改回主色，橙紫不再同时出现在一处 */
+        .form-group input, .form-group select, .form-group textarea,
+        .search-box input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--line-2);
+            border-radius: var(--r-ctl);
+            transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus,
+        .search-box input:focus {
+            border-color: rgba(var(--ac-rgb), 0.72);
+            background: rgba(255,255,255,0.07);
+            box-shadow: 0 0 0 3px rgba(var(--ac-rgb), 0.16);
+        }
+        .filter-btn {
+            border-radius: 9px; border-color: var(--line-2);
+            background: rgba(255,255,255,0.045); color: var(--txt-2);
+            transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+        }
+        .filter-btn:hover { color: #fff; border-color: rgba(var(--ac-rgb), 0.45); background: rgba(255,255,255,0.07); }
+        .filter-btn.active {
+            background: linear-gradient(180deg, rgba(var(--ac-rgb),0.34), rgba(var(--ac-rgb),0.14));
+            border-color: rgba(var(--ac-rgb), 0.62); color: #fff;
+            box-shadow: 0 0 0 1px rgba(var(--ac-rgb),0.22), 0 6px 18px -8px rgba(var(--ac-rgb),0.7);
+        }
+        .mini-btn { border-radius: 8px; border-color: var(--line-2); }
+        .pager button { border-radius: 9px; border-color: var(--line-2); }
+
+        /* 8) 节奏：栅格间距收成一档，表格容器圆角跟卡片走 */
+        .stats-panel { gap: 16px; }
+        .records-summary { gap: 14px; }
+        #view-records .table-container { border-radius: var(--r-card); border-color: var(--line); }
+
+        /* 9) 滚动条统一成细窄白色，hover 才透主色 */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.13); border-radius: 99px;
+            border: 2px solid transparent; background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--ac-rgb), 0.55);
+            border: 2px solid transparent; background-clip: padding-box;
+        }
+        * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
