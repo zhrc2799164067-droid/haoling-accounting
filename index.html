@@ -150,15 +150,22 @@
             box-shadow: inset 3px 0 0 var(--ac);
         }
         .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+        /* 计数徽标：不做胶囊底、不填色——否则看着像"未读消息"角标 */
         .nav-badge {
             margin-left: auto;
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-            padding: 2px 8px;
+            padding: 0;
+            background: none;
+            border: none;
+            border-radius: 0;
             font-size: 11px;
-            color: #ccc;
+            font-weight: 400;
+            letter-spacing: .2px;
+            color: #6c6484;
+            font-variant-numeric: tabular-nums;
+            transition: color .22s ease;
         }
-        .nav-item.active .nav-badge { background: rgba(168,85,247,0.45); color: #fff; }
+        .nav-item:hover .nav-badge { color: #b3aacd; }
+        .nav-item.active .nav-badge { background: none; color: rgba(255, 255, 255, 0.5); }
         .sidebar-footer {
             padding: 14px 18px 20px;
             border-top: 1px solid rgba(255,255,255,0.08);
@@ -4002,10 +4009,10 @@
                 .replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g, '$1 $2');
         }
         function renderRecent() {
+            const badge = document.getElementById('navRecordCount');
+            if (badge) badge.textContent = trades.length > 0 ? trades.length + ' 笔' : '';
             const box = document.getElementById('recentList');
             if (!box) return;
-            const badge = document.getElementById('navRecordCount');
-            if (badge) badge.textContent = trades.length;
             // 快捷操作底部：今日速览
             const now = new Date();
             const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
