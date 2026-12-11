@@ -3164,11 +3164,11 @@
             linear-gradient(90deg, rgba(34,211,238,0.055) 1px, transparent 1px); }
         body::after { background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px); }
 
-        /* 卡片：底色沉到 0.86 不透明，描边提到 0.26，外加一圈 22px 的青光 */
+        /* 卡片：深色玻璃底（v51 起 0.68，让提亮的底光透出来），描边 0.26，外加一圈 22px 青光 */
         .stat-card, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip {
             background:
                 linear-gradient(158deg, rgba(34,211,238,0.05), rgba(255,255,255,0.008) 44%, rgba(255,45,149,0.03)),
-                rgba(4,3,12,0.80);
+                rgba(4,3,12,0.68);
             border-color: rgba(34,211,238,0.26);
             box-shadow:
                 inset 0 0 0 1px rgba(34,211,238,0.06),
@@ -3297,7 +3297,7 @@
             background-image:
                 repeating-linear-gradient(180deg, rgba(34,211,238,0.30) 0 1px, transparent 1px 14px),
                 linear-gradient(158deg, rgba(34,211,238,0.05), rgba(255,255,255,0.008) 44%, rgba(255,45,149,0.03)),
-                linear-gradient(rgba(4,3,12,0.80), rgba(4,3,12,0.80));
+                linear-gradient(rgba(4,3,12,0.68), rgba(4,3,12,0.68));
             background-size: 4px 100%, 100% 100%, 100% 100%;
             background-position: 0 12px, 0 0, 0 0;
             background-repeat: no-repeat;
@@ -3423,28 +3423,31 @@
         .chart-card::after, .dash-card::after { opacity: 0.78; }
 
         /* ============================================================
-           v50 底色回亮
-           v45 为了托住霓虹，把底压到 #020207 近纯黑；长时间看着像糊了一层黑。
-           这里把底色 / 光斑 / 网格 / 侧栏一起提回 v44 赛博朋克那版的亮度，
-           但保留 v47 的降噪成果（网格静止、扫描线减半、文字发光收敛）。
+           v51 底色退回 v43（赛博朋克的上一个版本）
+           v45 起为了托住霓虹把底压到近纯黑，v50 只是我自己往上抬了一档，仍不够。
+           这版不再自调，直接取 v43「总体视觉统一」的原值：
+             紫 0.18 / 天青 0.075 / 底部靛蓝 0.14
+             linear-gradient(165deg, #0b0919 → #130e26 → #0b0918)
+           侧栏同步回 v43 的深紫。赛博朋克的霓虹描边、HUD 网格与 v47 降噪成果全部保留。
            ============================================================ */
         body {
             background:
-                radial-gradient(1100px 620px at 50% -14%, rgba(168,85,247,0.22), transparent 64%),
-                radial-gradient(760px 480px at 6% 0%, rgba(34,211,238,0.12), transparent 66%),
-                radial-gradient(760px 480px at 96% 2%, rgba(255,45,149,0.10), transparent 66%),
-                linear-gradient(180deg, #05040f 0%, #0b0818 52%, #06040f 100%);
+                radial-gradient(1100px 620px at 10% -10%, rgba(168,85,247,0.18), transparent 62%),
+                radial-gradient(900px 560px at 94% 4%, rgba(56,189,248,0.075), transparent 60%),
+                radial-gradient(1000px 700px at 50% 112%, rgba(99,102,241,0.14), transparent 64%),
+                linear-gradient(165deg, #0b0919 0%, #130e26 48%, #0b0918 100%);
             background-attachment: fixed;
+            animation: none;
         }
-        /* 网格跟着回一档：0.042 → 0.070（v44 是 0.065，略高一点补回被压掉的底光） */
+        /* 网格：底色提亮后青色网格的对比自然下降，强度维持 0.070 不动 */
         body::before {
             background-image:
                 linear-gradient(rgba(34,211,238,0.070) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(34,211,238,0.070) 1px, transparent 1px);
         }
-        /* 侧栏从近纯黑回到深紫，和页面底光接上，不再像两块黑拼在一起 */
+        /* 侧栏回 v43 原值：深紫，和页面底光连成一片 */
         .sidebar {
-            background: linear-gradient(180deg, rgba(7,4,20,0.95), rgba(13,8,32,0.92));
+            background: linear-gradient(180deg, rgba(10,8,24,0.92), rgba(14,10,32,0.88));
         }
 
     </style>
