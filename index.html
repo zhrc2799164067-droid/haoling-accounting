@@ -103,13 +103,13 @@
             flex: 0 0 auto;
             display: block;
             line-height: 0;
-            background: linear-gradient(135deg, #3b1287, #6d28d9 55%, #9d174d);
-            box-shadow: 0 4px 16px rgba(var(--ac-rgb), 0.42);
+            background: linear-gradient(180deg, #0e0722, #030209);
+            box-shadow: 0 0 0 1px rgba(34,211,238,0.16), 0 4px 16px rgba(34,211,238,0.22);
             transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s;
         }
         .brand:hover .brand-icon {
             transform: translateY(-2px) scale(1.04);
-            box-shadow: 0 8px 24px rgba(var(--ac-rgb), 0.62);
+            box-shadow: 0 0 0 1px rgba(34,211,238,0.36), 0 8px 26px rgba(34,211,238,0.42);
         }
         .brand-icon svg { width: 100%; height: 100%; display: block; }
         .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
@@ -2717,7 +2717,7 @@
         .brand-icon::after {
             content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
             background: conic-gradient(from 0deg, transparent 0 58%, rgba(255,255,255,0.42) 72%, rgba(255,255,255,0) 88%);
-            mix-blend-mode: screen; opacity: .72;
+            mix-blend-mode: screen; opacity: .30;
             animation: brandSweep 4.6s linear infinite;
         }
         @keyframes brandSweep { to { transform: rotate(360deg); } }
@@ -3454,36 +3454,57 @@
                 <div class="brand-icon">
                     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
-                            <linearGradient id="biBg" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#3b1287"/>
-                                <stop offset="55%" stop-color="#6d28d9"/>
-                                <stop offset="100%" stop-color="#9d174d"/>
+                            <linearGradient id="biBg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#140a2e"/>
+                                <stop offset="100%" stop-color="#030209"/>
                             </linearGradient>
-                            <linearGradient id="biGold" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#fef3c7"/>
-                                <stop offset="40%" stop-color="#fbbf24"/>
-                                <stop offset="100%" stop-color="#d97706"/>
+                            <radialGradient id="biGlowTop" cx="50%" cy="4%" r="72%">
+                                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="biGlowCyan" cx="6%" cy="0%" r="58%">
+                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
+                                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="biGlowMag" cx="100%" cy="100%" r="60%">
+                                <stop offset="0%" stop-color="#ff2d95" stop-opacity="0.26"/>
+                                <stop offset="100%" stop-color="#ff2d95" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="biCore" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#e2f0ff"/>
                             </linearGradient>
-                            <filter id="biG" x="-50%" y="-50%" width="200%" height="200%">
-                                <feGaussianBlur stdDeviation="2.4" result="b"/>
-                                <feMerge>
-                                    <feMergeNode in="b"/>
-                                    <feMergeNode in="SourceGraphic"/>
-                                </feMerge>
+                            <filter id="biB1" x="-80%" y="-80%" width="260%" height="260%">
+                                <feGaussianBlur stdDeviation="6"/>
+                            </filter>
+                            <filter id="biB2" x="-60%" y="-60%" width="220%" height="220%">
+                                <feGaussianBlur stdDeviation="2.4"/>
+                            </filter>
+                            <filter id="biB3" x="-45%" y="-45%" width="190%" height="190%">
+                                <feGaussianBlur stdDeviation="1"/>
                             </filter>
                         </defs>
                         <rect width="64" height="64" fill="url(#biBg)"/>
-                        <circle cx="6" cy="6" r="24" fill="#c084fc" opacity="0.28"/>
-                        <circle cx="60" cy="60" r="24" fill="#fbbf24" opacity="0.18"/>
-                        <rect x="17" y="7" width="30" height="50" rx="9" fill="#1b0b3a"
-                              stroke="url(#biGold)" stroke-width="3.4" filter="url(#biG)"/>
-                        <rect x="21" y="11" width="22" height="42" rx="4.5" fill="#120628"/>
-                        <g stroke="#ffffff" stroke-width="3.2" fill="none"
-                           stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M25.5 19.5 L32 26.5 L38.5 19.5"/>
-                            <path d="M32 26.5 L32 47.5"/>
-                            <path d="M25 32.5 H39"/>
-                            <path d="M25 39 H39"/>
+                        <rect width="64" height="64" fill="url(#biGlowTop)"/>
+                        <rect width="64" height="64" fill="url(#biGlowCyan)"/>
+                        <rect width="64" height="64" fill="url(#biGlowMag)"/>
+                        <g transform="translate(15.36 16.26) scale(1.387)">
+                            <g fill="#22d3ee" opacity="0.55" filter="url(#biB1)">
+                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+                            </g>
+                            <g fill="#ff2d95" opacity="0.42" filter="url(#biB2)" transform="translate(0.22 0.22)">
+                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+                            </g>
+                            <g fill="url(#biCore)" filter="url(#biB3)" opacity="0.75">
+                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+                            </g>
+                            <g fill="url(#biCore)">
+                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+                            </g>
                         </g>
                     </svg>
                 </div>
