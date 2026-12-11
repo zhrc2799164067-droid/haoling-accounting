@@ -2952,6 +2952,198 @@
         }
         * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
 
+        /* ============================================================
+           v44 赛博朋克皮肤
+           配色只加两个霓虹色：青(--cy) 做科技线，品红(--mg) 做色差/警示；
+           主色紫保持不动，主题切换仍然有效。视觉语言：网格、扫描线、切角、色差字。
+           ============================================================ */
+        :root {
+            --cy: #22d3ee; --cy-rgb: 34,211,238;
+            --mg: #ff2d95; --mg-rgb: 255,45,149;
+            --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+        }
+
+        /* 1) 底色：近黑 + 紫顶光 + 左右青/品红侧光，压暗到能托住霓虹 */
+        body {
+            background:
+                radial-gradient(1100px 620px at 50% -14%, rgba(168,85,247,0.18), transparent 62%),
+                radial-gradient(760px 480px at 6% 0%, rgba(34,211,238,0.10), transparent 64%),
+                radial-gradient(760px 480px at 96% 2%, rgba(255,45,149,0.085), transparent 64%),
+                linear-gradient(180deg, #04030b 0%, #0a0716 52%, #05030d 100%);
+            background-attachment: fixed;
+        }
+        /* 2) HUD 网格：向下无限平移，顶部清晰、底部淡出 */
+        body::before {
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(34,211,238,0.065) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34,211,238,0.065) 1px, transparent 1px);
+            background-size: 72px 72px;
+            -webkit-mask-image: radial-gradient(130% 96% at 50% 0%, #000 6%, rgba(0,0,0,0.30) 58%, transparent 84%);
+                    mask-image: radial-gradient(130% 96% at 50% 0%, #000 6%, rgba(0,0,0,0.30) 58%, transparent 84%);
+            animation: gridPan 26s linear infinite;
+        }
+        @keyframes gridPan { to { background-position: 72px 72px, 72px 72px; } }
+        /* 3) CRT 扫描线：1px 亮 / 2px 暗，缓慢下滑 */
+        body::after {
+            background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 3px);
+            background-size: 100% 3px;
+            opacity: 1;
+            animation: scanDrift 9s linear infinite;
+        }
+        @keyframes scanDrift { to { background-position: 0 3px; } }
+
+        /* 4) 卡片：深色玻璃 + 青色描边 + 内嵌顶光，替换掉柔和白玻璃 */
+        .stat-card, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip {
+            background:
+                linear-gradient(158deg, rgba(34,211,238,0.055), rgba(255,255,255,0.012) 44%, rgba(255,45,149,0.035)),
+                rgba(8,6,20,0.74);
+            border: 1px solid rgba(34,211,238,0.17);
+            box-shadow:
+                0 0 0 1px rgba(34,211,238,0.05),
+                0 16px 42px -22px rgba(0,0,0,0.95),
+                inset 0 1px 0 rgba(34,211,238,0.14);
+            -webkit-backdrop-filter: blur(10px) saturate(1.08);
+                    backdrop-filter: blur(10px) saturate(1.08);
+        }
+        .stat-card:hover, .chart-card:hover, .dash-card:hover {
+            border-color: rgba(34,211,238,0.44);
+            box-shadow:
+                0 0 0 1px rgba(34,211,238,0.18),
+                0 20px 50px -20px rgba(0,0,0,0.95),
+                0 0 28px rgba(34,211,238,0.16),
+                inset 0 1px 0 rgba(34,211,238,0.24);
+        }
+        /* 卡片标题前的霓虹竖条，HUD 面板的“标签位” */
+        .chart-card h3::before, .dash-card h3::before, .preview-panel h3::before {
+            content: ''; flex: 0 0 auto; width: 3px; height: 14px; border-radius: 1px;
+            background: linear-gradient(180deg, var(--cy), var(--mg));
+            box-shadow: 0 0 10px rgba(34,211,238,0.65);
+        }
+
+        /* 5) 标题：实色白 + 青/品红色差 + 偶发 glitch（每 7s 抖一帧） */
+        .page-title {
+            background: none;
+            -webkit-text-fill-color: currentColor;
+            color: #fff;
+            letter-spacing: 0.5px;
+            text-shadow:
+                0 0 18px rgba(var(--ac-rgb), 0.55),
+                 2px 0 0 rgba(255,45,149,0.38),
+                -2px 0 0 rgba(34,211,238,0.38);
+            animation: titleGlitch 7s steps(1, end) infinite;
+        }
+        @keyframes titleGlitch {
+            0%, 91%, 100% { text-shadow: 0 0 18px rgba(var(--ac-rgb),0.55), 2px 0 0 rgba(255,45,149,0.38), -2px 0 0 rgba(34,211,238,0.38); }
+            92% { text-shadow: 0 0 28px rgba(34,211,238,0.85), 5px 0 0 rgba(255,45,149,0.60), -5px 0 0 rgba(34,211,238,0.60); }
+            94% { text-shadow: 0 0 12px rgba(255,45,149,0.75), -3px 0 0 rgba(34,211,238,0.70), 3px 0 0 rgba(255,45,149,0.50); }
+            96% { text-shadow: 0 0 18px rgba(var(--ac-rgb),0.55), 2px 0 0 rgba(255,45,149,0.38), -2px 0 0 rgba(34,211,238,0.38); }
+        }
+        .page-title::after {
+            width: 6px; height: 6px; border-radius: 1px;
+            background: var(--cy);
+            animation: livePulseCy 2s ease-out infinite;
+        }
+        @keyframes livePulseCy {
+            0%   { box-shadow: 0 0 0 0 rgba(34,211,238,0.55), 0 0 8px var(--cy); }
+            70%  { box-shadow: 0 0 0 9px rgba(34,211,238,0), 0 0 8px var(--cy); }
+            100% { box-shadow: 0 0 0 0 rgba(34,211,238,0), 0 0 8px var(--cy); }
+        }
+
+        /* 6) 金额/数字：等宽字体 + 单层霓虹，读数对齐且更"仪器感" */
+        .stat-card .value, .summary-chip .chip-value, .summary-chip .chip-label,
+        #tradeTable td:nth-child(2), #tradeTable td:nth-child(5),
+        #tradeTable td:nth-child(6), #tradeTable td:nth-child(7),
+        .money-in, .money-out, .brand-val, .date-cell, #tradeTable tfoot td {
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-card .value { text-shadow: 0 0 16px currentColor !important; }
+        .summary-chip .chip-label { letter-spacing: 1px; font-size: 10.5px; }
+
+        /* 7) 主按钮：切角 + 霓虹描边。切角会裁掉 box-shadow，投影改用 drop-shadow 跟随形状 */
+        .btn-primary, .submit-zone .btn-primary {
+            border-radius: 0 !important;
+            clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+            background: linear-gradient(100deg, #6d28d9 0%, #a855f7 46%, #22d3ee 130%) !important;
+            filter: drop-shadow(0 8px 18px rgba(168,85,247,0.42)) drop-shadow(0 0 14px rgba(34,211,238,0.20));
+        }
+        /* 切角内再加一层斜向扫描，像被光扫过 */
+        .btn-primary::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: repeating-linear-gradient(115deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 9px);
+            opacity: 0.10;
+        }
+        .quick-tile {
+            border-radius: 0;
+            clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+            border-color: rgba(34,211,238,0.20);
+        }
+        .quick-tile:hover { filter: drop-shadow(0 10px 22px rgba(0,0,0,0.6)) drop-shadow(0 0 12px rgba(34,211,238,0.22)); }
+
+        /* 8) 侧栏：右缘霓虹光带 + 选中项青色引导条 */
+        .sidebar {
+            background: linear-gradient(180deg, rgba(5,3,14,0.96), rgba(10,6,24,0.93));
+            border-right: 1px solid rgba(34,211,238,0.20);
+            box-shadow: 1px 0 0 rgba(34,211,238,0.07), 34px 0 70px -46px rgba(34,211,238,0.55);
+        }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(var(--ac-rgb),0.30), rgba(var(--ac-rgb),0.04) 76%, transparent);
+            box-shadow: inset 2px 0 0 var(--cy), inset 0 0 0 1px rgba(34,211,238,0.13),
+                        0 0 22px -8px rgba(var(--ac-rgb),0.9);
+        }
+        .brand { border-bottom-color: rgba(34,211,238,0.12); }
+        .brand-name { letter-spacing: 2px; text-shadow: 0 0 16px rgba(34,211,238,0.45); }
+        .brand-sub { letter-spacing: 1.4px; }
+        .topbar { border-bottom-color: rgba(34,211,238,0.14); }
+        .topbar::after { background: linear-gradient(90deg, transparent, rgba(34,211,238,0.95), transparent); }
+
+        /* 9) 表格：表头青紫渐变 + 青色底光，行悬浮带青色扫光 */
+        #tradeTable thead th {
+            background: linear-gradient(180deg, rgba(34,211,238,0.16), rgba(168,85,247,0.10));
+            color: #b9f1ff;
+            border-bottom: 1px solid rgba(34,211,238,0.45);
+            box-shadow: 0 2px 16px rgba(34,211,238,0.10);
+            font-family: var(--mono);
+            letter-spacing: 1.1px;
+            font-size: 12px;
+        }
+        #tradeTable tbody tr:hover {
+            background: linear-gradient(90deg, rgba(34,211,238,0.10), rgba(168,85,247,0.05) 60%, transparent);
+            box-shadow: inset 0 0 0 1px rgba(34,211,238,0.10);
+        }
+        #view-records .table-container { border-color: rgba(34,211,238,0.16); }
+
+        /* 10) 控件：focus 走青色霓虹环（比紫色更"通电"） */
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus,
+        .search-box input:focus {
+            border-color: rgba(34,211,238,0.72);
+            box-shadow: 0 0 0 1px rgba(34,211,238,0.45), 0 0 22px rgba(34,211,238,0.22),
+                        inset 0 0 14px rgba(34,211,238,0.07);
+        }
+        .filter-btn.active {
+            border-color: rgba(34,211,238,0.55);
+            background: linear-gradient(180deg, rgba(34,211,238,0.26), rgba(var(--ac-rgb),0.16));
+            box-shadow: 0 0 0 1px rgba(34,211,238,0.20), 0 6px 20px -8px rgba(34,211,238,0.8);
+            color: #eafcff;
+        }
+        .dd-btn { border-color: rgba(34,211,238,0.18); }
+        .dd-btn:hover { border-color: rgba(34,211,238,0.5); box-shadow: 0 0 14px rgba(34,211,238,0.2); }
+
+        /* 11) 滚动条：青色霓虹 */
+        ::-webkit-scrollbar-thumb {
+            background: rgba(34,211,238,0.28); border: 2px solid transparent;
+            background-clip: padding-box; border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(34,211,238,0.62); border: 2px solid transparent; background-clip: padding-box;
+        }
+        * { scrollbar-color: rgba(34,211,238,0.35) transparent; }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before, body::after, .page-title { animation: none !important; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
