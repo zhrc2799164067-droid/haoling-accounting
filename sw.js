@@ -1,18 +1,24 @@
-const CACHE_NAME = 'haoling-pwa-v47';
+const CACHE_NAME = 'haoling-pwa-v48';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=25',
-  './favicon.ico?v=25',
-  './icon-16.png?v=25',
-  './icon-32.png?v=25',
-  './icon-48.png?v=25',
-  './icon-120.png?v=25',
-  './icon-152.png?v=25',
-  './icon-167.png?v=25',
-  './icon-180.png?v=25',
-  './icon-192.png?v=25',
-  './icon-512.png?v=25'
+  './manifest.json?v=48',
+  './favicon.ico?v=48',
+  './icon-16.png?v=48',
+  './icon-32.png?v=48',
+  './icon-48.png?v=48',
+  './icon-72.png?v=48',
+  './icon-96.png?v=48',
+  './icon-120.png?v=48',
+  './icon-128.png?v=48',
+  './icon-144.png?v=48',
+  './icon-152.png?v=48',
+  './icon-167.png?v=48',
+  './icon-180.png?v=48',
+  './icon-192.png?v=48',
+  './icon-256.png?v=48',
+  './icon-384.png?v=48',
+  './icon-512.png?v=48'
 ];
 
 // 安装时缓存静态资源，并立即跳过等待

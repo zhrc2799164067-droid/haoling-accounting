@@ -1,124 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <!-- 背景：深紫 -> 靛蓝 -> 品红 对角线 -->
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#240b5e"/>
-      <stop offset="38%" stop-color="#4a169c"/>
-      <stop offset="72%" stop-color="#7826bd"/>
-      <stop offset="100%" stop-color="#a5218a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e0722"/>
+      <stop offset="100%" stop-color="#030209"/>
     </linearGradient>
-
-    <!-- 左上冷光斑 -->
-    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.12"/>
+    <radialGradient id="gPurple" cx="50%" cy="6%" r="62%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gCyan" cx="10%" cy="2%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- 右下暖光斑 -->
-    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.5"/>
-      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    <radialGradient id="gMagenta" cx="96%" cy="98%" r="55%">
+      <stop offset="0%" stop-color="#ff2d95" stop-opacity="0.17"/>
+      <stop offset="100%" stop-color="#ff2d95" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- 手机霓虹描边：青 -> 蓝紫 -> 品红 -->
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#a5f3fc"/>
-      <stop offset="35%" stop-color="#818cf8"/>
-      <stop offset="70%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#f0abfc"/>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#020106" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#020106" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2f0ff"/>
     </linearGradient>
-
-    <!-- 屏幕内深色 -->
-    <linearGradient id="screen" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#140a2e"/>
-      <stop offset="100%" stop-color="#25104f"/>
-    </linearGradient>
-
-    <!-- 金色：¥ 与光点 -->
-    <linearGradient id="gold" x1="430" y1="365" x2="600" y2="650" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff7cc"/>
-      <stop offset="32%" stop-color="#fde68a"/>
-      <stop offset="68%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#f97316"/>
-    </linearGradient>
-
-    <!-- 顶部玻璃高光 -->
-    <linearGradient id="sheen" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="11" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <filter id="b1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="86"/></filter>
+    <filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="b3" x="-16%" y="-16%" width="132%" height="132%"><feGaussianBlur stdDeviation="12"/></filter>
   </defs>
 
-  <!-- ① 铺满整幅的背景（无透明角，交给 iOS / Android 自动切圆角） -->
   <rect width="1024" height="1024" fill="url(#bg)"/>
-
-  <!-- ② 光斑 -->
-  <circle cx="150" cy="140" r="420" fill="url(#glowCyan)"/>
-  <circle cx="900" cy="920" r="440" fill="url(#glowGold)"/>
-
-  <!-- ③ 细网格（科技感，很淡） -->
-  <g stroke="#ffffff" stroke-width="1.4" opacity="0.05">
-    <path d="M0 256H1024M0 512H1024M0 768H1024"/>
-    <path d="M256 0V1024M512 0V1024M768 0V1024"/>
+  <rect width="1024" height="1024" fill="url(#gPurple)"/>
+  <rect width="1024" height="1024" fill="url(#gCyan)"/>
+  <rect width="1024" height="1024" fill="url(#gMagenta)"/>
+  <g opacity="0.043" stroke="#22d3ee" stroke-width="2">
+    <line x1="0" y1="0" x2="0" y2="1024"/><line x1="96" y1="0" x2="96" y2="1024"/><line x1="192" y1="0" x2="192" y2="1024"/><line x1="288" y1="0" x2="288" y2="1024"/><line x1="384" y1="0" x2="384" y2="1024"/><line x1="480" y1="0" x2="480" y2="1024"/><line x1="576" y1="0" x2="576" y2="1024"/><line x1="672" y1="0" x2="672" y2="1024"/><line x1="768" y1="0" x2="768" y2="1024"/><line x1="864" y1="0" x2="864" y2="1024"/><line x1="960" y1="0" x2="960" y2="1024"/>
+    <line x1="0" y1="0" x2="1024" y2="0"/><line x1="0" y1="96" x2="1024" y2="96"/><line x1="0" y1="192" x2="1024" y2="192"/><line x1="0" y1="288" x2="1024" y2="288"/><line x1="0" y1="384" x2="1024" y2="384"/><line x1="0" y1="480" x2="1024" y2="480"/><line x1="0" y1="576" x2="1024" y2="576"/><line x1="0" y1="672" x2="1024" y2="672"/><line x1="0" y1="768" x2="1024" y2="768"/><line x1="0" y1="864" x2="1024" y2="864"/><line x1="0" y1="960" x2="1024" y2="960"/>
   </g>
+  <rect width="1024" height="1024" fill="url(#vig)"/>
 
-  <!-- ④ 内侧玻璃高光边 -->
-  <rect x="14" y="14" width="996" height="996" rx="222" fill="none"
-        stroke="#ffffff" stroke-width="3" opacity="0.16"/>
-
-  <!-- ⑤ 顶部斜向反光 -->
-  <path d="M0 0 H1024 L1024 300 Q512 520 0 250 Z" fill="url(#sheen)"/>
-
-  <!-- ⑥ 手机外发光（在描边下方做一层模糊同形状） -->
-  <rect x="332" y="180" width="360" height="664" rx="92" fill="none"
-        stroke="#8b5cf6" stroke-width="42" opacity="0.55" filter="url(#soft)"/>
-
-  <!-- ⑦ 手机机身：深色填充 + 霓虹渐变描边 -->
-  <rect x="332" y="180" width="360" height="664" rx="92"
-        fill="url(#screen)" stroke="url(#edge)" stroke-width="20"/>
-
-  <!-- ⑧ 屏幕高光（左上斜切） -->
-  <rect x="352" y="200" width="320" height="624" rx="76" fill="url(#sheen)" opacity="0.5"/>
-
-  <!-- ⑨ 听筒药丸 -->
-  <rect x="462" y="228" width="100" height="16" rx="8" fill="#c4b5fd" opacity="0.55"/>
-
-  <!-- ⑩ 金色 ¥：V 形 + 竖 + 双横 -->
-  <g filter="url(#glow)" stroke="url(#gold)" stroke-width="36"
-     stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M430 372 L512 472 L594 372"/>
-    <path d="M512 472 L512 640"/>
-    <path d="M444 546 H580"/>
-    <path d="M444 598 H580"/>
+  <g transform="translate(276.48 290.82) scale(19.6267)">
+    <g fill="#7856f0" filter="url(#b1)" opacity="0.30"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.0391.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/><path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>
+    <g fill="#22d3ee" filter="url(#b3)" opacity="0.50"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.0391.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/><path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>
+    <g fill="#ff2d95" filter="url(#b3)" opacity="0.30"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.0391.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/><path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>
+    <g fill="url(#core)" filter="url(#b2)" opacity="0.45"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.0391.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/><path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>
+    <g fill="url(#core)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.0391.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/><path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>
   </g>
-
-  <!-- ⑪ 屏幕底部三个小点（App 感） -->
-  <g fill="#a78bfa" opacity="0.5">
-    <circle cx="470" cy="736" r="9"/>
-    <circle cx="512" cy="736" r="9"/>
-    <circle cx="554" cy="736" r="9"/>
-  </g>
-
-  <!-- ⑫ 右上角信号波（通讯）+ 金色光点 -->
-  <g stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.75">
-    <path d="M742 208 Q790 250 790 314"/>
-    <path d="M772 176 Q842 240 842 330"/>
-  </g>
-  <circle cx="806" cy="146" r="22" fill="url(#gold)" filter="url(#glow)"/>
-  <circle cx="806" cy="146" r="9" fill="#fffbeb" opacity="0.95"/>
-
 </svg>
