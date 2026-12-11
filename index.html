@@ -3266,6 +3266,72 @@
                     drop-shadow(0 0 18px rgba(34,211,238,0.35));
         }
 
+        /* ============================================================
+           v46 机械噪：HUD 通道编号 + 左侧刻度尺 + 页面数据流
+           只加"仪表信息"，不加视觉重量；编号用 CSS 计数器自动生成，不必改 HTML。
+           ============================================================ */
+
+        /* 1) 通道编号：每个 view 内从 01 起编，贴在面板右上角像设备标牌 */
+        .view { counter-reset: hud; }
+        .chart-card, .dash-card, .panel-box {
+            counter-increment: hud;
+            position: relative;
+        }
+        .chart-card::after, .dash-card::after, .panel-box::after {
+            content: 'CH-' counter(hud, decimal-leading-zero);
+            position: absolute; top: 8px; right: 10px; z-index: 3;
+            padding: 2px 5px; border-radius: 3px;
+            font-family: var(--mono); font-size: 8.5px; line-height: 1.15;
+            letter-spacing: 1.1px; color: rgba(34,211,238,0.72);
+            background: rgba(4,3,12,0.72);
+            border: 1px solid rgba(34,211,238,0.20);
+            text-shadow: 0 0 9px rgba(34,211,238,0.55);
+            pointer-events: none;
+        }
+
+        /* 设置页面板数量多，编号压淡一点，避免喧宾夺主 */
+        .panel-box::after { opacity: 0.55; }
+
+        /* 2) 左侧刻度尺：1px 亮线 / 13px 间隔，从卡片顶部 12px 处起 */
+        .chart-card, .dash-card {
+            background-image:
+                repeating-linear-gradient(180deg, rgba(34,211,238,0.30) 0 1px, transparent 1px 14px),
+                linear-gradient(158deg, rgba(34,211,238,0.05), rgba(255,255,255,0.008) 44%, rgba(255,45,149,0.03)),
+                linear-gradient(rgba(4,3,12,0.86), rgba(4,3,12,0.86));
+            background-size: 4px 100%, 100% 100%, 100% 100%;
+            background-position: 0 12px, 0 0, 0 0;
+            background-repeat: no-repeat;
+        }
+
+        /* 3) 数据流：内容区左右各一条光带自上而下循环；右侧品红错开速度 */
+        .main-area { position: relative; }
+        .main-area::before, .main-area::after {
+            content: ''; position: absolute; top: 0; bottom: 0; width: 1px;
+            pointer-events: none; z-index: 0; opacity: 0.55;
+            background-image: linear-gradient(180deg,
+                transparent 0%, rgba(34,211,238,0.35) 44%, rgba(34,211,238,0.95) 50%,
+                rgba(34,211,238,0.35) 56%, transparent 100%);
+            background-size: 100% 28%;
+            background-repeat: no-repeat;
+            animation: streamDown 7s linear infinite;
+        }
+        .main-area::before { left: 4px; }
+        .main-area::after {
+            right: 4px;
+            background-image: linear-gradient(180deg,
+                transparent 0%, rgba(255,45,149,0.30) 44%, rgba(255,45,149,0.85) 50%,
+                rgba(255,45,149,0.30) 56%, transparent 100%);
+            animation-duration: 11s; animation-delay: -3.5s;
+        }
+        @keyframes streamDown {
+            from { background-position: 0 -30%; }
+            to   { background-position: 0 130%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .main-area::before, .main-area::after { animation: none !important; }
+        }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
