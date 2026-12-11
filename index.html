@@ -3332,6 +3332,96 @@
             .main-area::before, .main-area::after { animation: none !important; }
         }
 
+        /* ============================================================
+           v47 降噪保读
+           配色不变，只降三样东西：①大幅移动 ②文字发光 ③暗部噪点密度。
+           目标：盯半小时表格不累，同时保留"通电的监控台"观感。
+           ============================================================ */
+
+        /* 1) CRT 扫描线：亮度减半(0.018→0.009)、线距 3px→4px、速度 9s→22s
+              线间距变大后同样亮度下更不容易产生摩尔纹 */
+        body::after {
+            background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.009) 0 1px, transparent 1px 4px);
+            background-size: 100% 4px;
+            animation-duration: 22s;
+        }
+        @keyframes scanDrift { to { background-position: 0 4px; } }
+
+        /* 2) HUD 网格：停掉平移，改静态底纹。网格本身不碍读，一直在动才碍读 */
+        body::before {
+            background-image:
+                linear-gradient(rgba(34,211,238,0.042) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34,211,238,0.042) 1px, transparent 1px);
+            animation: none;
+        }
+
+        /* 3) 标题色差：常态偏移 3px→1.5px；抖动 7s 三帧→13s 单帧（只闪 130ms）
+              保留"偶尔跳一下"的信号感，但不再每 7 秒抓一次眼睛 */
+        .page-title {
+            text-shadow:
+                0 0 2px rgba(255,255,255,0.85),
+                0 0 14px rgba(168,85,247,0.52),
+                0 0 30px rgba(168,85,247,0.24),
+                 1.5px 0 0 rgba(255,45,149,0.26),
+                -1.5px 0 0 rgba(34,211,238,0.26);
+            animation: titleGlitch 13s steps(1, end) infinite;
+        }
+        @keyframes titleGlitch {
+            0%, 94%, 96%, 100% {
+                text-shadow: 0 0 2px rgba(255,255,255,0.85), 0 0 14px rgba(168,85,247,0.52), 0 0 30px rgba(168,85,247,0.24), 1.5px 0 0 rgba(255,45,149,0.26), -1.5px 0 0 rgba(34,211,238,0.26);
+            }
+            95% {
+                text-shadow: 0 0 3px rgba(255,255,255,0.95), 0 0 18px rgba(34,211,238,0.55), 3px 0 0 rgba(255,45,149,0.38), -3px 0 0 rgba(34,211,238,0.42);
+            }
+        }
+        /* 标题右侧的青色方块：2s 常闪改成 4s 慢呼吸 */
+        .page-title::after { animation-duration: 4s; }
+
+        /* 4) 表头：文字发光 12px/0.55 → 7px/0.26，底光 24px→10px
+              表头是会反复扫过的区域，发光过强会让字边缘发毛 */
+        #tradeTable thead th {
+            text-shadow: 0 0 7px rgba(34,211,238,0.26);
+            box-shadow: 0 2px 10px rgba(34,211,238,0.10);
+            border-bottom-color: rgba(34,211,238,0.42);
+        }
+
+        /* 5) 表格正文：纯白 #fff 改 #dcd6ec（暗底白字过曝会"晕"），斑马纹略加强
+              注意：颜色写在 tr 上而不是 td，金额的红绿语义色仍然生效 */
+        #tradeTable tbody tr { color: #dcd6ec; }
+        #tradeTable tbody tr:nth-child(even) { background: rgba(255,255,255,0.027); }
+        #tradeTable tbody tr:hover {
+            background: rgba(34,211,238,0.055);
+            box-shadow: inset 0 0 0 1px rgba(34,211,238,0.08);
+        }
+        /* 行高放松一点，13px 字号配 1.45 行高，表格不再"挤成一片" */
+        #tradeTable tbody td { line-height: 1.45; }
+
+        /* 6) 数字发光：KPI 30px→18px、汇总 26px→16px。
+              灯芯白保留，第二圈压弱，数字不再糊成一团光 */
+        .stat-card .value {
+            text-shadow: 0 0 2px rgba(255,255,255,0.32),
+                         0 0 10px currentColor,
+                         0 0 18px currentColor !important;
+        }
+        .summary-chip .chip-value {
+            text-shadow: 0 0 2px rgba(255,255,255,0.30),
+                         0 0 9px var(--chip-color),
+                         0 0 16px var(--chip-color) !important;
+        }
+
+        /* 7) 卡片标题与四角框：亮一档就够，不要像灯箱 */
+        .chart-card h3, .dash-card h3, .preview-panel h3 { text-shadow: 0 0 8px rgba(34,211,238,0.22); }
+        .stat-card::after { opacity: 0.55; }
+        .stat-card:hover::after { opacity: 0.85; }
+
+        /* 8) 数据流：速度 7s/11s → 14s/20s，亮度 0.55→0.30（余光里慢慢过，不抢视线） */
+        .main-area::before, .main-area::after { opacity: 0.30; }
+        .main-area::before { animation-duration: 14s; }
+        .main-area::after { animation-duration: 20s; animation-delay: -6s; }
+
+        /* 9) HUD 编号：小标签压到 78%，不跟标题抢第一眼 */
+        .chart-card::after, .dash-card::after { opacity: 0.78; }
+
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
