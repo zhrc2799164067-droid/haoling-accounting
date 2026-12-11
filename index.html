@@ -3168,7 +3168,7 @@
         .stat-card, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip {
             background:
                 linear-gradient(158deg, rgba(34,211,238,0.05), rgba(255,255,255,0.008) 44%, rgba(255,45,149,0.03)),
-                rgba(4,3,12,0.86);
+                rgba(4,3,12,0.80);
             border-color: rgba(34,211,238,0.26);
             box-shadow:
                 inset 0 0 0 1px rgba(34,211,238,0.06),
@@ -3297,7 +3297,7 @@
             background-image:
                 repeating-linear-gradient(180deg, rgba(34,211,238,0.30) 0 1px, transparent 1px 14px),
                 linear-gradient(158deg, rgba(34,211,238,0.05), rgba(255,255,255,0.008) 44%, rgba(255,45,149,0.03)),
-                linear-gradient(rgba(4,3,12,0.86), rgba(4,3,12,0.86));
+                linear-gradient(rgba(4,3,12,0.80), rgba(4,3,12,0.80));
             background-size: 4px 100%, 100% 100%, 100% 100%;
             background-position: 0 12px, 0 0, 0 0;
             background-repeat: no-repeat;
@@ -3421,6 +3421,31 @@
 
         /* 9) HUD 编号：小标签压到 78%，不跟标题抢第一眼 */
         .chart-card::after, .dash-card::after { opacity: 0.78; }
+
+        /* ============================================================
+           v50 底色回亮
+           v45 为了托住霓虹，把底压到 #020207 近纯黑；长时间看着像糊了一层黑。
+           这里把底色 / 光斑 / 网格 / 侧栏一起提回 v44 赛博朋克那版的亮度，
+           但保留 v47 的降噪成果（网格静止、扫描线减半、文字发光收敛）。
+           ============================================================ */
+        body {
+            background:
+                radial-gradient(1100px 620px at 50% -14%, rgba(168,85,247,0.22), transparent 64%),
+                radial-gradient(760px 480px at 6% 0%, rgba(34,211,238,0.12), transparent 66%),
+                radial-gradient(760px 480px at 96% 2%, rgba(255,45,149,0.10), transparent 66%),
+                linear-gradient(180deg, #05040f 0%, #0b0818 52%, #06040f 100%);
+            background-attachment: fixed;
+        }
+        /* 网格跟着回一档：0.042 → 0.070（v44 是 0.065，略高一点补回被压掉的底光） */
+        body::before {
+            background-image:
+                linear-gradient(rgba(34,211,238,0.070) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34,211,238,0.070) 1px, transparent 1px);
+        }
+        /* 侧栏从近纯黑回到深紫，和页面底光接上，不再像两块黑拼在一起 */
+        .sidebar {
+            background: linear-gradient(180deg, rgba(7,4,20,0.95), rgba(13,8,32,0.92));
+        }
 
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
