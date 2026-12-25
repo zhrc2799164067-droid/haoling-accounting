@@ -13,18 +13,18 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="application-name" content="好灵通讯">
     
-    <link rel="manifest" href="./manifest.json?v=48">
-    <link rel="apple-touch-icon" href="./icon-180.png?v=48">
-    <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png?v=48">
-    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png?v=48">
-    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png?v=48">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=48">
-    <link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png?v=48">
-    <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=48">
-    <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png?v=48">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=48">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=48">
-    <link rel="shortcut icon" href="./favicon.ico?v=48">
+    <link rel="manifest" href="./manifest.json?v=53">
+    <link rel="apple-touch-icon" href="./icon-180.png?v=53">
+    <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png?v=53">
+    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png?v=53">
+    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png?v=53">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=53">
+    <link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png?v=53">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=53">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png?v=53">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=53">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=53">
+    <link rel="shortcut icon" href="./favicon.ico?v=53">
     
     <style>
         * {
@@ -103,13 +103,13 @@
             flex: 0 0 auto;
             display: block;
             line-height: 0;
-            background: linear-gradient(180deg, #0e0722, #030209);
-            box-shadow: 0 0 0 1px rgba(34,211,238,0.16), 0 4px 16px rgba(34,211,238,0.22);
+            background: linear-gradient(160deg, #ffffff 0%, #f1edff 55%, #e6e9fb 100%);
+            box-shadow: 0 0 0 1px rgba(124,58,237,0.10), 0 5px 14px -5px rgba(76,29,149,0.30), 0 1px 3px rgba(76,29,149,0.10);
             transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s;
         }
         .brand:hover .brand-icon {
             transform: translateY(-2px) scale(1.04);
-            box-shadow: 0 0 0 1px rgba(34,211,238,0.36), 0 8px 26px rgba(34,211,238,0.42);
+            box-shadow: 0 0 0 1px rgba(124,58,237,0.18), 0 10px 22px -6px rgba(76,29,149,0.36), 0 2px 5px rgba(76,29,149,0.12);
         }
         .brand-icon svg { width: 100%; height: 100%; display: block; }
         .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
@@ -2712,12 +2712,7 @@
 
         /* 品牌图标：缓慢悬浮 + 环状扫描光 */
         .brand-icon { position: relative; animation: brandFloat 6s ease-in-out infinite; }
-        .brand-icon::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-            background: conic-gradient(from 0deg, transparent 0 58%, rgba(255,255,255,0.42) 72%, rgba(255,255,255,0) 88%);
-            mix-blend-mode: screen; opacity: .30;
-            animation: brandSweep 4.6s linear infinite;
-        }
+        .brand-icon::after { display: none; }
         @keyframes brandSweep { to { transform: rotate(360deg); } }
         @keyframes brandFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
 
@@ -3128,57 +3123,53 @@
                 <div class="brand-icon">
                     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
-                            <linearGradient id="biBg" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#140a2e"/>
-                                <stop offset="100%" stop-color="#030209"/>
-                            </linearGradient>
-                            <radialGradient id="biGlowTop" cx="50%" cy="4%" r="72%">
-                                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.55"/>
-                                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
-                            </radialGradient>
-                            <radialGradient id="biGlowCyan" cx="6%" cy="0%" r="58%">
-                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
-                                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-                            </radialGradient>
-                            <radialGradient id="biGlowMag" cx="100%" cy="100%" r="60%">
-                                <stop offset="0%" stop-color="#ff2d95" stop-opacity="0.26"/>
-                                <stop offset="100%" stop-color="#ff2d95" stop-opacity="0"/>
-                            </radialGradient>
-                            <linearGradient id="biCore" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="biBg" x1="0.15" y1="0" x2="0.85" y2="1">
                                 <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#e2f0ff"/>
+                                <stop offset="46%" stop-color="#f6f3ff"/>
+                                <stop offset="100%" stop-color="#e4def9"/>
                             </linearGradient>
-                            <filter id="biB1" x="-80%" y="-80%" width="260%" height="260%">
-                                <feGaussianBlur stdDeviation="6"/>
-                            </filter>
-                            <filter id="biB2" x="-60%" y="-60%" width="220%" height="220%">
-                                <feGaussianBlur stdDeviation="2.4"/>
-                            </filter>
-                            <filter id="biB3" x="-45%" y="-45%" width="190%" height="190%">
-                                <feGaussianBlur stdDeviation="1"/>
+                            <radialGradient id="biGlowTop" cx="14%" cy="2%" r="78%">
+                                <stop offset="0%" stop-color="#baa8ff" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#baa8ff" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="biGlowBlue" cx="96%" cy="98%" r="66%">
+                                <stop offset="0%" stop-color="#acdaff" stop-opacity="0.48"/>
+                                <stop offset="100%" stop-color="#acdaff" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="biCore" x1="0.2" y1="0" x2="0.8" y2="1">
+                                <stop offset="0%" stop-color="#18142c"/>
+                                <stop offset="40%" stop-color="#2c1a66"/>
+                                <stop offset="76%" stop-color="#602ebe"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                            <linearGradient id="biSheen" x1="0" y1="0" x2="0.3" y2="1">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+                                <stop offset="58%" stop-color="#ffffff" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="biDrop" x="-45%" y="-45%" width="190%" height="190%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b1"/>
+                                <feOffset in="b1" dy="1.3" result="o1"/>
+                                <feFlood flood-color="#34266e" flood-opacity="0.30" result="c1"/>
+                                <feComposite in="c1" in2="o1" operator="in" result="s1"/>
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="0.35" result="b2"/>
+                                <feOffset in="b2" dy="0.5" result="o2"/>
+                                <feFlood flood-color="#1a103c" flood-opacity="0.30" result="c2"/>
+                                <feComposite in="c2" in2="o2" operator="in" result="s2"/>
+                                <feMerge>
+                                    <feMergeNode in="s1"/>
+                                    <feMergeNode in="s2"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
                             </filter>
                         </defs>
                         <rect width="64" height="64" fill="url(#biBg)"/>
                         <rect width="64" height="64" fill="url(#biGlowTop)"/>
-                        <rect width="64" height="64" fill="url(#biGlowCyan)"/>
-                        <rect width="64" height="64" fill="url(#biGlowMag)"/>
-                        <g transform="translate(15.36 16.26) scale(1.387)">
-                            <g fill="#22d3ee" opacity="0.55" filter="url(#biB1)">
-                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
-                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-                            </g>
-                            <g fill="#ff2d95" opacity="0.42" filter="url(#biB2)" transform="translate(0.22 0.22)">
-                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
-                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-                            </g>
-                            <g fill="url(#biCore)" filter="url(#biB3)" opacity="0.75">
-                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
-                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-                            </g>
-                            <g fill="url(#biCore)">
-                                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
-                                <path d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-                            </g>
+                        <rect width="64" height="64" fill="url(#biGlowBlue)"/>
+                        <g transform="translate(16.32 16.72) scale(1.307)" filter="url(#biDrop)">
+                            <path fill="url(#biCore)" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                            <path fill="url(#biCore)" d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+                            <path fill="url(#biSheen)" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/>
+                            <path fill="url(#biSheen)" d="M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
                         </g>
                     </svg>
                 </div>
