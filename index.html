@@ -562,7 +562,7 @@
         @media print {
             @page { margin: 12mm; }
             html, body { background: #fff !important; color: #111 !important; animation: none !important; }
-            body::before, body::after, #cursorGlow, .sidebar, .topbar, .backup-banner, .toast { display: none !important; }
+            body::before, body::after, .sidebar, .topbar, .backup-banner, .toast { display: none !important; }
             body.print-modal .app-shell { display: none !important; }
             body.print-modal .modal-mask {
                 position: static !important; display: block !important; padding: 0 !important;
@@ -2535,15 +2535,6 @@
         }
         @keyframes gridDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(46px, 46px, 0); } }
 
-        /* 鼠标跟随光斑 */
-        #cursorGlow {
-            position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px;
-            border-radius: 50%; pointer-events: none; z-index: 2; opacity: 0;
-            background: radial-gradient(circle, rgba(var(--ac-rgb), 0.13), rgba(var(--ac-rgb), 0.04) 46%, transparent 70%);
-            mix-blend-mode: screen; transition: opacity .45s ease; will-change: transform;
-        }
-        body.glow-on #cursorGlow { opacity: 1; }
-
         /* 2. 顶栏：流动的渐变分割线 + 标题流光 */
         .topbar { position: relative; border-bottom-color: rgba(46,38,100,0.11); }
         .topbar::after {
@@ -3153,14 +3144,6 @@
         }
         @keyframes v54Dots { to { background-position: 460px 460px; } }
 
-        /* 鼠标跟随柔光（浅色下改正常混合，像一束淡淡的追光） */
-        #cursorGlow {
-            width: 520px; height: 520px; margin: -260px 0 0 -260px;
-            background: radial-gradient(circle, rgba(124,58,237,0.15), rgba(6,182,212,0.07) 42%, transparent 68%);
-            mix-blend-mode: normal;
-        }
-        body.glow-on #cursorGlow { opacity: 0.9; }
-
         /* ---------- 2) 顶栏 + 标题：流动渐变文字 + 彩色扫光线 ---------- */
         .topbar::after {
             height: 2px; width: 44%;
@@ -3422,10 +3405,9 @@
                 -webkit-backdrop-filter: blur(10px) saturate(1.2);
                 backdrop-filter: blur(10px) saturate(1.2);
             }
-            #cursorGlow { display: none; }
         }
         @media print {
-            body::before, body::after, #cursorGlow { display: none !important; }
+            body::before, body::after { display: none !important; }
         }
 
         /* ============================================================
@@ -3549,10 +3531,9 @@
         }
         @keyframes v55BrandFlow { to { background-position: 220% 0; } }
 
-        /* ---------- 4) 卡片族：全息流转描边 + 跟随高光 + 周期扫光 ---------- */
+        /* ---------- 4) 卡片族：全息流转描边 + 周期扫光（v61 移除鼠标跟随高光与 3D 倾斜） ---------- */
         .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip {
             background:
-                radial-gradient(circle 260px at var(--v55-mx, 50%) var(--v55-my, 0%), rgba(124,58,237,0.11), rgba(6,182,212,0.05) 42%, transparent 70%) padding-box,
                 linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.79)) padding-box,
                 linear-gradient(135deg, rgba(124,58,237,0.46), rgba(255,255,255,0.92) 34%, rgba(6,182,212,0.34) 70%, rgba(236,72,153,0.32)) border-box;
             border: 1px solid transparent;
@@ -3595,35 +3576,31 @@
             100%     { left: 140%; opacity: 0; }
         }
 
-        /* 统计卡：跟随高光（按自身 tone 着色） + 3D 磁吸倾斜 */
+        /* 统计卡：玻璃渐变底（按自身 tone 着色） */
         .stats-panel .stat-card {
             background:
-                radial-gradient(circle 240px at var(--v55-mx, 50%) var(--v55-my, 0%), rgba(var(--tone), 0.22), rgba(var(--tone), 0.06) 44%, transparent 72%) padding-box,
                 linear-gradient(160deg, rgba(var(--tone), 0.11), rgba(255,255,255,0.90) 50%, rgba(255,255,255,0.76)) padding-box,
                 linear-gradient(135deg, rgba(var(--tone), 0.55), rgba(255,255,255,0.88) 36%, rgba(var(--tone), 0.30)) border-box !important;
             border: 1px solid transparent !important;
         }
         .stat-card, .quick-tile {
-            transform: perspective(900px) rotateX(var(--v55-rx, 0deg)) rotateY(var(--v55-ry, 0deg));
             transition: transform .16s ease-out, box-shadow .3s cubic-bezier(.22,.9,.28,1), border-color .3s;
-            will-change: transform;
         }
         .stats-panel .stat-card:hover {
-            transform: perspective(900px) rotateX(var(--v55-rx, 0deg)) rotateY(var(--v55-ry, 0deg)) translateY(-6px) scale(1.016);
+            transform: translateY(-6px) scale(1.016);
             border-color: transparent !important;
             box-shadow: 0 26px 50px -18px rgba(var(--tone), 0.46), 0 0 0 1px rgba(var(--tone), 0.28), 0 0 34px -6px rgba(var(--tone), 0.28), inset 0 1px 0 rgba(255,255,255,0.92);
         }
         .quick-tile {
             background:
-                radial-gradient(circle 160px at var(--v55-mx, 50%) var(--v55-my, 0%), rgba(255,255,255,0.85), transparent 70%),
                 linear-gradient(150deg, rgba(255,255,255,0.96), rgba(255,255,255,0.78));
         }
         .quick-tile:hover {
-            transform: perspective(900px) rotateX(var(--v55-rx, 0deg)) rotateY(var(--v55-ry, 0deg)) translateY(-4px) scale(1.022);
+            transform: translateY(-4px) scale(1.022);
         }
-        .quick-tile:active { transform: perspective(900px) translateY(-1px) scale(.985); }
+        .quick-tile:active { transform: translateY(-1px) scale(.985); }
 
-        /* ---------- 5) 按钮：磁吸位移 + 光泽扫过 + 点击波纹 ---------- */
+        /* ---------- 5) 按钮：光泽扫过（v61 移除磁吸位移） ---------- */
         .btn-primary, .submit-zone .btn-primary {
             position: relative; overflow: hidden; isolation: isolate;
             animation: v54BtnFlow 4.2s linear infinite;
@@ -3641,7 +3618,7 @@
             100%    { left: 135%; }
         }
         .btn-primary:hover, .submit-zone .btn-primary:hover {
-            transform: translateY(-2px) translate(var(--v55-mtx, 0px), var(--v55-mty, 0px)) scale(1.028);
+            transform: translateY(-2px) scale(1.028);
         }
         .btn-primary:active, .submit-zone .btn-primary:active { transform: translateY(0) scale(.975); }
         .btn-secondary, .mini-btn, .filter-btn, .nav-item {
@@ -7102,29 +7079,6 @@
             el._raf = requestAnimationFrame(tick);
         }
 
-        // 鼠标跟随光斑：仅桌面且未开启「减少动态」时启用
-        (function initCursorGlow() {
-            if (REDUCED_MOTION) return;
-            if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-            const g = document.createElement('div');
-            g.id = 'cursorGlow';
-            document.body.appendChild(g);
-            let tx = -999, ty = -999, cx = -999, cy = -999, raf = null, started = false;
-            const loop = () => {
-                cx += (tx - cx) * 0.14;
-                cy += (ty - cy) * 0.14;
-                g.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-                if (Math.abs(tx - cx) > 0.6 || Math.abs(ty - cy) > 0.6) raf = requestAnimationFrame(loop);
-                else raf = null;
-            };
-            window.addEventListener('mousemove', e => {
-                tx = e.clientX; ty = e.clientY;
-                if (!started) { cx = tx; cy = ty; started = true; document.body.classList.add('glow-on'); }
-                if (!raf) raf = requestAnimationFrame(loop);
-            }, { passive: true });
-            document.addEventListener('mouseleave', () => document.body.classList.remove('glow-on'));
-        })();
-
         // 唯一 id：时间戳 + 自增序号 + 随机串，避免同毫秒撞号导致编辑/删除命中错误记录
         let _uidSeq = 0;
         function uid() {
@@ -8142,12 +8096,11 @@
 
     <script>
 /* ============================================================
-   v60 炫光交互层（v55 的性能优化版；已移除点击爆散与点击波纹，纯增强，失败不影响记账功能）
-   优化点：
-   - 粒子画布 30fps 节流、DPR 上限 1.5、粒子数 40→26，混合模式改普通
-   - 掉帧自适应：连续慢帧自动加 html.lowfx 进入极简模式
-   - pointermove 用 rAF 合并，卡片/按钮 rect 缓存，避免逐帧强制布局
-   - v60：去掉点击粒子爆散、扩散环与按钮波纹（保留点击 ripple 以外的全部效果）
+   v61 炫光交互层（纯增强，失败不影响记账功能）
+   - v60：去掉点击粒子爆散、扩散环与按钮波纹
+   - v61：去掉鼠标跟随类动效（追光光斑、粒子连线/拨开/柔光核、
+          卡片跟随高光与 3D 磁吸倾斜、按钮磁吸位移），不再监听 pointermove
+   保留：背景光场、漂浮彩尘（30fps 节流 + 掉帧自适应）、视图切换光幕
    ============================================================ */
 (function () {
     'use strict';
@@ -8174,14 +8127,11 @@
 
     if (RM) { bg.style.display = 'none'; flash.style.display = 'none'; return; }
 
-    /* ---------- 2) 粒子画布（30fps 节流 + 掉帧自适应） ---------- */
+    /* ---------- 2) 粒子画布（30fps 节流 + 掉帧自适应；纯漂浮，不响应鼠标） ---------- */
     var COLORS = [[124, 58, 237], [6, 182, 212], [236, 72, 153], [59, 130, 246], [168, 85, 247], [14, 165, 233]];
     function rr(a, b) { return a + Math.random() * (b - a); }
-    function pick() { return COLORS[(Math.random() * COLORS.length) | 0]; }
 
     var parts = [];
-    var mx = -9999, my = -9999, mouseOn = false;
-    var activeCard = null, magBtn = null;
 
     var cv = doc.createElement('canvas');
     cv.id = 'v55Fx';
@@ -8245,13 +8195,6 @@
                 p.ph += 0.022 * dt * p.sp;
                 p.x += (p.vx + Math.sin(p.ph) * 0.11) * dt;
                 p.y += p.vy * dt;
-                if (mouseOn) {
-                    var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-                    if (d2 < 16000 && d2 > 1) {
-                        var dd = Math.sqrt(d2), f = (1 - dd / 126) * 1.1 * dt;
-                        p.x += (dx / dd) * f; p.y += (dy / dd) * f;
-                    }
-                }
                 if (p.y < -26) { p.y = H + 22; p.x = Math.random() * W; }
                 if (p.x < -26) p.x = W + 22; else if (p.x > W + 26) p.x = -22;
 
@@ -8259,31 +8202,6 @@
                 ctx.beginPath();
                 ctx.fillStyle = 'rgba(' + p.c.join(',') + ',' + (p.a * tw).toFixed(3) + ')';
                 ctx.arc(p.x, p.y, p.r, 0, 6.283);
-                ctx.fill();
-
-                if (mouseOn && !coarse) {
-                    var lx = p.x - mx, ly = p.y - my;
-                    var ld = Math.sqrt(lx * lx + ly * ly);
-                    if (ld < 138) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = 'rgba(' + p.c.join(',') + ',' + ((1 - ld / 138) * 0.32).toFixed(3) + ')';
-                        ctx.lineWidth = 0.8;
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mx, my);
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            // 指针柔光核
-            if (mouseOn && !coarse) {
-                var g = ctx.createRadialGradient(mx, my, 0, mx, my, 96);
-                g.addColorStop(0, 'rgba(124,58,237,0.15)');
-                g.addColorStop(0.5, 'rgba(6,182,212,0.07)');
-                g.addColorStop(1, 'rgba(6,182,212,0)');
-                ctx.fillStyle = g;
-                ctx.beginPath();
-                ctx.arc(mx, my, 96, 0, 6.283);
                 ctx.fill();
             }
 
@@ -8297,84 +8215,7 @@
         });
     }
 
-    /* ---------- 3) 卡片：跟随高光 + 3D 磁吸倾斜（rAF 合并 + rect 缓存） ---------- */
-    var CARD_SEL = '.stat-card, .quick-tile, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip';
-    var TILT_SEL = '.stat-card, .quick-tile';
-    var cardRect = null, btnRect = null, moveRaf = 0, moveTarget = null, rectDirty = false;
-
-    function clearCard(el) {
-        if (!el) return;
-        el.style.removeProperty('--v55-rx');
-        el.style.removeProperty('--v55-ry');
-        el.style.removeProperty('--v55-mx');
-        el.style.removeProperty('--v55-my');
-    }
-
-    function applyMove() {
-        moveRaf = 0;
-        if (!mouseOn) return;
-        if (rectDirty) {
-            rectDirty = false;
-            if (activeCard) cardRect = activeCard.getBoundingClientRect();
-            if (magBtn) btnRect = magBtn.getBoundingClientRect();
-        }
-        var t = moveTarget;
-        var card = (t && t.closest) ? t.closest(CARD_SEL) : null;
-        if (card !== activeCard) {
-            clearCard(activeCard);
-            activeCard = card;
-            cardRect = card ? card.getBoundingClientRect() : null;
-        }
-        if (card && cardRect && cardRect.width && cardRect.height) {
-            var px = (mx - cardRect.left) / cardRect.width;
-            var py = (my - cardRect.top) / cardRect.height;
-            card.style.setProperty('--v55-mx', (Math.max(0, Math.min(1, px)) * 100).toFixed(1) + '%');
-            card.style.setProperty('--v55-my', (Math.max(0, Math.min(1, py)) * 100).toFixed(1) + '%');
-            if (!coarse && card.matches && card.matches(TILT_SEL)) {
-                var rx = (0.5 - py) * 7.5, ry = (px - 0.5) * 9.5;
-                card.style.setProperty('--v55-rx', rx.toFixed(2) + 'deg');
-                card.style.setProperty('--v55-ry', ry.toFixed(2) + 'deg');
-            }
-        }
-
-        // 主按钮磁吸
-        var btn = (t && t.closest) ? t.closest('.btn-primary') : null;
-        if (btn !== magBtn) {
-            if (magBtn) {
-                magBtn.style.removeProperty('--v55-mtx');
-                magBtn.style.removeProperty('--v55-mty');
-            }
-            magBtn = btn;
-            btnRect = btn ? btn.getBoundingClientRect() : null;
-        }
-        if (btn && btnRect && !coarse && btnRect.width && btnRect.height) {
-            var bx = (mx - (btnRect.left + btnRect.width / 2)) / btnRect.width;
-            var by = (my - (btnRect.top + btnRect.height / 2)) / btnRect.height;
-            btn.style.setProperty('--v55-mtx', (bx * 7).toFixed(1) + 'px');
-            btn.style.setProperty('--v55-mty', (by * 5).toFixed(1) + 'px');
-        }
-    }
-
-    function onMove(e) {
-        if (e.pointerType === 'touch') return;
-        mx = e.clientX; my = e.clientY; mouseOn = true;
-        moveTarget = e.target;
-        if (!moveRaf) moveRaf = win.requestAnimationFrame(applyMove);
-    }
-
-    if (!coarse) {
-        win.addEventListener('pointermove', onMove, { passive: true });
-    }
-    win.addEventListener('scroll', function () { rectDirty = true; }, { passive: true, capture: true });
-    win.addEventListener('resize', function () { rectDirty = true; }, { passive: true });
-    win.addEventListener('blur', function () {
-        mouseOn = false;
-        clearCard(activeCard); activeCard = null; cardRect = null;
-        if (magBtn) { magBtn.style.removeProperty('--v55-mtx'); magBtn.style.removeProperty('--v55-mty'); magBtn = null; btnRect = null; }
-    });
-    doc.documentElement.addEventListener('mouseleave', function () { mouseOn = false; clearCard(activeCard); activeCard = null; });
-
-    /* ---------- 5) 视图切换：光幕 + 顶部爆散 ---------- */
+    /* ---------- 3) 视图切换：光幕 ---------- */
     function runFlash() {
         if (!flash) return;
         flash.classList.remove('run');
