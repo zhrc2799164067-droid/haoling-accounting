@@ -3747,7 +3747,91 @@
             .chart-card::after, .dash-card::after, .panel-box::after,
             .preview-panel::after, .summary-chip::after { display: none !important; }
         }
-    </style>
+    
+        /* ============================================================
+           v59 性能优化层 —— 不砍观感，只降渲染负载
+           1) 关闭大面积 backdrop-filter（卡片/侧栏/面板/表头改实色玻璃底）
+           2) 巨型光场去掉 64px 模糊并缩小；星尘/表头/柱体流光停帧；混合模式改普通
+           3) 全息描边默认静态，鼠标悬停才流转；自动扫光改用 transform 合成
+           4) 合成层按需提升，避免常驻大量 GPU 纹理
+           5) html.lowfx：运行时检测到持续掉帧自动进入极简模式
+           ============================================================ */
+
+        /* 1) 关闭实时背景模糊（浅底毛玻璃视觉几乎无差，省掉每帧重采样） */
+        *:not(.modal-mask) {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        .modal-mask { background: rgba(30,20,60,0.46); }
+        .sidebar {
+            background: linear-gradient(180deg, rgba(254,253,255,0.97), rgba(247,244,255,0.94)) !important;
+        }
+
+        /* 2) 背景层减负 */
+        body { background-attachment: scroll !important; }
+        body::after { animation: none !important; }
+        #v55Bg::before {
+            width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax;
+            filter: none !important;
+            opacity: .72;
+        }
+        #v55Bg::after {
+            mix-blend-mode: normal !important;
+            animation: v59HoloBreath 15s ease-in-out infinite alternate !important;
+        }
+        @keyframes v59HoloBreath { from { opacity: .55; } to { opacity: .9; } }
+        #v55Fx { mix-blend-mode: normal !important; opacity: .85; }
+
+        /* 3) 全息描边：默认静态彩边，悬停才流转（停掉每帧 conic + mask 重算） */
+        .chart-card::after, .dash-card::after, .panel-box::after, .preview-panel::after, .summary-chip::after {
+            animation-duration: 11s;
+            animation-play-state: paused;
+            opacity: .44;
+        }
+        .chart-card:hover::after, .dash-card:hover::after, .panel-box:hover::after,
+        .preview-panel:hover::after, .summary-chip:hover::after {
+            animation-play-state: running;
+            opacity: .96;
+        }
+
+        /* 自动扫光改 transform 合成（不再逐帧改 left 触发布局） */
+        .chart-card::before, .dash-card::before {
+            left: -70% !important;
+            animation: v59AutoSheen 13s cubic-bezier(.22,.9,.28,1) infinite !important;
+        }
+        @keyframes v59AutoSheen {
+            0%, 68%  { transform: rotate(16deg) translateX(0); opacity: 0; }
+            73%      { transform: rotate(16deg) translateX(0); opacity: 0; }
+            77%      { opacity: .95; }
+            90%      { transform: rotate(16deg) translateX(382%); opacity: .78; }
+            100%     { transform: rotate(16deg) translateX(382%); opacity: 0; }
+        }
+        .chart-card:nth-child(odd)::before, .dash-card:nth-child(odd)::before { animation-delay: -5.4s; }
+        .chart-card:nth-child(3n)::before { animation-delay: -8.8s; }
+
+        /* 4) 停掉全宽 / 多元素的逐帧 background-position 重绘（静态渐变保留） */
+        #tradeTable thead { animation: none !important; }
+        .bar::before { animation: none !important; }
+
+        /* 5) 合成层按需提升 */
+        .stat-card, .quick-tile { will-change: auto; }
+        .stat-card:hover, .quick-tile:hover { will-change: transform; }
+
+        /* 6) 极简模式（掉帧自动降级 / 低配设备） */
+        html.lowfx #v55Fx { display: none !important; }
+        html.lowfx body::after { display: none !important; }
+        html.lowfx #v55Bg::before, html.lowfx body::before, html.lowfx .page-title,
+        html.lowfx .topbar::before, html.lowfx .sidebar::after, html.lowfx .brand-icon::after,
+        html.lowfx .brand-name, html.lowfx .nav-item.active::after, html.lowfx .btn-primary::after,
+        html.lowfx .chart-card::before, html.lowfx .dash-card::before, html.lowfx .bar-chart::before,
+        html.lowfx .chart-card::after, html.lowfx .dash-card::after, html.lowfx .panel-box::after,
+        html.lowfx .preview-panel::after, html.lowfx .summary-chip::after,
+        html.lowfx .donut::before, html.lowfx .quick-grid .qt-icon,
+        html.lowfx .btn-primary, html.lowfx .submit-zone .btn-primary {
+            animation: none !important;
+        }
+
+</style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
 (function(){
@@ -8073,12 +8157,11 @@
 
     <script>
 /* ============================================================
-   v55 炫光交互层（纯增强，失败不影响记账功能）
-   1) 背景全息光场 + 切换光幕节点
-   2) 粒子画布：漂浮彩尘 + 鼠标连线 + 点击爆散/扩散环
-   3) 卡片：3D 磁吸倾斜（统计卡/快捷磁贴）+ 指针跟随高光
-   4) 按钮：磁吸位移 + 点击波纹
-   5) 视图切换：光幕扫落 + 顶部爆散
+   v59 炫光交互层（v55 的性能优化版，纯增强，失败不影响记账功能）
+   优化点：
+   - 粒子画布 30fps 节流、DPR 上限 1.5、粒子数 40→26，混合模式改普通
+   - 掉帧自适应：连续慢帧自动加 html.lowfx 进入极简模式
+   - pointermove 用 rAF 合并，卡片/按钮 rect 缓存，避免逐帧强制布局
    ============================================================ */
 (function () {
     'use strict';
@@ -8105,7 +8188,7 @@
 
     if (RM) { bg.style.display = 'none'; flash.style.display = 'none'; return; }
 
-    /* ---------- 2) 粒子画布 ---------- */
+    /* ---------- 2) 粒子画布（30fps 节流 + 掉帧自适应） ---------- */
     var COLORS = [[124, 58, 237], [6, 182, 212], [236, 72, 153], [59, 130, 246], [168, 85, 247], [14, 165, 233]];
     function rr(a, b) { return a + Math.random() * (b - a); }
     function pick() { return COLORS[(Math.random() * COLORS.length) | 0]; }
@@ -8121,7 +8204,7 @@
     var ctx = cv.getContext ? cv.getContext('2d') : null;
 
     function spawnBurst(x, y, n, power) {
-        if (bursts.length > 240) return;
+        if (bursts.length > 200) return;
         for (var i = 0; i < n; i++) {
             var ang = Math.random() * 6.283;
             var sp = rr(0.7, 1) * power;
@@ -8131,22 +8214,26 @@
                 r: rr(1.2, 3.1), c: pick(), life: 1
             });
         }
-        if (rings.length < 24) rings.push({ x: x, y: y, r: 4, vr: rr(1.8, 2.6), c: pick(), life: 1 });
+        if (rings.length < 16) rings.push({ x: x, y: y, r: 4, vr: rr(1.8, 2.6), c: pick(), life: 1 });
     }
 
     if (ctx) {
         var W = 0, H = 0, DPR = 1;
-        var COUNT = coarse ? 14 : 40;
+        var COUNT = coarse ? 10 : 26;
 
         var resize = function () {
-            DPR = Math.min(2, win.devicePixelRatio || 1);
+            DPR = Math.min(1.5, win.devicePixelRatio || 1);
             W = win.innerWidth; H = win.innerHeight;
             cv.width = Math.round(W * DPR);
             cv.height = Math.round(H * DPR);
             ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
         };
         resize();
-        win.addEventListener('resize', resize, { passive: true });
+        var rzT = 0;
+        win.addEventListener('resize', function () {
+            if (rzT) clearTimeout(rzT);
+            rzT = setTimeout(resize, 180);
+        }, { passive: true });
 
         for (var i = 0; i < COUNT; i++) {
             parts.push({
@@ -8157,11 +8244,26 @@
             });
         }
 
-        var lastTs = 0, running = true;
+        var FRAME = 33;                 // 30fps 节流
+        var lastDraw = 0, running = true, slow = 0, degraded = false;
         var loop = function (ts) {
-            if (!running || doc.hidden) { lastTs = 0; return; }
-            var dt = lastTs ? Math.min(2.4, (ts - lastTs) / 16.667) : 1;
-            lastTs = ts;
+            if (!running || doc.hidden) { lastDraw = 0; return; }
+            if (!lastDraw) lastDraw = ts - FRAME;
+            var gap = ts - lastDraw;
+            if (gap < FRAME - 2) { win.requestAnimationFrame(loop); return; }
+            var dt = Math.min(2.4, gap / 16.667);
+            lastDraw = ts;
+
+            // 掉帧自适应：实际间隔持续超过 90ms，说明设备吃力 → 极简模式
+            if (gap > 90) {
+                if (++slow > 24 && !degraded) {
+                    degraded = true;
+                    doc.documentElement.classList.add('lowfx');
+                    running = false;
+                    return;
+                }
+            } else if (slow > 0) { slow -= 2; }
+
             ctx.clearRect(0, 0, W, H);
             ctx.globalCompositeOperation = 'source-over';
 
@@ -8243,13 +8345,14 @@
 
         doc.addEventListener('visibilitychange', function () {
             if (doc.hidden) { running = false; }
-            else if (!running) { running = true; lastTs = 0; win.requestAnimationFrame(loop); }
+            else if (!running && !degraded) { running = true; lastDraw = 0; win.requestAnimationFrame(loop); }
         });
     }
 
-    /* ---------- 3) 卡片：跟随高光 + 3D 磁吸倾斜 ---------- */
+    /* ---------- 3) 卡片：跟随高光 + 3D 磁吸倾斜（rAF 合并 + rect 缓存） ---------- */
     var CARD_SEL = '.stat-card, .quick-tile, .chart-card, .dash-card, .panel-box, .preview-panel, .summary-chip';
     var TILT_SEL = '.stat-card, .quick-tile';
+    var cardRect = null, btnRect = null, moveRaf = 0, moveTarget = null, rectDirty = false;
 
     function clearCard(el) {
         if (!el) return;
@@ -8259,28 +8362,30 @@
         el.style.removeProperty('--v55-my');
     }
 
-    function onMove(e) {
-        if (e.pointerType === 'touch') return;
-        mx = e.clientX; my = e.clientY; mouseOn = true;
-
-        var t = e.target;
+    function applyMove() {
+        moveRaf = 0;
+        if (!mouseOn) return;
+        if (rectDirty) {
+            rectDirty = false;
+            if (activeCard) cardRect = activeCard.getBoundingClientRect();
+            if (magBtn) btnRect = magBtn.getBoundingClientRect();
+        }
+        var t = moveTarget;
         var card = (t && t.closest) ? t.closest(CARD_SEL) : null;
         if (card !== activeCard) {
             clearCard(activeCard);
             activeCard = card;
+            cardRect = card ? card.getBoundingClientRect() : null;
         }
-        if (card) {
-            var r = card.getBoundingClientRect();
-            if (r.width && r.height) {
-                var px = (e.clientX - r.left) / r.width;
-                var py = (e.clientY - r.top) / r.height;
-                card.style.setProperty('--v55-mx', (Math.max(0, Math.min(1, px)) * 100).toFixed(1) + '%');
-                card.style.setProperty('--v55-my', (Math.max(0, Math.min(1, py)) * 100).toFixed(1) + '%');
-                if (!coarse && card.matches && card.matches(TILT_SEL)) {
-                    var rx = (0.5 - py) * 7.5, ry = (px - 0.5) * 9.5;
-                    card.style.setProperty('--v55-rx', rx.toFixed(2) + 'deg');
-                    card.style.setProperty('--v55-ry', ry.toFixed(2) + 'deg');
-                }
+        if (card && cardRect && cardRect.width && cardRect.height) {
+            var px = (mx - cardRect.left) / cardRect.width;
+            var py = (my - cardRect.top) / cardRect.height;
+            card.style.setProperty('--v55-mx', (Math.max(0, Math.min(1, px)) * 100).toFixed(1) + '%');
+            card.style.setProperty('--v55-my', (Math.max(0, Math.min(1, py)) * 100).toFixed(1) + '%');
+            if (!coarse && card.matches && card.matches(TILT_SEL)) {
+                var rx = (0.5 - py) * 7.5, ry = (px - 0.5) * 9.5;
+                card.style.setProperty('--v55-rx', rx.toFixed(2) + 'deg');
+                card.style.setProperty('--v55-ry', ry.toFixed(2) + 'deg');
             }
         }
 
@@ -8292,30 +8397,36 @@
                 magBtn.style.removeProperty('--v55-mty');
             }
             magBtn = btn;
+            btnRect = btn ? btn.getBoundingClientRect() : null;
         }
-        if (btn && !coarse) {
-            var br = btn.getBoundingClientRect();
-            if (br.width && br.height) {
-                var bx = (e.clientX - (br.left + br.width / 2)) / br.width;
-                var by = (e.clientY - (br.top + br.height / 2)) / br.height;
-                btn.style.setProperty('--v55-mtx', (bx * 7).toFixed(1) + 'px');
-                btn.style.setProperty('--v55-mty', (by * 5).toFixed(1) + 'px');
-            }
+        if (btn && btnRect && !coarse && btnRect.width && btnRect.height) {
+            var bx = (mx - (btnRect.left + btnRect.width / 2)) / btnRect.width;
+            var by = (my - (btnRect.top + btnRect.height / 2)) / btnRect.height;
+            btn.style.setProperty('--v55-mtx', (bx * 7).toFixed(1) + 'px');
+            btn.style.setProperty('--v55-mty', (by * 5).toFixed(1) + 'px');
         }
+    }
+
+    function onMove(e) {
+        if (e.pointerType === 'touch') return;
+        mx = e.clientX; my = e.clientY; mouseOn = true;
+        moveTarget = e.target;
+        if (!moveRaf) moveRaf = win.requestAnimationFrame(applyMove);
     }
 
     if (!coarse) {
         win.addEventListener('pointermove', onMove, { passive: true });
     } else {
-        // 触屏：不做倾斜/磁吸，但点按也可以有跟随光（轻微）
         win.addEventListener('pointerdown', function (e) {
             mx = e.clientX; my = e.clientY; mouseOn = true;
         }, { passive: true });
     }
+    win.addEventListener('scroll', function () { rectDirty = true; }, { passive: true, capture: true });
+    win.addEventListener('resize', function () { rectDirty = true; }, { passive: true });
     win.addEventListener('blur', function () {
         mouseOn = false;
-        clearCard(activeCard); activeCard = null;
-        if (magBtn) { magBtn.style.removeProperty('--v55-mtx'); magBtn.style.removeProperty('--v55-mty'); magBtn = null; }
+        clearCard(activeCard); activeCard = null; cardRect = null;
+        if (magBtn) { magBtn.style.removeProperty('--v55-mtx'); magBtn.style.removeProperty('--v55-mty'); magBtn = null; btnRect = null; }
     });
     doc.documentElement.addEventListener('mouseleave', function () { mouseOn = false; clearCard(activeCard); activeCard = null; });
 
@@ -8325,11 +8436,9 @@
     doc.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-        // 点击彩尘爆散 + 扩散环
-        spawnBurst(e.clientX, e.clientY, coarse ? 9 : 16, 2.7);
+        spawnBurst(e.clientX, e.clientY, coarse ? 9 : 14, 2.7);
         mx = e.clientX; my = e.clientY;
 
-        // 按钮波纹
         var t = e.target;
         var host = (t && t.closest) ? t.closest(RIPPLE_SEL) : null;
         if (host && !host.disabled) {
@@ -8375,7 +8484,6 @@
         });
     }
 })();
-
     </script>
 </body>
 </html>
