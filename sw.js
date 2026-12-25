@@ -1,24 +1,24 @@
-const CACHE_NAME = 'haoling-pwa-v55';
+const CACHE_NAME = 'haoling-pwa-v56';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=55',
-  './favicon.ico?v=55',
-  './icon-16.png?v=55',
-  './icon-32.png?v=55',
-  './icon-48.png?v=55',
-  './icon-72.png?v=55',
-  './icon-96.png?v=55',
-  './icon-120.png?v=55',
-  './icon-128.png?v=55',
-  './icon-144.png?v=55',
-  './icon-152.png?v=55',
-  './icon-167.png?v=55',
-  './icon-180.png?v=55',
-  './icon-192.png?v=55',
-  './icon-256.png?v=55',
-  './icon-384.png?v=55',
-  './icon-512.png?v=55'
+  './manifest.json?v=56',
+  './favicon.ico?v=56',
+  './icon-16.png?v=56',
+  './icon-32.png?v=56',
+  './icon-48.png?v=56',
+  './icon-72.png?v=56',
+  './icon-96.png?v=56',
+  './icon-120.png?v=56',
+  './icon-128.png?v=56',
+  './icon-144.png?v=56',
+  './icon-152.png?v=56',
+  './icon-167.png?v=56',
+  './icon-180.png?v=56',
+  './icon-192.png?v=56',
+  './icon-256.png?v=56',
+  './icon-384.png?v=56',
+  './icon-512.png?v=56'
 ];
 
 // 安装时缓存静态资源，并立即跳过等待

@@ -13,18 +13,18 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="application-name" content="好灵通讯">
     
-    <link rel="manifest" href="./manifest.json?v=55">
-    <link rel="apple-touch-icon" href="./icon-180.png?v=55">
-    <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png?v=55">
-    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png?v=55">
-    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png?v=55">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=55">
-    <link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png?v=55">
-    <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=55">
-    <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png?v=55">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=55">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=55">
-    <link rel="shortcut icon" href="./favicon.ico?v=55">
+    <link rel="manifest" href="./manifest.json?v=56">
+    <link rel="apple-touch-icon" href="./icon-180.png?v=56">
+    <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png?v=56">
+    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png?v=56">
+    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png?v=56">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=56">
+    <link rel="icon" type="image/png" sizes="16x16" href="./icon-16.png?v=56">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=56">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png?v=56">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=56">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=56">
+    <link rel="shortcut icon" href="./favicon.ico?v=56">
     
     <style>
         * {
@@ -954,9 +954,9 @@
             color: #7c3aed;
         }
         .trade-type-hint.other {
-            background: rgba(194,65,12, 0.15);
-            border-color: rgba(194,65,12, 0.3);
-            color: #c2410c;
+            background: rgba(13,148,136, 0.14);
+            border-color: rgba(13,148,136, 0.32);
+            color: #0f766e;
         }
         
         @keyframes fadeIn {
@@ -1074,7 +1074,7 @@
             font-weight: 500;
         }
         .type-other {
-            color: #c2410c;
+            color: #0f766e;
             font-weight: 500;
         }
         .delete-btn {
@@ -1210,8 +1210,8 @@
             color: #7c3aed;
         }
         .business-other {
-            background: rgba(194,65,12, 0.2);
-            color: #c2410c;
+            background: rgba(13,148,136, 0.16);
+            color: #0f766e;
         }
 
         /* ===== 炫酷视觉增强 ===== */
@@ -1355,7 +1355,7 @@
             border-radius: 50%;
             position: relative;
             flex-shrink: 0;
-            background: conic-gradient(#2563eb 0deg, #7c3aed 0deg, #c2410c 0deg, rgba(255,255,255,0.73) 0deg);
+            background: conic-gradient(#2563eb 0deg, #7c3aed 0deg, #0d9488 0deg, rgba(255,255,255,0.73) 0deg);
             box-shadow: 0 0 24px rgba(124,58,237,0.25);
             transition: background 1s ease;
         }
@@ -1515,7 +1515,7 @@
         #tradeTable tbody tr { position: relative; --row-tone: transparent; }
         #tradeTable tbody tr.row-phone { --row-tone: rgba(37,99,235,0.72); }
         #tradeTable tbody tr.row-liquor { --row-tone: rgba(124,58,237,0.72); }
-        #tradeTable tbody tr.row-other { --row-tone: rgba(194,65,12,0.72); }
+        #tradeTable tbody tr.row-other { --row-tone: rgba(13,148,136,0.75); }
         #tradeTable tbody tr td:first-child { position: relative; border-left: 0; }
         #tradeTable tbody tr td:first-child::before {
             content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
@@ -1534,7 +1534,7 @@
         .business-type-tag { letter-spacing: 0.3px; font-weight: 600; }
         .business-phone { box-shadow: 0 0 10px rgba(37,99,235,0.25); }
         .business-liquor { box-shadow: 0 0 10px rgba(124,58,237,0.25); }
-        .business-other { box-shadow: 0 0 10px rgba(194,65,12,0.25); }
+        .business-other { box-shadow: 0 0 10px rgba(13,148,136,0.28); }
         /* 日期显示 */
         .date-cell { color: #9892ac; font-variant-numeric: tabular-nums; white-space: nowrap; }
         /* 导出按钮增强 */
@@ -1618,7 +1618,7 @@
         .dv-metas { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: #6c6684; margin-bottom: 8px; }
         .dv-meta b { font-variant-numeric: tabular-nums; font-size: 13px; margin-left: 3px; }
         .dv-meta.phone b { color: #16a34a; }
-        .dv-meta.other b { color: #c2410c; }
+        .dv-meta.other b { color: #0f766e; }
         .dv-track { height: 5px; background: rgba(255,255,255,0.73); border-radius: 5px; overflow: hidden; }
         .dv-fill {
             height: 100%;
@@ -1677,7 +1677,7 @@
             }
             #tradeList tr.row-phone { border-left: 3px solid rgba(37,99,235,.55); }
             #tradeList tr.row-liquor { border-left: 3px solid rgba(124,58,237,.55); }
-            #tradeList tr.row-other { border-left: 3px solid rgba(194,65,12,.45); }
+            #tradeList tr.row-other { border-left: 3px solid rgba(13,148,136,.55); }
             #tradeList tr.low-margin { box-shadow: inset 0 0 0 1px rgba(241,196,15,.3); }
             #tradeList td {
                 display: flex;
@@ -2159,7 +2159,7 @@
         .dv-comp-track { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.76); overflow: hidden; }
         .dv-comp-fill { height: 100%; border-radius: 6px; width: 0; transition: width 0.9s cubic-bezier(0.175,0.885,0.32,1.275); }
         .dv-comp-fill.phone { background: linear-gradient(90deg, #2563eb, #16a34a); box-shadow: 0 0 10px rgba(37,99,235,0.5); }
-        .dv-comp-fill.other { background: linear-gradient(90deg, #7c3aed, #d97706); box-shadow: 0 0 10px rgba(124,58,237,0.5); }
+        .dv-comp-fill.other { background: linear-gradient(90deg, #0d9488, #14b8a6); box-shadow: 0 0 10px rgba(13,148,136,0.5); }
         .dv-comp-row b { width: 66px; text-align: right; color: #1e1b2e; font-weight: 600; font-variant-numeric: tabular-nums; }
         @media (max-width: 1180px) {
             .dv-bottom-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2578,7 +2578,7 @@
         .stats-panel .stat-card { --tone: 124, 58, 237; animation: riseIn .6s cubic-bezier(.22, 1, .36, 1) both; }
         .stats-panel .stat-card:nth-child(1) { --tone: 22, 163, 74; animation-delay: .02s; }
         .stats-panel .stat-card:nth-child(2) { --tone: 147, 51, 234; animation-delay: .07s; }
-        .stats-panel .stat-card:nth-child(3) { --tone: 194, 65, 12; animation-delay: .12s; }
+        .stats-panel .stat-card:nth-child(3) { --tone: 13, 148, 136; animation-delay: .12s; }
         .stats-panel .stat-card:nth-child(4) { --tone: 22, 163, 74; animation-delay: .17s; }
         .stats-panel .stat-card:nth-child(5) { --tone: 124, 58, 237; animation-delay: .22s; }
         .stats-panel .stat-card:nth-child(6) { --tone: 37, 99, 235; animation-delay: .27s; }
@@ -3904,11 +3904,11 @@
                 <div class="value" id="liquorProfit" style="color: #7c3aed;">¥0</div>
                 </div>
             </div>
-            <div class="stat-card" style="background: rgba(194,65,12, 0.15); border-color: rgba(194,65,12, 0.3);">
+            <div class="stat-card" style="background: rgba(13,148,136, 0.15); border-color: rgba(13,148,136, 0.3);">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l8.2 4.3v9.5L12 21l-8.2-4.3V7.2z"/><path d="M3.8 7.2L12 11.5l8.2-4.3"/><path d="M12 11.5V21"/></svg></div>
                 <div class="stat-text">
                 <div class="label">其他业务利润</div>
-                <div class="value" id="otherProfit" style="color: #c2410c;">¥0</div>
+                <div class="value" id="otherProfit" style="color: #0d9488;">¥0</div>
                 </div>
             </div>
             <div class="stat-card" style="background: rgba(22,163,74, 0.15); border-color: rgba(22,163,74, 0.3);">
@@ -4951,7 +4951,7 @@
                 const parts = [
                     { type: 'phone', label: '数码业务', val: trades.filter(t => t.businessType === 'phone').reduce((s,t) => s + num(t.profit), 0), color: '#2563eb' },
                     { type: 'liquor', label: '酒水业务', val: trades.filter(t => t.businessType === 'liquor').reduce((s,t) => s + num(t.profit), 0), color: '#7c3aed' },
-                    { type: 'other', label: '其他业务', val: trades.filter(t => t.businessType === 'other').reduce((s,t) => s + num(t.profit), 0), color: '#c2410c' }
+                    { type: 'other', label: '其他业务', val: trades.filter(t => t.businessType === 'other').reduce((s,t) => s + num(t.profit), 0), color: '#0d9488' }
                 ];
                 const totalAbs = parts.reduce((s,p) => s + Math.abs(p.val), 0);
                 let angle = 0;
@@ -6134,7 +6134,7 @@
             document.getElementById('liquorProfit').style.color = liquorProfit >= 0 ? '#7c3aed' : '#dc2626';
             setStatValue('liquorProfit', liquorProfit);
 
-            document.getElementById('otherProfit').style.color = otherProfit >= 0 ? '#c2410c' : '#dc2626';
+            document.getElementById('otherProfit').style.color = otherProfit >= 0 ? '#0d9488' : '#dc2626';
             setStatValue('otherProfit', otherProfit);
 
             document.getElementById('totalIncome').style.color = totalIncome >= 0 ? '#16a34a' : '#dc2626';
