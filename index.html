@@ -3431,7 +3431,7 @@
         /* ============================================================
            v55 炫光特效层 —— 在 v54 亮底流光之上再加一层可玩性：
            全息光场旋转背景 / 彩虹光带走位 / 全息流转描边 / 卡片跟随高光 /
-           3D 磁吸倾斜 / 按钮磁吸 + 光泽扫过 + 点击波纹 / 柱体玻璃流光 + 图表扫描 /
+           3D 磁吸倾斜 / 按钮磁吸 + 光泽扫过 / 柱体玻璃流光 + 图表扫描 /
            表头流光 / 粒子连线画布（JS 层）/ 切换光幕。亮色底不变暗。
            ============================================================ */
         @property --v55-a {
@@ -3647,20 +3647,6 @@
         .btn-secondary, .mini-btn, .filter-btn, .nav-item {
             position: relative; overflow: hidden;
         }
-        .v55-ripple {
-            position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px;
-            border-radius: 50%; pointer-events: none; z-index: 3;
-            background: radial-gradient(circle, rgba(255,255,255,0.92), rgba(255,255,255,0.32) 46%, transparent 72%);
-            transform: scale(0); opacity: .95;
-            animation: v55Ripple .64s cubic-bezier(.22,.9,.28,1) forwards;
-        }
-        .v55-ripple.dark {
-            background: radial-gradient(circle, rgba(124,58,237,0.34), rgba(6,182,212,0.16) 46%, transparent 72%);
-        }
-        @keyframes v55Ripple {
-            0%   { transform: scale(0); opacity: .95; }
-            100% { transform: scale(var(--v55-rs, 26)); opacity: 0; }
-        }
 
         /* ---------- 6) 图表：柱体玻璃流光 + 图表扫描光幕 + 环形图悬浮转动 ---------- */
         .bar-chart { position: relative; }
@@ -3733,7 +3719,6 @@
             .btn-primary::after, .submit-zone .btn-primary::after, #tradeTable thead {
                 animation: none !important;
             }
-            .v55-ripple { display: none !important; }
         }
         @media (max-width: 768px) {
             #v55Bg { opacity: .62; }
@@ -8157,11 +8142,12 @@
 
     <script>
 /* ============================================================
-   v59 炫光交互层（v55 的性能优化版，纯增强，失败不影响记账功能）
+   v60 炫光交互层（v55 的性能优化版；已移除点击爆散与点击波纹，纯增强，失败不影响记账功能）
    优化点：
    - 粒子画布 30fps 节流、DPR 上限 1.5、粒子数 40→26，混合模式改普通
    - 掉帧自适应：连续慢帧自动加 html.lowfx 进入极简模式
    - pointermove 用 rAF 合并，卡片/按钮 rect 缓存，避免逐帧强制布局
+   - v60：去掉点击粒子爆散、扩散环与按钮波纹（保留点击 ripple 以外的全部效果）
    ============================================================ */
 (function () {
     'use strict';
@@ -8193,7 +8179,7 @@
     function rr(a, b) { return a + Math.random() * (b - a); }
     function pick() { return COLORS[(Math.random() * COLORS.length) | 0]; }
 
-    var parts = [], bursts = [], rings = [];
+    var parts = [];
     var mx = -9999, my = -9999, mouseOn = false;
     var activeCard = null, magBtn = null;
 
@@ -8202,20 +8188,6 @@
     cv.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(cv);
     var ctx = cv.getContext ? cv.getContext('2d') : null;
-
-    function spawnBurst(x, y, n, power) {
-        if (bursts.length > 200) return;
-        for (var i = 0; i < n; i++) {
-            var ang = Math.random() * 6.283;
-            var sp = rr(0.7, 1) * power;
-            bursts.push({
-                x: x, y: y,
-                vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.35,
-                r: rr(1.2, 3.1), c: pick(), life: 1
-            });
-        }
-        if (rings.length < 16) rings.push({ x: x, y: y, r: 4, vr: rr(1.8, 2.6), c: pick(), life: 1 });
-    }
 
     if (ctx) {
         var W = 0, H = 0, DPR = 1;
@@ -8315,30 +8287,6 @@
                 ctx.fill();
             }
 
-            // 点击爆散
-            for (var b = bursts.length - 1; b >= 0; b--) {
-                var q = bursts[b];
-                q.x += q.vx * dt; q.y += q.vy * dt;
-                q.vy += 0.035 * dt; q.vx *= 0.975;
-                q.life -= 0.023 * dt;
-                if (q.life <= 0) { bursts.splice(b, 1); continue; }
-                ctx.beginPath();
-                ctx.fillStyle = 'rgba(' + q.c.join(',') + ',' + (q.life * 0.72).toFixed(3) + ')';
-                ctx.arc(q.x, q.y, Math.max(0.4, q.r * q.life), 0, 6.283);
-                ctx.fill();
-            }
-            // 扩散光环
-            for (var k = rings.length - 1; k >= 0; k--) {
-                var rg = rings[k];
-                rg.r += rg.vr * dt * 2.4;
-                rg.life -= 0.03 * dt;
-                if (rg.life <= 0) { rings.splice(k, 1); continue; }
-                ctx.beginPath();
-                ctx.strokeStyle = 'rgba(' + rg.c.join(',') + ',' + (rg.life * 0.52).toFixed(3) + ')';
-                ctx.lineWidth = 0.5 + 1.5 * rg.life;
-                ctx.arc(rg.x, rg.y, rg.r, 0, 6.283);
-                ctx.stroke();
-            }
             win.requestAnimationFrame(loop);
         };
         win.requestAnimationFrame(loop);
@@ -8416,10 +8364,6 @@
 
     if (!coarse) {
         win.addEventListener('pointermove', onMove, { passive: true });
-    } else {
-        win.addEventListener('pointerdown', function (e) {
-            mx = e.clientX; my = e.clientY; mouseOn = true;
-        }, { passive: true });
     }
     win.addEventListener('scroll', function () { rectDirty = true; }, { passive: true, capture: true });
     win.addEventListener('resize', function () { rectDirty = true; }, { passive: true });
@@ -8430,37 +8374,12 @@
     });
     doc.documentElement.addEventListener('mouseleave', function () { mouseOn = false; clearCard(activeCard); activeCard = null; });
 
-    /* ---------- 4) 点击：波纹 + 粒子爆散 ---------- */
-    var RIPPLE_SEL = '.btn-primary, .btn-save, .btn-load, .btn-secondary, .mini-btn, .filter-btn, .nav-item, .quick-tile';
-
-    doc.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-
-        spawnBurst(e.clientX, e.clientY, coarse ? 9 : 14, 2.7);
-        mx = e.clientX; my = e.clientY;
-
-        var t = e.target;
-        var host = (t && t.closest) ? t.closest(RIPPLE_SEL) : null;
-        if (host && !host.disabled) {
-            var r = host.getBoundingClientRect();
-            var sp = doc.createElement('span');
-            sp.className = 'v55-ripple' + (host.matches('.btn-primary, .submit-zone .btn-primary, .btn-save, .btn-load') ? '' : ' dark');
-            sp.style.left = (e.clientX - r.left) + 'px';
-            sp.style.top = (e.clientY - r.top) + 'px';
-            var size = Math.max(r.width, r.height) * 2.3;
-            sp.style.setProperty('--v55-rs', (size / 10).toFixed(1));
-            host.appendChild(sp);
-            setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 680);
-        }
-    }, { passive: true });
-
     /* ---------- 5) 视图切换：光幕 + 顶部爆散 ---------- */
     function runFlash() {
         if (!flash) return;
         flash.classList.remove('run');
         void flash.offsetWidth;
         flash.classList.add('run');
-        spawnBurst(win.innerWidth * 0.5, Math.min(150, win.innerHeight * 0.15), 9, 2.2);
     }
     if (typeof win.switchView === 'function') {
         var origSwitch = win.switchView;
