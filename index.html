@@ -5249,6 +5249,60 @@
             .v69-top-grid { grid-template-columns: 1fr; }
         }
 
+
+/* ===== v70：安全与协同（多股东分红 / 操作日志 / 自动锁屏 / 加密备份） ===== */
+.v70-share-panel .v70-share-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(46,38,100,0.1);border-radius:12px;background:rgba(255,255,255,0.7);margin-bottom:8px}
+.v70-share-panel .v70-share-name{font-weight:700;color:#2b2440;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v70-share-panel .v70-share-ratio{font-weight:800;color:#7c3aed;min-width:64px;text-align:right}
+.v70-share-total{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#6c6684}
+.v70-share-total b{font-size:14px}
+.v70-share-total.ok b{color:#0e7490}
+.v70-share-total.bad b{color:#b91c1c}
+.v70-share-summary{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(124,58,237,0.05);border:1px solid rgba(124,58,237,0.14)}
+.v70-share-summary h4{margin:0 0 8px;font-size:13px;color:#2b2440;display:flex;align-items:center;gap:6px}
+.v70-share-sum-row{display:grid;grid-template-columns:1.2fr 56px 1fr 1fr 1fr;gap:6px;align-items:center;font-size:12px;padding:5px 0;border-top:1px dashed rgba(46,38,100,0.1)}
+.v70-share-sum-row:first-of-type{border-top:none}
+.v70-share-sum-row.head{color:#6c6684;font-size:11px;font-weight:700}
+.v70-share-sum-row .nm{font-weight:700;color:#2b2440;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v70-share-sum-row .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.v70-share-sum-row .amt.paid{color:#0e7490}
+.v70-share-sum-row .amt.unpaid{color:#b45309}
+.v70-sh-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid rgba(46,38,100,0.14);background:rgba(255,255,255,0.75);color:#5b5470;margin:4px 4px 0 0;transition:all .15s}
+.v70-sh-chip:hover{filter:brightness(0.96);transform:translateY(-1px)}
+.v70-sh-chip.paid{border-color:rgba(8,145,178,0.4);background:rgba(8,145,178,0.12);color:#0e7490}
+.v70-share-tip{font-size:11px;color:#8a84a0;margin-top:6px}
+
+/* 操作日志 */
+.v70-log-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.v70-log-tools select,.v70-log-tools input{padding:7px 10px;border-radius:9px;border:1px solid rgba(46,38,100,0.16);background:rgba(255,255,255,0.9);font-size:12px;color:#2b2440}
+.v70-log-tools input{flex:1;min-width:150px}
+.v70-log-list{max-height:460px;overflow:auto;border:1px solid rgba(46,38,100,0.1);border-radius:12px;background:rgba(255,255,255,0.6)}
+.v70-log-item{padding:9px 12px;border-bottom:1px solid rgba(46,38,100,0.07);font-size:12px}
+.v70-log-item:last-child{border-bottom:none}
+.v70-log-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v70-log-time{color:#8a84a0;font-size:11px;font-variant-numeric:tabular-nums;min-width:118px}
+.v70-log-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid transparent}
+.v70-log-badge.add{color:#0e7490;background:rgba(8,145,178,0.12);border-color:rgba(8,145,178,0.3)}
+.v70-log-badge.edit{color:#b45309;background:rgba(217,119,6,0.12);border-color:rgba(217,119,6,0.3)}
+.v70-log-badge.delete{color:#b91c1c;background:rgba(185,28,28,0.1);border-color:rgba(185,28,28,0.3)}
+.v70-log-badge.other{color:#5b21b6;background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.25)}
+.v70-log-entity{font-weight:700;color:#2b2440}
+.v70-log-title{color:#4b4560;flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v70-log-item details{margin-top:5px}
+.v70-log-item summary{cursor:pointer;font-size:11px;color:#7c3aed;user-select:none}
+.v70-log-diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.v70-log-diff>div{background:rgba(46,38,100,0.04);border-radius:8px;padding:7px 9px;font:11px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:170px;overflow:auto;color:#4b4560}
+.v70-log-diff .lbl{display:block;font:700 11px/1.6 system-ui,sans-serif;color:#8a84a0;margin-bottom:2px}
+.v70-log-empty{padding:22px;text-align:center;color:#8a84a0;font-size:12px}
+
+/* 自动锁屏 */
+.v70-lock-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.v70-lock-row select{padding:7px 10px;border-radius:9px;border:1px solid rgba(46,38,100,0.16);background:rgba(255,255,255,0.9);font-size:12px;color:#2b2440}
+.v70-lock-hint{font-size:11px;color:#8a84a0;margin-top:6px}
+
+/* 加密备份 */
+.v70-enc-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#0e7490;background:rgba(8,145,178,0.1);border:1px solid rgba(8,145,178,0.28);border-radius:999px;padding:1px 8px;margin-left:6px}
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -6256,7 +6310,20 @@
                     <button class="mini-btn" onclick="saveDataLight()">仅数据备份</button>
                     <button class="mini-btn" onclick="exportToExcel()">导出 CSV</button>
                     <button class="mini-btn" onclick="openReport()">月度报表</button>
+                    <button class="mini-btn" onclick="v70EncryptBackup()">🔐 加密备份</button>
                 </div>
+                <p class="set-desc" style="margin-top:8px">🔐 加密备份：用密码（PBKDF2 + AES-256-GCM）加密整份 JSON，文件泄露也打不开；导入时自动识别并提示输入密码。</p>
+            </div>
+
+            <div class="panel-box v70-share-panel" id="sharePanel">
+                <h3>👥 股东与分红分配 <span class="dv-side-tip" style="margin-left:8px;padding:2px 8px;font-size:10px">总分红按比例拆分</span></h3>
+                <div id="shareList"></div>
+                <div class="v70-share-total" id="shareTotal"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                    <button class="mini-btn ok" onclick="v70OpenShareModal()">＋ 添加股东</button>
+                    <button class="mini-btn" onclick="v70ResetShares()">恢复默认（100%）</button>
+                </div>
+                <p class="set-desc" style="margin-top:8px">总分红比例在「目标与预警 → 股东分红比例」设置，这里把总分红按比例拆分到每位股东。分红页可按股东逐个标记发放/撤销，已发放金额按发放当时快照统计。</p>
             </div>
 
             <div class="panel-box" id="goalPanel">
@@ -6325,6 +6392,18 @@
             <div class="panel-box">
                 <h3>🔒 密码锁</h3>
                 <p class="set-desc" id="pinStatus">未设置密码，打开即进入。</p>
+                <div class="v70-lock-row">
+                    <span style="font-size:12px;color:#4b4560">闲置自动锁屏</span>
+                    <select id="autoLockSel" onchange="v70SetAutoLock(this.value)">
+                        <option value="0">关闭</option>
+                        <option value="1">1 分钟</option>
+                        <option value="5">5 分钟</option>
+                        <option value="10">10 分钟</option>
+                        <option value="15">15 分钟</option>
+                        <option value="30">30 分钟</option>
+                    </select>
+                    <span id="autoLockStatus" class="v70-lock-hint" style="margin-top:0"></span>
+                </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
                     <button class="mini-btn" onclick="setPin()">设置 / 修改密码</button>
                     <button class="mini-btn danger" onclick="removePin()">关闭密码</button>
@@ -6350,6 +6429,24 @@
                 <button class="mini-btn danger" style="margin-left:auto" onclick="clearTrash()">清空回收站</button>
             </h3>
             <div class="trash-list" id="trashList"></div>
+        </div>
+
+        <div class="panel-box" id="opLogPanel">
+            <h3>📜 操作日志 <span class="trash-count" id="opLogCount">共 0 条</span>
+                <button class="mini-btn danger" style="margin-left:auto" onclick="v70ClearOpLog()">清空日志</button>
+            </h3>
+            <p class="set-desc">自动记录新增、修改、删除操作及原值/新值，最多保留最近 400 条（仅存本机）。</p>
+            <div class="v70-log-tools">
+                <select id="opLogFilter" onchange="v70RenderOpLog()">
+                    <option value="all">全部操作</option>
+                    <option value="add">新增</option>
+                    <option value="edit">修改</option>
+                    <option value="delete">删除</option>
+                    <option value="other">其他</option>
+                </select>
+                <input type="text" id="opLogSearch" placeholder="搜索操作内容 / 实体 / 原值…" oninput="v70RenderOpLog()">
+            </div>
+            <div class="v70-log-list" id="opLogList"><div class="v70-log-empty">暂无操作记录</div></div>
         </div>
 
         <div class="panel-box danger-zone" style="margin-top:16px">
@@ -13730,5 +13827,793 @@
     })();
     </script>
 
+
+    <!-- v70 安全与协同：多股东分红 / 操作日志 / 自动锁屏 / 加密备份 -->
+    <script>
+(function () {
+    'use strict';
+    var win = window, doc = document;
+    function $(id) { return doc.getElementById(id); }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+    function money(v) { var n = num(v); return '¥' + (n < 0 ? '-' : '') + Math.abs(n).toFixed(2); }
+    function readLS(k, d) { try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : d; } catch (e) { return d; } }
+    function writeLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function toast(msg, err) { try { if (typeof win.showToast === 'function') win.showToast(msg, !!err); } catch (e) {} }
+    function uid2() { return 'v70_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function nowStr() {
+        var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
+    function tradeListNow() { return readLS('haolingTrades', []); }
+
+    /* ============================================================
+       1. 多股东按比例分红
+       ============================================================ */
+    var SH_KEY = 'haolingShareholders';
+    function getShares() {
+        var a = readLS(SH_KEY, null);
+        if (!Array.isArray(a) || !a.length) return [{ id: 'default', name: '全部股东', ratio: 100 }];
+        return a.map(function (x) {
+            return { id: String(x.id || uid2()), name: String(x.name || '股东'), ratio: Math.max(0, num(x.ratio)) };
+        });
+    }
+    function saveShares(a) { writeLS(SH_KEY, a); }
+    function sharesSum() {
+        return getShares().reduce(function (s, x) { return s + num(x.ratio); }, 0);
+    }
+    function splitShares(total) {
+        var sh = getShares();
+        var sum = sh.reduce(function (s, x) { return s + num(x.ratio); }, 0) || 100;
+        var out = {}, acc = 0;
+        sh.forEach(function (x, i) {
+            var amt = (i === sh.length - 1) ? +(total - acc).toFixed(2) : +(total * num(x.ratio) / sum).toFixed(2);
+            acc += amt;
+            out[String(x.id)] = amt;
+        });
+        return out;
+    }
+    function setPayouts(obj) {
+        try { win.eval('payouts = ' + JSON.stringify(obj)); } catch (e) {}
+        writeLS('haolingPayouts', obj);
+    }
+    function dayShareState(date, total) {
+        var sh = getShares();
+        var pay = readLS('haolingPayouts', {})[date] || null;
+        var split = splitShares(total);
+        var legacyPaid = !!(pay && pay.paid && !pay.shares);
+        return sh.map(function (x) {
+            var sid = String(x.id);
+            var amt = split[sid] || 0;
+            var s = pay && pay.shares ? pay.shares[sid] : null;
+            var paid = s ? !!s.paid : legacyPaid;
+            var snap = (s && s.amount != null) ? num(s.amount) : amt;
+            return { id: sid, name: x.name, ratio: num(x.ratio), amount: amt, paid: paid, paidAmt: paid ? snap : 0 };
+        });
+    }
+    function dayDividend(date) {
+        try {
+            return num(win.eval('(function(){var s=computeDailyStats(); return s["' + date + '"] ? s["' + date + '"].dividend : 0;})()'));
+        } catch (e) { return 0; }
+    }
+    function markSharePaid(date, sid, paid) {
+        var total = dayDividend(date);
+        var states = dayShareState(date, total);
+        var payouts = readLS('haolingPayouts', {});
+        var pay = payouts[date] || { shares: {} };
+        if (pay.paid && !pay.shares) {
+            // 旧版整日发放标记：升级为按股东记录
+            pay.shares = {};
+            states.forEach(function (st) { pay.shares[st.id] = { paid: true, paidAt: pay.paidAt || new Date().toISOString(), amount: st.amount }; });
+        }
+        if (!pay.shares) pay.shares = {};
+        var cur = pay.shares[sid];
+        if (paid) {
+            pay.shares[sid] = { paid: true, paidAt: new Date().toISOString(), amount: (states.filter(function (s) { return s.id === sid; })[0] || {}).amount || 0 };
+        } else if (cur) {
+            cur.paid = false;
+            delete cur.paidAt;
+        }
+        var all = states.length > 0 && states.every(function (st) {
+            return st.id === sid ? paid : !!(pay.shares[st.id] && pay.shares[st.id].paid);
+        });
+        var any = states.some(function (st) {
+            return st.id === sid ? paid : !!(pay.shares[st.id] && pay.shares[st.id].paid);
+        });
+        var paidAmt = 0;
+        states.forEach(function (st) {
+            var p = st.id === sid ? paid : !!(pay.shares[st.id] && pay.shares[st.id].paid);
+            if (p) paidAmt += (st.id === sid ? st.amount : num((pay.shares[st.id] || {}).amount != null ? pay.shares[st.id].amount : st.amount));
+        });
+        if (!any) { delete payouts[date]; }
+        else {
+            pay.paid = all;
+            pay.amount = +paidAmt.toFixed(2);
+            pay.paidAt = all ? new Date().toISOString() : (pay.paidAt || null);
+            payouts[date] = pay;
+        }
+        setPayouts(payouts);
+        try { win.persist(); } catch (e) {}
+        try { win.updateDividendList(); } catch (e) {}
+        logOp('edit', '分红', (paid ? '标记发放' : '撤销发放') + ' · ' + date + ' · ' + sidName(sid), null, { 日期: date, 股东: sidName(sid), 金额: total });
+    }
+    function sidName(sid) {
+        var s = getShares().filter(function (x) { return String(x.id) === String(sid); })[0];
+        return s ? s.name : sid;
+    }
+    win.v70ToggleShare = function (date, sid) {
+        var st = dayShareState(date, dayDividend(date)).filter(function (x) { return String(x.id) === String(sid); })[0];
+        markSharePaid(date, String(sid), !(st && st.paid));
+    };
+    win.togglePayout = function (date) {
+        var total = dayDividend(date);
+        var states = dayShareState(date, total);
+        var allPaid = states.length > 0 && states.every(function (s) { return s.paid; });
+        var payouts = readLS('haolingPayouts', {});
+        if (allPaid) {
+            delete payouts[date];
+            setPayouts(payouts);
+            try { win.persist(); } catch (e) {}
+            try { win.updateDividendList(); } catch (e) {}
+            logOp('edit', '分红', '撤销整日发放 · ' + date, { 日期: date, 金额: total }, null);
+            toast(date + ' 已撤销发放标记', true);
+            return;
+        }
+        var shares = {};
+        states.forEach(function (st) { shares[st.id] = { paid: true, paidAt: new Date().toISOString(), amount: st.amount }; });
+        payouts[date] = { paid: true, paidAt: new Date().toISOString(), amount: total, shares: shares };
+        setPayouts(payouts);
+        try { win.persist(); } catch (e) {}
+        try { win.updateDividendList(); } catch (e) {}
+        logOp('edit', '分红', '标记整日发放 · ' + date, null, { 日期: date, 金额: total, 股东数: states.length });
+        toast(date + ' 已标记为已发放');
+    };
+
+    function decorateDividend() {
+        var list = $('dividendList');
+        if (!list) return;
+        var ds = {};
+        try { ds = win.eval('(function(){try{return computeDailyStats();}catch(e){return {};}})()'); } catch (e) { ds = {}; }
+        var dates = Object.keys(ds || {});
+        var totalDividend = dates.reduce(function (s, d) { return s + num(ds[d].dividend); }, 0);
+        var sh = getShares();
+        var paidTotal = 0, paidByShare = {};
+        var items = list.querySelectorAll('.dv-item');
+        Array.prototype.forEach.call(items, function (item) {
+            var oc = item.getAttribute('onclick') || '';
+            var m = oc.match(/jumpToDate\('([^']+)'\)/);
+            if (!m) return;
+            var date = m[1];
+            var stat = ds[date];
+            if (!stat) return;
+            var states = dayShareState(date, num(stat.dividend));
+            states.forEach(function (st) {
+                paidByShare[st.id] = (paidByShare[st.id] || 0) + st.paidAmt;
+                paidTotal += st.paidAmt;
+            });
+            var allPaid = states.every(function (s) { return s.paid; });
+            var anyPaid = states.some(function (s) { return s.paid; });
+            var btn = item.querySelector('.payout-btn');
+            if (btn) {
+                btn.classList.toggle('paid', allPaid);
+                btn.textContent = allPaid ? '✅ 已发放' : (anyPaid ? '⏳ 部分发放' : '⏳ 标记发放');
+            }
+            var main = item.querySelector('.dv-main');
+            if (main) {
+                var old = main.querySelector('.v70-sh-wrap');
+                if (old) old.remove();
+                var wrap = doc.createElement('div');
+                wrap.className = 'v70-sh-wrap';
+                wrap.innerHTML = states.map(function (st) {
+                    return '<span class="v70-sh-chip' + (st.paid ? ' paid' : '') + '" onclick="event.stopPropagation();v70ToggleShare(\'' + date + '\',\'' + String(st.id).replace(/'/g, "\\'") + '\')" title="点击切换该股东发放状态">' +
+                        (st.paid ? '✅ ' : '⏳ ') + esc(st.name) + ' ' + money(st.amount) + '</span>';
+                }).join('');
+                main.appendChild(wrap);
+            }
+        });
+        // 顶部已发/待发按股东口径重算
+        var unpaidTotal = totalDividend - paidTotal;
+        var elPaid = $('dvPaid'), elUnpaid = $('dvUnpaid');
+        if (elPaid) elPaid.textContent = money(paidTotal);
+        if (elUnpaid) elUnpaid.textContent = money(unpaidTotal);
+
+        // 股东分红台账（插到分红明细列表上方）
+        var panel = list.parentElement;
+        if (panel) {
+            var box = panel.querySelector('.v70-share-summary');
+            if (!box) {
+                box = doc.createElement('div');
+                box.className = 'v70-share-summary';
+                panel.insertBefore(box, list);
+            }
+            var rows = sh.map(function (x) {
+                var due = totalDividend * num(x.ratio) / (sharesSum() || 100);
+                var paid = paidByShare[String(x.id)] || 0;
+                return '<div class="v70-share-sum-row"><span class="nm">👤 ' + esc(x.name) + '</span><span>' + num(x.ratio) + '%</span>' +
+                    '<span class="amt">' + money(due) + '</span><span class="amt paid">' + money(paid) + '</span><span class="amt unpaid">' + money(due - paid) + '</span></div>';
+            }).join('');
+            box.innerHTML = '<h4>👥 股东分红台账 <button class="mini-btn" style="margin-left:auto;padding:2px 9px;font-size:11px" onclick="v70GotoShares()">⚙️ 管理股东</button></h4>' +
+                '<div class="v70-share-sum-row head"><span>股东</span><span>比例</span><span class="amt">应分总额</span><span class="amt">已发放</span><span class="amt">待发放</span></div>' + rows +
+                '<div class="v70-share-tip">按每日分红金额 × 股东比例拆分；点击每日明细里的股东标签可单独标记发放。</div>';
+        }
+    }
+
+    win.v70OpenShareModal = function (id) {
+        var sh = getShares();
+        var cur = id ? sh.filter(function (x) { return String(x.id) === String(id); })[0] : null;
+        win.__v70ShEditId = cur ? String(cur.id) : '';
+        var html = '<div class="pm-form">' +
+            '<div class="pm-form-row"><label>股东名称</label><input type="text" id="v70ShName" maxlength="20" placeholder="如：张先生" value="' + esc(cur ? cur.name : '') + '"></div>' +
+            '<div class="pm-form-row"><label>分红比例（%）</label><input type="number" id="v70ShRatio" min="0" max="100" step="0.01" value="' + (cur ? num(cur.ratio) : '') + '" placeholder="如：50"></div>' +
+            '<div class="pm-form-actions"><button class="mini-btn" onclick="closeModal()">取消</button><button class="mini-btn ok" onclick="v70SaveShare()">保存</button></div></div>';
+        if (typeof win.openModal === 'function') win.openModal(cur ? '✏️ 编辑股东' : '👥 添加股东', html);
+    };
+    win.v70SaveShare = function () {
+        var name = ($('v70ShName') && $('v70ShName').value || '').trim();
+        var ratio = num($('v70ShRatio') && $('v70ShRatio').value);
+        if (!name) return toast('请填写股东名称', true);
+        if (ratio < 0 || ratio > 100) return toast('比例需在 0-100 之间', true);
+        var raw = readLS(SH_KEY, null);
+        var sh = (Array.isArray(raw) && raw.length) ? raw.slice() : [];
+        if (win.__v70ShEditId) {
+            var hit = sh.filter(function (x) { return String(x.id) === String(win.__v70ShEditId); })[0];
+            if (hit) { hit.name = name; hit.ratio = ratio; }
+            else { sh.push({ id: String(win.__v70ShEditId), name: name, ratio: ratio }); }
+            logOp('edit', '股东', '编辑股东 · ' + name, null, { 名称: name, 比例: ratio });
+        } else {
+            sh.push({ id: uid2(), name: name, ratio: ratio });
+            logOp('add', '股东', '添加股东 · ' + name, null, { 名称: name, 比例: ratio });
+        }
+        saveShares(sh);
+        win.__v70ShEditId = '';
+        try { win.closeModal(); } catch (e) {}
+        renderSharePanel();
+        try { win.updateDividendList(); } catch (e) {}
+        toast('股东已保存，当前合计 ' + sharesSum() + '%');
+    };
+    win.v70DelShare = function (id) {
+        var sh = getShares();
+        if (sh.length <= 1) return toast('至少保留一位股东', true);
+        var hit = sh.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!hit) return;
+        if (!win.confirm('删除股东「' + hit.name + '」？其历史发放标记会保留但不再显示。')) return;
+        saveShares(sh.filter(function (x) { return String(x.id) !== String(id); }));
+        logOp('delete', '股东', '删除股东 · ' + hit.name, { 名称: hit.name, 比例: hit.ratio }, null);
+        renderSharePanel();
+        try { win.updateDividendList(); } catch (e) {}
+        toast('已删除股东：' + hit.name);
+    };
+    win.v70ResetShares = function () {
+        if (!win.confirm('恢复为默认单一股东（100%）？')) return;
+        saveShares([{ id: 'default', name: '全部股东', ratio: 100 }]);
+        logOp('edit', '股东', '恢复默认股东（100%）', null, null);
+        renderSharePanel();
+        try { win.updateDividendList(); } catch (e) {}
+        toast('已恢复默认股东');
+    };
+    win.v70GotoShares = function () {
+        try { win.switchView('data'); } catch (e) {}
+        setTimeout(function () {
+            var p = $('sharePanel');
+            if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 140);
+    };
+    function renderSharePanel() {
+        var box = $('shareList');
+        if (!box) return;
+        var sh = getShares();
+        box.innerHTML = sh.map(function (x) {
+            return '<div class="v70-share-row"><span class="v70-share-name">👤 ' + esc(x.name) + '</span>' +
+                '<span class="v70-share-ratio">' + num(x.ratio) + '%</span>' +
+                '<button class="mini-btn" onclick="v70OpenShareModal(\'' + String(x.id).replace(/'/g, "\\'") + '\')">编辑</button>' +
+                '<button class="mini-btn danger" onclick="v70DelShare(\'' + String(x.id).replace(/'/g, "\\'") + '\')">删除</button></div>';
+        }).join('');
+        var tot = $('shareTotal');
+        if (tot) {
+            var s = sharesSum();
+            tot.className = 'v70-share-total ' + (Math.abs(s - 100) < 0.01 ? 'ok' : 'bad');
+            tot.innerHTML = '比例合计 <b>' + s + '%</b>' + (Math.abs(s - 100) < 0.01 ? ' ✓ 正好 100%' : ' ⚠️ 建议调整到 100%（当前按合计值归一化拆分）');
+        }
+    }
+
+    /* ============================================================
+       2. 操作日志
+       ============================================================ */
+    var LOG_KEY = 'haolingOpLog';
+    var ACTION_LABEL = { add: '新增', edit: '修改', delete: '删除', other: '操作' };
+    function readLogs() { var a = readLS(LOG_KEY, []); return Array.isArray(a) ? a : []; }
+    function logOp(action, entity, title, before, after) {
+        try {
+            var list = readLogs();
+            list.unshift({ id: uid2(), ts: Date.now(), action: action, entity: entity, title: title || '', before: before === undefined ? null : before, after: after === undefined ? null : after });
+            if (list.length > 400) list.length = 400;
+            writeLS(LOG_KEY, list);
+            if ($('opLogList')) renderOpLog();
+        } catch (e) {}
+    }
+    function tradeBrief(t) {
+        if (!t) return null;
+        var o = { 日期: t.date || '', 业务: t.businessType === 'phone' ? '数码' : (t.businessType === 'liquor' ? '酒水' : '其他') };
+        if (t.businessType === 'phone') {
+            o.品牌 = t.brand || ''; o.型号 = t.model || ''; o.容量 = t.storage || ''; o.颜色 = t.color || '';
+            o.类型 = t.tradeType === 'self' ? '买卖' : '代卖';
+            o.售价 = num(t.sellPrice); o.进价或货主价 = num(t.tradeType === 'self' ? t.buyPrice : t.ownerPrice);
+            if (t.ownerName) o.货主 = t.ownerName;
+        } else {
+            o.业务名 = t.businessName || ''; o.收入 = num(t.incomeAmount); o.支出 = num(t.expenseAmount);
+            if (t.customerName) o.客户 = t.customerName;
+        }
+        o.利润 = num(t.profit);
+        if (t.remark) o.备注 = t.remark;
+        if (Array.isArray(t.tags) && t.tags.length) o.标签 = t.tags;
+        return o;
+    }
+    function renderOpLog() {
+        var box = $('opLogList');
+        if (!box) return;
+        var action = ($('opLogFilter') && $('opLogFilter').value) || 'all';
+        var kw = (($('opLogSearch') && $('opLogSearch').value) || '').trim().toLowerCase();
+        var list = readLogs().filter(function (x) {
+            if (action !== 'all' && x.action !== action) return false;
+            if (!kw) return true;
+            var txt = (x.title + ' ' + x.entity + ' ' + JSON.stringify(x.before || '') + ' ' + JSON.stringify(x.after || '')).toLowerCase();
+            return txt.indexOf(kw) >= 0;
+        });
+        var cnt = $('opLogCount');
+        if (cnt) cnt.textContent = '共 ' + readLogs().length + ' 条' + (list.length !== readLogs().length ? '，筛选出 ' + list.length + ' 条' : '');
+        if (!list.length) { box.innerHTML = '<div class="v70-log-empty">暂无操作记录</div>'; return; }
+        box.innerHTML = list.slice(0, 200).map(function (x) {
+            var d = new Date(x.ts), p = function (n) { return String(n).padStart(2, '0'); };
+            var ts = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            var hasDetail = x.before != null || x.after != null;
+            var detail = '';
+            if (hasDetail) {
+                detail = '<details><summary>查看原值 / 新值</summary><div class="v70-log-diff">' +
+                    '<div><span class="lbl">原值</span>' + esc(x.before == null ? '（无）' : JSON.stringify(x.before, null, 2)) + '</div>' +
+                    '<div><span class="lbl">新值</span>' + esc(x.after == null ? '（无）' : JSON.stringify(x.after, null, 2)) + '</div></div></details>';
+            }
+            return '<div class="v70-log-item"><div class="v70-log-line">' +
+                '<span class="v70-log-time">' + ts + '</span>' +
+                '<span class="v70-log-badge ' + x.action + '">' + (ACTION_LABEL[x.action] || x.action) + '</span>' +
+                '<span class="v70-log-entity">' + esc(x.entity) + '</span>' +
+                '<span class="v70-log-title" title="' + esc(x.title) + '">' + esc(x.title) + '</span>' +
+                '</div>' + detail + '</div>';
+        }).join('');
+    }
+    win.v70RenderOpLog = renderOpLog;
+    win.v70ClearOpLog = function () {
+        if (!win.confirm('清空全部操作日志？此操作不可恢复。')) return;
+        writeLS(LOG_KEY, []);
+        renderOpLog();
+        toast('操作日志已清空');
+    };
+    function wrapGlobal(name, fn) {
+        var orig = win[name];
+        if (typeof orig !== 'function') return false;
+        win[name] = function () {
+            return fn.call(this, orig, Array.prototype.slice.call(arguments));
+        };
+        return true;
+    }
+
+    /* ============================================================
+       3. 自动锁屏
+       ============================================================ */
+    var LOCK_KEY = 'haolingAutoLockMin';
+    function getAutoLock() { var v = parseInt(localStorage.getItem(LOCK_KEY) || '0', 10); return (isFinite(v) && v > 0) ? v : 0; }
+    function isPinSet() {
+        try { return !!(win.eval('(typeof settings !== "undefined" && settings && settings.pin) || ""')); } catch (e) { return false; }
+    }
+    function syncLockUI() {
+        var sel = $('autoLockSel');
+        if (sel) sel.value = String(getAutoLock());
+        var st = $('autoLockStatus');
+        if (st) {
+            if (!getAutoLock()) st.textContent = '已关闭（不自动锁屏）';
+            else if (!isPinSet()) st.textContent = '已设 ' + getAutoLock() + ' 分钟，但尚未设置密码，暂不会锁定';
+            else st.textContent = '闲置 ' + getAutoLock() + ' 分钟后自动锁定';
+        }
+    }
+    win.v70SetAutoLock = function (v) {
+        var min = parseInt(v, 10) || 0;
+        try { localStorage.setItem(LOCK_KEY, String(min)); } catch (e) {}
+        lastActive = Date.now();
+        syncLockUI();
+        if (min && !isPinSet()) toast('请先设置密码锁，闲置后才会自动锁定', true);
+        else toast(min ? '已开启：闲置 ' + min + ' 分钟自动锁屏' : '已关闭自动锁屏');
+    };
+    var lastActive = Date.now();
+    function resetIdle() { lastActive = Date.now(); }
+    ['mousemove', 'mousedown', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
+        doc.addEventListener(ev, resetIdle, true);
+    });
+    setInterval(function () {
+        var min = getAutoLock();
+        if (!min) return;
+        var lockEl = $('lockScreen');
+        if (lockEl && lockEl.classList.contains('show')) { lastActive = Date.now(); return; }
+        if (Date.now() - lastActive >= min * 60000) {
+            lastActive = Date.now();
+            if (isPinSet()) {
+                try { win.showLock(); } catch (e) {}
+                logOp('other', '安全', '闲置 ' + min + ' 分钟自动锁屏', null, null);
+            }
+        }
+    }, 5000);
+
+    /* ============================================================
+       4. 备份加密（PBKDF2-SHA256 + AES-GCM-256）
+       ============================================================ */
+    function b64(buf) {
+        var bytes = new Uint8Array(buf), s = '';
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s);
+    }
+    function unb64(str) {
+        var bin = atob(str), out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+    }
+    function deriveKey(pwd, salt, iter) {
+        var enc = new TextEncoder();
+        return crypto.subtle.importKey('raw', enc.encode(pwd), { name: 'PBKDF2' }, false, ['deriveKey']).then(function (base) {
+            return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        });
+    }
+    function encryptBackupText(text, pwd) {
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        var iter = 150000;
+        return deriveKey(pwd, salt, iter).then(function (key) {
+            return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(text));
+        }).then(function (ct) {
+            return JSON.stringify({
+                __enc: 'haoling-aes-gcm', v: 1, kdf: 'PBKDF2-SHA256', iter: iter,
+                salt: b64(salt), iv: b64(iv), data: b64(ct), createdAt: new Date().toISOString()
+            });
+        });
+    }
+    function decryptBackupText(text, pwd) {
+        var env = JSON.parse(text);
+        if (!env || env.__enc !== 'haoling-aes-gcm') return Promise.resolve(text);
+        var iter = Number(env.iter) || 150000;
+        return deriveKey(pwd, unb64(env.salt), iter).then(function (key) {
+            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(env.iv) }, key, unb64(env.data));
+        }).then(function (pt) { return new TextDecoder().decode(pt); });
+    }
+    win.v70EncryptText = encryptBackupText;
+    win.v70DecryptText = decryptBackupText;
+    win.v70EncryptBackup = function () {
+        if (!win.crypto || !crypto.subtle) { toast('当前环境不支持加密（需 https 或 localhost 打开）', true); return; }
+        var p1 = win.prompt('设置备份密码（至少 4 位，导入时需要输入，忘记无法恢复）：');
+        if (p1 === null) return;
+        if (String(p1).length < 4) { toast('密码至少 4 位', true); return; }
+        var p2 = win.prompt('请再次输入密码确认：');
+        if (p2 === null) return;
+        if (p1 !== p2) { toast('两次输入的密码不一致', true); return; }
+        toast('正在生成加密备份…');
+        Promise.resolve(win.buildBackupJson()).then(function (json) {
+            return encryptBackupText(json, p1);
+        }).then(function (enc) {
+            var blob = new Blob([enc], { type: 'application/json' });
+            var a = doc.createElement('a');
+            var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+            var fname = '好灵通讯加密备份_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.json';
+            a.href = URL.createObjectURL(blob);
+            a.download = fname;
+            doc.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            try { if (typeof win.markBackup === 'function') win.markBackup(); } catch (e) {}
+            logOp('other', '数据', '导出加密备份', null, { 文件: fname, 大小: blob.size + ' B' });
+            toast('加密备份已导出，请牢记密码');
+        }).catch(function (e) {
+            console.error('v70 encrypt backup', e);
+            toast('加密备份失败：' + ((e && e.message) || e), true);
+        });
+    };
+    // 导入加密备份：拦截文件选择，自动识别并解密后交给原导入流程
+    (function hookEncryptedImport() {
+        var origLoad = win.loadDataFromFile;
+        if (typeof origLoad === 'function') {
+            win.loadDataFromFile = async function () {
+                try {
+                    if ('showOpenFilePicker' in win) {
+                        var picker = win.showOpenFilePicker;
+                        var res;
+                        try {
+                            res = await picker.call(win, { types: [{ description: 'JSON 文件', accept: { 'application/json': ['.json'] } }] });
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') { toast('已取消选择文件', true); return; }
+                            throw err;
+                        }
+                        var handle = res[0];
+                        var file = await handle.getFile();
+                        var text = await file.text();
+                        var env = null;
+                        try { env = JSON.parse(text); } catch (e) {}
+                        var useHandle = handle;
+                        if (env && env.__enc === 'haoling-aes-gcm') {
+                            var pwd = win.prompt('该备份已加密，请输入备份密码：');
+                            if (pwd === null) { toast('已取消导入', true); return; }
+                            var plain;
+                            try { plain = await decryptBackupText(text, pwd); } catch (e) { toast('密码错误或文件已损坏，无法解密', true); return; }
+                            var decFile = new File([plain], 'decrypted-backup.json', { type: 'application/json' });
+                            useHandle = { getFile: function () { return Promise.resolve(decFile); } };
+                            logOp('other', '数据', '解密导入加密备份', null, { 文件: file.name || '' });
+                            setTimeout(function () { try { win.eval('fileHandle = null'); } catch (e) {} }, 1800);
+                        }
+                        var origPicker = win.showOpenFilePicker;
+                        win.showOpenFilePicker = function () { return Promise.resolve([useHandle]); };
+                        try { return await origLoad.call(win); }
+                        finally { win.showOpenFilePicker = origPicker; }
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') { toast('已取消选择文件', true); return; }
+                    console.error('v70 loadDataFromFile', err);
+                }
+                return origLoad.call(win);
+            };
+        }
+        var origHFI = win.handleFileImport;
+        if (typeof origHFI === 'function') {
+            win.handleFileImport = function (event) {
+                var file = event && event.target && event.target.files && event.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function () {
+                    var text = String(reader.result || '');
+                    var env = null;
+                    try { env = JSON.parse(text); } catch (e) {}
+                    if (env && env.__enc === 'haoling-aes-gcm') {
+                        var pwd = win.prompt('该备份已加密，请输入备份密码：');
+                        if (pwd === null) { toast('已取消导入', true); return; }
+                        decryptBackupText(text, pwd).then(function (plain) {
+                            logOp('other', '数据', '解密导入加密备份', null, { 文件: file.name || '' });
+                            var f2 = new File([plain], 'decrypted-backup.json', { type: 'application/json' });
+                            origHFI.call(win, { target: { files: [f2], value: '' } });
+                        }).catch(function () { toast('密码错误或文件已损坏，无法解密', true); });
+                    } else {
+                        origHFI.call(win, event);
+                    }
+                };
+                reader.readAsText(file);
+            };
+        }
+    })();
+
+    /* ============================================================
+       5. 操作日志埋点
+       ============================================================ */
+    function hookOpLog() {
+        /* 交易表单新增/编辑（捕获阶段记原值，冒泡+延时取新值） */
+        doc.addEventListener('submit', function (e) {
+            if (!e.target || e.target.id !== 'tradeForm') return;
+            var arr = tradeListNow();
+            win.__v70FormEditId = '';
+            win.__v70FormBefore = null;
+            win.__v70FormIds = arr.map(function (x) { return String(x.id); });
+            try {
+                var eid = win.eval('(typeof editingId !== "undefined" && editingId) ? String(editingId) : ""');
+                if (eid) {
+                    win.__v70FormEditId = eid;
+                    win.__v70FormBefore = arr.filter(function (x) { return String(x.id) === eid; })[0] || null;
+                }
+            } catch (err) {}
+        }, true);
+        doc.addEventListener('submit', function (e) {
+            if (!e.target || e.target.id !== 'tradeForm') return;
+            setTimeout(function () {
+                var arr = tradeListNow();
+                var eid = win.__v70FormEditId || '';
+                var before = win.__v70FormBefore;
+                var oldIds = win.__v70FormIds || [];
+                win.__v70FormEditId = ''; win.__v70FormBefore = null; win.__v70FormIds = null;
+                if (eid) {
+                    var after = arr.filter(function (x) { return String(x.id) === eid; })[0] || null;
+                    if (after) logOp('edit', '交易', '编辑交易 · ' + (after.date || ''), tradeBrief(before), tradeBrief(after));
+                } else {
+                    var added = arr.filter(function (x) { return oldIds.indexOf(String(x.id)) < 0; });
+                    if (added.length) logOp('add', '交易', '新增交易 · ' + (added[0].date || ''), null, tradeBrief(added[0]));
+                }
+            }, 0);
+        }, false);
+
+        /* 删除交易 */
+        wrapGlobal('deleteTrade', function (orig, args) {
+            var id = String(args[0]);
+            var before = tradeListNow().filter(function (x) { return String(x.id) === id; })[0] || null;
+            var r = orig.apply(this, args);
+            var still = tradeListNow().some(function (x) { return String(x.id) === id; });
+            if (before && !still) logOp('delete', '交易', '删除交易 · ' + (before.date || ''), tradeBrief(before), null);
+            return r;
+        });
+
+        /* 其他入口新增交易：支出单 / 销售 / 进货 */
+        ['makeExpenseTrade', 'performSale', 'performPurchase'].forEach(function (fn) {
+            wrapGlobal(fn, function (orig, args) {
+                var beforeIds = tradeListNow().map(function (x) { return String(x.id); });
+                var r = orig.apply(this, args);
+                var done = false;
+                function check() {
+                    if (done) return;
+                    var arr = tradeListNow();
+                    var added = arr.filter(function (x) { return beforeIds.indexOf(String(x.id)) < 0; });
+                    if (added.length) {
+                        done = true;
+                        logOp('add', '交易', (fn === 'makeExpenseTrade' ? '记一笔支出' : (fn === 'performSale' ? '销售出库' : '采购入库')) + ' · ' + (added[0].date || ''), null, tradeBrief(added[0]));
+                    }
+                }
+                check();
+                if (r && typeof r.then === 'function') r.then(check, function () {});
+                else setTimeout(check, 0);
+                return r;
+            });
+        });
+
+        /* 客户 */
+        wrapGlobal('addCustomer', function (orig, args) {
+            var before = readLS('haolingCustomers', []);
+            var r = orig.apply(this, args);
+            var after = readLS('haolingCustomers', []);
+            if (after.length > before.length) {
+                var c = after[0];
+                logOp('add', '客户', '添加客户 · ' + (c && c.name || ''), null, c ? { 名称: c.name, 类型: c.type, 电话: c.phone } : null);
+            }
+            return r;
+        });
+        wrapGlobal('deleteCustomer', function (orig, args) {
+            var id = String(args[0]);
+            var before = readLS('haolingCustomers', []).filter(function (x) { return String(x.id) === id; })[0] || null;
+            var r = orig.apply(this, args);
+            var still = readLS('haolingCustomers', []).some(function (x) { return String(x.id) === id; });
+            if (before && !still) logOp('delete', '客户', '删除客户 · ' + (before.name || ''), { 名称: before.name, 类型: before.type, 电话: before.phone }, null);
+            return r;
+        });
+
+        /* 商品档案 */
+        function prodBrief(p) {
+            if (!p) return null;
+            return { 名称: p.name || '', 类型: p.type || '', 业务: p.biz || '', 分类: p.category || '', 规格: p.spec || '', 参考售价: num(p.refPrice), 预警值: num(p.warn) };
+        }
+        wrapGlobal('pmSaveProduct', function (orig, args) {
+            var beforeList = readLS('haolingProducts', []);
+            var id = args[0] != null ? String(args[0]) : '';
+            var before = id ? (beforeList.filter(function (x) { return String(x.id) === id; })[0] || null) : null;
+            var r = orig.apply(this, args);
+            var afterList = readLS('haolingProducts', []);
+            var after = id ? (afterList.filter(function (x) { return String(x.id) === id; })[0] || null) : null;
+            if (!after && afterList.length > beforeList.length) after = afterList[afterList.length - 1] || afterList[0];
+            if (after) {
+                if (before) logOp('edit', '商品', '编辑商品 · ' + (after.name || ''), prodBrief(before), prodBrief(after));
+                else logOp('add', '商品', '新增商品 · ' + (after.name || ''), null, prodBrief(after));
+            }
+            return r;
+        });
+        wrapGlobal('pmDeleteProduct', function (orig, args) {
+            var id = String(args[0]);
+            var before = readLS('haolingProducts', []).filter(function (x) { return String(x.id) === id; })[0] || null;
+            var r = orig.apply(this, args);
+            var still = readLS('haolingProducts', []).some(function (x) { return String(x.id) === id; });
+            if (before && !still) logOp('delete', '商品', '删除商品 · ' + (before.name || ''), prodBrief(before), null);
+            return r;
+        });
+
+        /* 设置 / 密码 */
+        wrapGlobal('saveGoalSettings', function (orig, args) {
+            var b = readLS('haolingSettings', {});
+            var r = orig.apply(this, args);
+            var a = readLS('haolingSettings', {});
+            logOp('edit', '设置', '修改目标 / 预警 / 分红比例', { 本月目标: num(b.target), 低利润预警: num(b.lowProfit), 分红比例: Math.round(num(b.dividendRate) * 100) + '%' },
+                { 本月目标: num(a.target), 低利润预警: num(a.lowProfit), 分红比例: Math.round(num(a.dividendRate) * 100) + '%' });
+            return r;
+        });
+        wrapGlobal('setPin', function (orig, args) {
+            var had = isPinSet();
+            var r = orig.apply(this, args);
+            if (isPinSet() !== had || isPinSet()) { /* 密码可能修改 */ }
+            if (isPinSet()) logOp('other', '安全', had ? '修改密码锁' : '开启密码锁', { 密码锁: had }, { 密码锁: true });
+            syncLockUI();
+            return r;
+        });
+        wrapGlobal('removePin', function (orig, args) {
+            var had = isPinSet();
+            var r = orig.apply(this, args);
+            if (had && !isPinSet()) logOp('other', '安全', '关闭密码锁', { 密码锁: true }, { 密码锁: false });
+            syncLockUI();
+            return r;
+        });
+
+        /* 清空全部数据 */
+        wrapGlobal('wipeAllData', function (orig, args) {
+            var before = {
+                交易: tradeListNow().length,
+                客户: readLS('haolingCustomers', []).length,
+                库存: readLS('haolingInventory', []).length,
+                商品: readLS('haolingProducts', []).length
+            };
+            var r = orig.apply(this, args);
+            writeLS(SH_KEY, [{ id: 'default', name: '全部股东', ratio: 100 }]);
+            writeLS(LOG_KEY, []);
+            logOp('delete', '数据', '清空全部数据', before, null);
+            renderSharePanel();
+            syncLockUI();
+            return r;
+        });
+    }
+
+    /* ============================================================
+       6. 备份 / 导入 / 清空 钩子与设置页刷新
+       ============================================================ */
+    function hookDataSync() {
+        if (typeof win.buildBackupJson === 'function') {
+            var _bb = win.buildBackupJson;
+            win.buildBackupJson = function () {
+                return Promise.resolve(_bb.apply(this, arguments)).then(function (str) {
+                    try {
+                        var o = JSON.parse(str);
+                        o.shareholders = getShares();
+                        o.autoLockMin = getAutoLock();
+                        return JSON.stringify(o, null, 2);
+                    } catch (e) { return str; }
+                });
+            };
+        }
+        if (typeof win.applyImportedExtras === 'function') {
+            var _ai = win.applyImportedExtras;
+            win.applyImportedExtras = function (data) {
+                try {
+                    if (data && Array.isArray(data.shareholders) && data.shareholders.length) saveShares(data.shareholders);
+                    if (data && data.autoLockMin != null) {
+                        var m = parseInt(data.autoLockMin, 10) || 0;
+                        try { localStorage.setItem(LOCK_KEY, String(m)); } catch (e) {}
+                    }
+                } catch (e) {}
+                var r = _ai.apply(this, arguments);
+                try {
+                    renderSharePanel(); syncLockUI();
+                    if (data && Array.isArray(data.trades)) {
+                        logOp('other', '数据', '导入备份', null, { 交易: data.trades.length, 客户: Array.isArray(data.customers) ? data.customers.length : 0, 加密: false });
+                    }
+                } catch (e) {}
+                return r;
+            };
+        }
+        if (typeof win.updateDividendList === 'function') {
+            var _udl = win.updateDividendList;
+            win.updateDividendList = function () {
+                var r = _udl.apply(this, arguments);
+                try { decorateDividend(); } catch (e) { console.error('v70 decorateDividend', e); }
+                return r;
+            };
+        }
+        if (typeof win.renderSettings === 'function') {
+            var _rs = win.renderSettings;
+            win.renderSettings = function () {
+                var r = _rs.apply(this, arguments);
+                try { renderSharePanel(); syncLockUI(); } catch (e) {}
+                return r;
+            };
+        }
+    }
+
+    function bootV70() {
+        try { hookDataSync(); } catch (e) { console.error('v70 hookDataSync', e); }
+        try { hookOpLog(); } catch (e) { console.error('v70 hookOpLog', e); }
+        try { renderSharePanel(); } catch (e) {}
+        try { syncLockUI(); } catch (e) {}
+        try { renderOpLog(); } catch (e) {}
+        try { if (win.updateDividendList) win.updateDividendList(); } catch (e) {}
+    }
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bootV70);
+    else bootV70();
+})();
+
+    </script>
 </body>
 </html>
