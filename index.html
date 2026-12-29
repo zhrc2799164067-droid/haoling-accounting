@@ -5061,6 +5061,87 @@
     .debt-aging-wrap, .v67-cmp-row:not(.head) { background: #fff !important; box-shadow: none !important; }
 }
 
+
+        /* ============================================================
+           v68 单据与库存闭环：退货 / 单据中心 / 库存盘点
+           ============================================================ */
+        .v68-doc-tag {
+            display: inline-flex; align-items: center; gap: 3px; margin-left: 5px; padding: 1px 6px;
+            border-radius: 6px; font-size: 10px; font-weight: 600; letter-spacing: .2px;
+            background: rgba(var(--ac-rgb), 0.1); color: #5b21b6; border: 1px solid rgba(var(--ac-rgb), 0.22);
+            cursor: pointer; white-space: nowrap; vertical-align: middle; font-variant-numeric: tabular-nums;
+        }
+        .v68-doc-tag:hover { background: rgba(var(--ac-rgb), 0.18); }
+        .v68-doc-tag.ret { background: rgba(220, 38, 38, 0.1); color: #b91c1c; border-color: rgba(220, 38, 38, 0.25); }
+        .v68-row-btn { padding: 2px 7px !important; font-size: 10.5px !important; }
+        #tradeTable .v68-doc-tag { display: flex; width: fit-content; margin: 3px 0 0; }
+        #tradeTable td:last-child { white-space: normal !important; min-width: 140px; }
+        #tradeTable td:last-child .mini-btn { margin: 1px 1px; padding: 2px 6px !important; font-size: 10.5px !important; }
+
+        .v68-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .v68-table th {
+            text-align: left; padding: 9px 10px; color: #6d6785; font-weight: 600; font-size: 11.5px;
+            border-bottom: 1px dashed rgba(46, 38, 100, 0.16); white-space: nowrap;
+        }
+        .v68-table td { padding: 9px 10px; border-bottom: 1px solid rgba(46, 38, 100, 0.07); color: #2a2640; vertical-align: middle; }
+        .v68-table tr:last-child td { border-bottom: none; }
+        .v68-table tbody tr:hover td { background: rgba(var(--ac-rgb), 0.04); }
+        .v68-kind {
+            display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+        }
+        .v68-kind.sale { background: rgba(8, 145, 178, 0.12); color: #0e7490; }
+        .v68-kind.purchase { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+        .v68-kind.expense { background: rgba(217, 119, 6, 0.13); color: #b45309; }
+        .v68-kind.ret { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+        .v68-docno { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #3b3556; white-space: nowrap; }
+        .v68-empty { text-align: center; color: #8a84a0; font-size: 12px; line-height: 2; padding: 26px 10px; }
+
+        .v68-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .v68-toolbar select, .v68-toolbar input {
+            height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(46, 38, 100, 0.18);
+            background: rgba(255, 255, 255, 0.9); font-family: inherit; font-size: 12px; color: #1e1b2e; outline: none;
+        }
+        .v68-toolbar .sp { flex: 1 1 auto; }
+
+        .v68-return-info {
+            padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; font-size: 12px; color: #3b3556; line-height: 1.8;
+            background: linear-gradient(135deg, rgba(var(--ac-rgb), 0.07), rgba(8, 145, 178, 0.05));
+            border: 1px solid rgba(var(--ac-rgb), 0.18);
+        }
+        .v68-return-info b { color: #1e1b2e; }
+
+        .v68-sc-table td { padding: 7px 8px; }
+        .v68-sc-input, .v68-sc-remark {
+            height: 32px; padding: 0 8px; border-radius: 9px; border: 1px solid rgba(46, 38, 100, 0.18);
+            background: rgba(255, 255, 255, 0.92); font-family: inherit; font-size: 12px; color: #1e1b2e; outline: none;
+            box-sizing: border-box;
+        }
+        .v68-sc-input { width: 82px; text-align: center; font-weight: 700; }
+        .v68-sc-input:focus, .v68-sc-remark:focus { border-color: rgba(var(--ac-rgb), 0.55); box-shadow: 0 0 0 3px rgba(var(--ac-rgb), 0.12); }
+        .v68-sc-input.diff-gain { border-color: rgba(8, 145, 178, 0.55); background: rgba(8, 145, 178, 0.08); }
+        .v68-sc-input.diff-loss { border-color: rgba(220, 38, 38, 0.5); background: rgba(220, 38, 38, 0.07); }
+        .v68-sc-wrap { max-height: 360px; overflow: auto; border: 1px solid rgba(46, 38, 100, 0.1); border-radius: 12px; padding: 2px 8px; }
+        .v68-hist { margin-top: 12px; }
+        .v68-hist-title { font-size: 12px; font-weight: 700; color: #1e1b2e; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .v68-hist-item {
+            display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; font-size: 11.5px; color: #5b5573;
+            background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(46, 38, 100, 0.08); margin-bottom: 5px;
+        }
+        .v68-hist-item b { color: #1e1b2e; }
+        .v68-hist-item .gain { color: #0e7490; font-weight: 700; }
+        .v68-hist-item .loss { color: #b91c1c; font-weight: 700; }
+        .v68-hist-item .sp { flex: 1 1 auto; }
+        .v68-summary-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+        .v68-sum-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; font-size: 11.5px;
+            background: rgba(var(--ac-rgb), 0.08); color: #3b3556; border: 1px solid rgba(var(--ac-rgb), 0.18);
+        }
+        .v68-sum-chip b { color: #1e1b2e; }
+        .v68-sum-chip.gain b { color: #0e7490; }
+        .v68-sum-chip.loss b { color: #b91c1c; }
+        .v68-sc-actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .v68-sc-actions .sp { flex: 1 1 auto; }
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -5885,6 +5966,8 @@
                         <button class="mini-btn ok" onclick="pmOpenBill('purchase')">📥 进货入库开单</button>
                         <button class="mini-btn ok" onclick="pmOpenBill('sale')">🧾 销售开单</button>
                         <button class="mini-btn" onclick="pmOpenBill('expense')">💸 记支出</button>
+                        <button class="mini-btn" onclick="openStockCheck()">📋 库存盘点</button>
+                        <button class="mini-btn" onclick="openDocCenter()">🧾 单据中心</button>
                         <button class="mini-btn" onclick="switchView('products')">🏷️ 商品档案与库存预警</button>
                     </div>
                     <div class="form-mini">
@@ -5944,6 +6027,7 @@
                         <button class="mini-btn" onclick="pmOpenBill('sale')">🧾 销售开单</button>
                         <button class="mini-btn" onclick="pmOpenBill('expense')">💸 记支出</button>
                         <button class="mini-btn" onclick="pmExportInventory()">⬇ 导出库存</button>
+                        <button class="mini-btn" onclick="openDocCenter()">🧾 单据中心</button>
                     </div>
                     <div class="pm-cats" id="pmCats"></div>
                     <div id="pmTableWrap"></div>
@@ -10667,28 +10751,42 @@
            开单：进货入库 / 销售开单 / 新增支出
            ============================================================ */
         function makeExpenseTrade(name, amount, date, biz, party, remark) {
-            return {
+            var docNo = (win.genDocNo ? win.genDocNo('ZC', date) : '');
+            var _t = {
                 id: uid(), date: date, businessType: biz || 'other', businessName: name, businessDesc: '费用支出',
                 incomeAmount: 0, expenseAmount: r2(amount), shippingCost: 0, otherCost: 0,
-                customerName: party || '', remark: remark || '', profit: -r2(amount)
+                customerName: party || '', remark: remark || '', profit: -r2(amount), docNo: docNo
             };
+            if (win.pushDoc) win.pushDoc({
+                no: docNo, kind: 'expense', date: date, party: party || '',
+                items: [{ name: name, qty: 1, price: r2(amount), unit: '项' }],
+                total: r2(amount), cost: r2(amount), remark: remark || ''
+            });
+            return _t;
         }
 
         function performPurchase(p, qty, unitCost, extra, date, party, remark) {
+            var docNo = (win.genDocNo ? win.genDocNo('JH', date) : '');
             for (var i = 0; i < qty; i++) {
                 inventory.unshift({
                     id: uid(), skuId: p.id, brand: p.brand || '', model: p.name, storage: p.spec || '', color: p.color || '',
                     cost: r2(unitCost), date: date, status: 'in', source: 'purchase', unit: p.unit || '件',
-                    supplier: party || '', remark: remark || ''
+                    supplier: party || '', remark: remark || '', docNo: docNo
                 });
             }
             if (extra > 0) {
                 trades.unshift(makeExpenseTrade('进货额外开支', extra, date, 'other', party, (p.name || '') + (remark ? ' · ' + remark : '')));
             }
+            if (win.pushDoc) win.pushDoc({
+                no: docNo, kind: 'purchase', date: date, party: party || '',
+                items: [{ name: prodLabel(p), qty: qty, price: r2(unitCost), unit: p.unit || '件' }],
+                total: r2(qty * unitCost), cost: r2(qty * unitCost), extra: r2(extra || 0), remark: remark || ''
+            });
         }
 
         function performSale(p, qty, price, costUnitOverride, extra, date, party, remark) {
             var st = stockOf(p.id);
+            var docNo = (win.genDocNo ? win.genDocNo('XS', date) : '');
             var totalCost, costUnit, service = p.type === 'service';
             if (service) {
                 costUnit = r2(costUnitOverride || 0);
@@ -10716,7 +10814,7 @@
                     brand: p.brand || '', model: p.name, storage: p.spec || '', color: p.color || '',
                     buyPrice: totalCost, sellPrice: revenue, ownerPrice: 0, ownerCost: 0, ownerName: '',
                     shippingCost: extra, otherCost: 0, remark: remark || '', profit: profit,
-                    skuId: p.id, saleQty: qty
+                    skuId: p.id, saleQty: qty, docNo: docNo
                 };
             } else {
                 trade = {
@@ -10724,10 +10822,15 @@
                     businessName: p.name, businessDesc: (p.category || (service ? '服务' : '商品销售')),
                     incomeAmount: revenue, expenseAmount: totalCost, shippingCost: extra, otherCost: 0,
                     customerName: party || '', remark: remark || '', profit: profit,
-                    skuId: p.id, saleQty: qty
+                    skuId: p.id, saleQty: qty, docNo: docNo
                 };
             }
             trades.unshift(trade);
+            if (win.pushDoc) win.pushDoc({
+                no: docNo, kind: 'sale', date: date, party: party || '',
+                items: [{ name: prodLabel(p), qty: qty, price: r2(price), cost: r2(costUnit), unit: p.unit || '件' }],
+                total: revenue, cost: totalCost, extra: r2(extra || 0), profit: profit, remark: remark || ''
+            });
             return { trade: trade, profit: profit, after: service ? null : stockOf(p.id).qty, costUnit: costUnit };
         }
 
@@ -11398,6 +11501,11 @@
         win.pmLoadDemo = pmLoadDemo;
         win.pmExitDemo = pmExitDemo;
         win.hideSyncBanner = hideSyncBanner;
+        win.v64Products = function () { return products; };
+        win.v64StockOf = stockOf;
+        win.v64ProdLabel = prodLabel;
+        win.v64BizText = bizText;
+        win.v64BizIcon = bizIcon;
 
         if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', initV64);
         else initV64();
@@ -12190,5 +12298,813 @@
 })();
 
 </script>
+    <script>
+    /* ============================================================
+       v68：单据与库存闭环
+           · 销售退货（部分/整单）：库存回补 + 负数流水 + 原单已退追踪
+           · 单据编号 / 单据中心 / 小票打印（A5） / 小票存图 PNG
+           · 库存盘点：实盘录入、盘盈盘亏自动调整、盘点历史
+       ============================================================ */
+    (function () {
+        'use strict';
+        var doc = document, win = window;
+
+        function $(id) { return doc.getElementById(id); }
+        function esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+        function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+        function r2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+        function pad(n, l) { var s = String(n); while (s.length < l) s = '0' + s; return s; }
+        function todayStr() {
+            var d = new Date();
+            return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+        }
+        function readJSON(key, def) {
+            try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : def; } catch (e) { return def; }
+        }
+        function uid68() { return 'v68' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+        function toast(msg, err) { try { showToast(msg, err); } catch (e) {} }
+        function baseProducts() {
+            try { if (win.v64Products) return win.v64Products() || []; } catch (e) {}
+            return readJSON('haolingProducts', []) || [];
+        }
+        function baseStockOf(skuId) {
+            try { if (win.v64StockOf) return win.v64StockOf(skuId); } catch (e) {}
+            var qty = 0, cost = 0, units = [];
+            (inventory || []).forEach(function (it) {
+                if (String(it.skuId) === String(skuId) && it.status !== 'sold') { qty++; cost += num(it.cost); units.push(it); }
+            });
+            return { qty: qty, cost: cost, avg: qty ? cost / qty : 0, units: units };
+        }
+        function baseProdLabel(p) {
+            try { if (win.v64ProdLabel) return win.v64ProdLabel(p); } catch (e) {}
+            return [p.brand, p.name, p.spec, p.color].filter(Boolean).join(' ');
+        }
+        function baseBizText(b) { return b === 'liquor' ? '酒水' : (b === 'other' ? '其他' : '数码'); }
+        function baseBizIcon(b) { return b === 'liquor' ? '🍷 ' : (b === 'other' ? '📦 ' : '📱 '); }
+
+        /* ---------- 单据 & 盘点数据 ---------- */
+        var docs = readJSON('haolingDocs', []);
+        if (!Array.isArray(docs)) docs = [];
+        var docSeq = readJSON('haolingDocSeq', {});
+        if (!docSeq || typeof docSeq !== 'object') docSeq = {};
+        var stockChecks = readJSON('haolingStockChecks', []);
+        if (!Array.isArray(stockChecks)) stockChecks = [];
+
+        function saveExtras() {
+            try {
+                localStorage.setItem('haolingDocs', JSON.stringify(docs));
+                localStorage.setItem('haolingDocSeq', JSON.stringify(docSeq));
+                localStorage.setItem('haolingStockChecks', JSON.stringify(stockChecks));
+            } catch (e) {}
+        }
+
+        var DOC_META = {
+            sale: { label: '销售单', cls: 'sale', prefix: 'XS' },
+            purchase: { label: '进货单', cls: 'purchase', prefix: 'JH' },
+            expense: { label: '支出单', cls: 'expense', prefix: 'ZC' },
+            ret: { label: '退货单', cls: 'ret', prefix: 'TH' }
+        };
+
+        function genDocNo(prefix, date) {
+            var d = String(date || '').replace(/[^0-9]/g, '');
+            if (d.length < 8) d = todayStr().replace(/-/g, '');
+            d = d.slice(0, 8);
+            var seq = Number(docSeq[d] || 0) + 1;
+            docSeq[d] = seq;
+            saveExtras();
+            return prefix + d + '-' + pad(seq, 3);
+        }
+        function pushDoc(d) {
+            if (!d || !d.no) return;
+            d.createdAt = new Date().toISOString();
+            docs.unshift(d);
+            if (docs.length > 600) docs.length = 600;
+            saveExtras();
+        }
+        win.genDocNo = genDocNo;
+        win.pushDoc = pushDoc;
+
+        function kindOfDoc(d) {
+            if (d.kind === 'return' || d.kind === 'ret') return DOC_META.ret;
+            return DOC_META[d.kind] || DOC_META.sale;
+        }
+        function docTotalText(d) {
+            var v = num(d.total);
+            return (v < 0 ? '-¥' : '¥') + Math.abs(v).toFixed(2);
+        }
+        function findDoc(no) {
+            for (var i = 0; i < docs.length; i++) if (String(docs[i].no) === String(no)) return docs[i];
+            return null;
+        }
+
+        /* 把任意一笔交易包装成可打印的单据（历史交易没有单据记录时兜底） */
+        function tradeToDoc(t) {
+            var isRet = !!t.isReturn;
+            var meta = isRet ? DOC_META.ret : (t.businessType === 'phone' || num(t.incomeAmount) > 0 ? DOC_META.sale : DOC_META.expense);
+            var items = [], total = 0, party = '', remark = t.remark || '';
+            if (t.businessType === 'phone') {
+                var qty = Math.max(1, num(t.saleQty) || 1);
+                var price = num(t.sellPrice);
+                items.push({ name: [t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ') || '数码业务', qty: qty, price: r2(price / qty), unit: '台' });
+                total = price;
+                party = '';
+            } else {
+                var q2 = Math.max(1, num(t.saleQty) || 1);
+                var amt = num(t.incomeAmount) > 0 || isRet ? num(t.incomeAmount) : -num(t.expenseAmount);
+                items.push({ name: t.businessName || '业务', qty: q2, price: r2(amt / q2), unit: '项' });
+                total = amt;
+                party = t.customerName || '';
+            }
+            return {
+                no: t.docNo || '—',
+                kind: isRet ? 'return' : (meta.cls === 'expense' ? 'expense' : 'sale'),
+                date: t.date || todayStr(),
+                party: party,
+                items: items,
+                total: total,
+                cost: t.businessType === 'phone' ? num(t.buyPrice) : num(t.expenseAmount),
+                extra: num(t.shippingCost) + num(t.otherCost),
+                profit: num(t.profit),
+                remark: remark,
+                tradeId: t.id
+            };
+        }
+
+        /* ============================================================
+           交易明细行：单号标签 + 小票 / 退货按钮
+           ============================================================ */
+        function findTrade(id) {
+            if (typeof trades === 'undefined') return null;
+            return trades.find(function (t) { return String(t.id) === String(id); }) || null;
+        }
+        function remainReturnable(t) {
+            if (!t || t.isReturn) return 0;
+            if (!t.skuId || !(num(t.saleQty) > 0)) return 0;
+            return Math.max(0, num(t.saleQty) - num(t.returnedQty));
+        }
+
+        function decorateRows() {
+            var tbody = $('tradeList');
+            if (!tbody) return;
+            Array.prototype.forEach.call(tbody.querySelectorAll('tr[data-id]'), function (tr) {
+                if (tr.getAttribute('data-v68') === '1') return;
+                tr.setAttribute('data-v68', '1');
+                var id = tr.getAttribute('data-id');
+                var t = findTrade(id);
+                if (!t) return;
+                var tds = tr.children;
+                if (tds.length < 9) return;
+                var dateTd = tds[1], opsTd = tds[8];
+
+                /* 单号标签 */
+                if (t.docNo) {
+                    var tag = doc.createElement('span');
+                    tag.className = 'v68-doc-tag' + (t.isReturn ? ' ret' : '');
+                    tag.title = '点击查看 / 打印小票';
+                    tag.textContent = '🧾 ' + t.docNo;
+                    tag.onclick = function (ev) { ev.stopPropagation(); printTradeReceipt(id); };
+                    dateTd.appendChild(tag);
+                }
+                if (t.isReturn) {
+                    var rtag = doc.createElement('span');
+                    rtag.className = 'v68-doc-tag ret';
+                    rtag.textContent = '退货';
+                    dateTd.appendChild(rtag);
+                }
+
+                /* 小票 */
+                var bPrint = doc.createElement('button');
+                bPrint.className = 'mini-btn v68-row-btn';
+                bPrint.textContent = '🧾 小票';
+                bPrint.title = '查看并打印这张单据';
+                bPrint.onclick = function (ev) { ev.stopPropagation(); printTradeReceipt(id); };
+                opsTd.appendChild(bPrint);
+
+                /* 退货 */
+                var rem = remainReturnable(t);
+                if (rem > 0) {
+                    var bRet = doc.createElement('button');
+                    bRet.className = 'mini-btn v68-row-btn';
+                    bRet.textContent = '↩ 退货';
+                    bRet.title = '本单还可退 ' + rem + ' 件';
+                    bRet.onclick = function (ev) { ev.stopPropagation(); openReturnModal(id); };
+                    opsTd.appendChild(bRet);
+                }
+            });
+        }
+
+        function refreshV68() {
+            try { if (typeof renderTrades === 'function') renderTrades(); } catch (e) {}
+            try { if (typeof updateStats === 'function') updateStats(); } catch (e) {}
+            try { if (typeof renderInventory === 'function') renderInventory(); } catch (e) {}
+            try { if (typeof updateDividendList === 'function') updateDividendList(); } catch (e) {}
+            try { if (typeof pmRender === 'function') pmRender(); } catch (e) {}
+            try { if (typeof updateSaveStatus === 'function') updateSaveStatus(false); } catch (e) {}
+        }
+
+        /* ============================================================
+           退货
+           ============================================================ */
+        function openReturnModal(id) {
+            var t = findTrade(id);
+            if (!t) return;
+            var rem = remainReturnable(t);
+            if (!rem) { toast('这笔交易没有可退数量', true); return; }
+            var p = null;
+            try { p = baseProducts().find(function (x) { return String(x.id) === String(t.skuId); }) || null; } catch (e) {}
+            var name = p ? baseProdLabel(p) : (t.businessType === 'phone'
+                ? [t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ')
+                : (t.businessName || '业务'));
+            var qty = Math.max(1, num(t.saleQty) || 1);
+            var revenue = t.businessType === 'phone' ? num(t.sellPrice) : num(t.incomeAmount);
+            var unitPrice = r2(revenue / qty);
+            var unitCost = r2((t.businessType === 'phone' ? num(t.buyPrice) : num(t.expenseAmount)) / qty);
+            var html = '<div class="pm-form">' +
+                '<div class="v68-return-info">' +
+                    '原单：<b>' + esc(name) + '</b> · 日期 ' + esc(t.date) + ' · 数量 ' + qty + ' · 实收 <b>¥' + revenue.toFixed(2) + '</b>' +
+                    '<br>已退 ' + num(t.returnedQty) + ' · 可退 <b>' + rem + '</b> · 成本单价 ¥' + unitCost.toFixed(2) +
+                '</div>' +
+                '<div class="pm-form-row">' +
+                    '<div class="form-group"><label>退货数量 *</label><input type="number" id="rtQty" min="1" max="' + rem + '" step="1" value="1" oninput="v68ReturnCalc(\'' + esc(t.id) + '\')"></div>' +
+                    '<div class="form-group"><label>退款金额（元）*</label><input type="number" id="rtRefund" min="0" step="0.01" value="' + unitPrice.toFixed(2) + '" oninput="v68ReturnCalc(\'' + esc(t.id) + '\')"></div>' +
+                '</div>' +
+                '<div class="pm-form-row">' +
+                    '<div class="form-group"><label>退货日期</label><input type="date" id="rtDate" value="' + todayStr() + '"></div>' +
+                    '<div class="form-group"><label>备注（选填）</label><input type="text" id="rtRemark" placeholder="如 客户不满意、质量问题"></div>' +
+                '</div>' +
+                '<div id="rtPreview" class="bill-preview"></div>' +
+                '<div class="set-desc">退货会生成一张负数流水冲减收入与利润，同时把对应数量的库存回补为在库；原单会记录已退数量，全部退完后不再显示退货按钮。</div>' +
+                '<div class="pm-form-actions"><button class="mini-btn" onclick="closeModal()">取消</button>' +
+                '<button class="mini-btn ok" onclick="saveReturn(\'' + esc(t.id) + '\')">确认退货</button></div>' +
+                '</div>';
+            openModal('↩ 销售退货 · ' + name, html);
+            win.__v68RetCtx = { id: t.id, unitPrice: unitPrice, unitCost: unitCost, remain: rem, maxQty: qty };
+            v68ReturnCalc(t.id);
+        }
+
+        function v68ReturnCalc(id) {
+            var ctx = win.__v68RetCtx || {};
+            var qty = Math.round(num(($('rtQty') || {}).value));
+            var refund = num(($('rtRefund') || {}).value);
+            var box = $('rtPreview');
+            if (!box) return;
+            var cost = r2(num(ctx.unitCost) * qty);
+            var impact = r2(refund - cost);
+            var over = qty > num(ctx.remain);
+            box.innerHTML =
+                '<div class="bp-row"><span>本单冲减收入</span><b>-¥' + refund.toFixed(2) + '</b></div>' +
+                '<div class="bp-row"><span>冲回成本（' + qty + ' × ¥' + num(ctx.unitCost).toFixed(2) + '）</span><b>-¥' + cost.toFixed(2) + '</b></div>' +
+                '<div class="bp-row"><span>对利润的影响</span><b class="' + (impact > 0 ? 'bp-neg' : 'bp-pos') + '">' + (impact >= 0 ? '-' : '+') + '¥' + Math.abs(impact).toFixed(2) + '</b></div>' +
+                (over ? '<div class="bp-row bp-err"><span>⚠ 退货数量超过可退数量 ' + num(ctx.remain) + '</span></div>' : '');
+        }
+
+        function saveReturn(id) {
+            var t = findTrade(id);
+            if (!t) return;
+            var rem = remainReturnable(t);
+            var qtyRaw = Number(($('rtQty') || {}).value);
+            if (!isFinite(qtyRaw) || qtyRaw <= 0 || Math.floor(qtyRaw) !== qtyRaw) { toast('退货数量必须为正整数', true); return; }
+            var qty = Math.floor(qtyRaw);
+            if (qty > rem) { toast('退货数量超过可退数量（可退 ' + rem + '）', true); return; }
+            var refundRaw = String(($('rtRefund') || {}).value == null ? '' : $('rtRefund').value).trim();
+            if (!/^\d+(\.\d{1,2})?$/.test(refundRaw)) { toast('退款金额应为非负数，最多两位小数', true); return; }
+            var refund = r2(Number(refundRaw));
+            var rdate = ($('rtDate') || {}).value;
+            if (!rdate) { toast('请选择退货日期', true); return; }
+            var note = (($('rtRemark') || {}).value || '').trim();
+
+            var origQty = Math.max(1, num(t.saleQty) || 1);
+            var unitCost = r2((t.businessType === 'phone' ? num(t.buyPrice) : num(t.expenseAmount)) / origQty);
+            var cost = r2(unitCost * qty);
+            var profit = r2(-(refund - cost));
+            var docNo = genDocNo('TH', rdate);
+            var rtId = (typeof uid === 'function' ? uid() : uid68());
+
+            /* 1) 库存回补：优先把原单售出的那几件恢复为在库 */
+            var p = null;
+            try { p = baseProducts().find(function (x) { return String(x.id) === String(t.skuId); }) || null; } catch (e) {}
+            var restored = 0;
+            if (t.skuId && Array.isArray(inventory)) {
+                for (var i = 0; i < inventory.length && restored < qty; i++) {
+                    var it = inventory[i];
+                    if (String(it.tradeId) === String(t.id) && it.status === 'sold') {
+                        it.status = 'in';
+                        delete it.soldAt;
+                        delete it.tradeId;
+                        it.source = 'return';
+                        it.returnDate = rdate;
+                        it.remark = '退货回补' + (note ? ' · ' + note : '');
+                        restored++;
+                    }
+                }
+                for (var k = restored; k < qty; k++) {
+                    inventory.unshift({
+                        id: (typeof uid === 'function' ? uid() : uid68()), skuId: t.skuId,
+                        brand: p ? (p.brand || '') : (t.brand || ''),
+                        model: p ? p.name : (t.model || ''),
+                        storage: p ? (p.spec || '') : (t.storage || ''),
+                        color: p ? (p.color || '') : (t.color || ''),
+                        cost: unitCost, date: rdate, status: 'in', source: 'return', unit: p ? (p.unit || '件') : '件',
+                        supplier: '', remark: '退货回补' + (note ? ' · ' + note : ''), docNo: docNo
+                    });
+                }
+            }
+
+            /* 2) 负数流水 */
+            var rt;
+            if (t.businessType === 'phone') {
+                rt = {
+                    id: rtId, date: rdate, businessType: 'phone', tradeType: 'self',
+                    brand: t.brand || '', model: t.model || '', storage: t.storage || '', color: t.color || '',
+                    buyPrice: -cost, sellPrice: -refund, ownerPrice: 0, ownerCost: 0, ownerName: '',
+                    shippingCost: 0, otherCost: 0, remark: '退货冲减' + (note ? ' · ' + note : ''),
+                    profit: profit, skuId: t.skuId, saleQty: qty, isReturn: true, refId: t.id, docNo: docNo
+                };
+            } else {
+                rt = {
+                    id: rtId, date: rdate, businessType: t.businessType || 'other',
+                    businessName: (t.businessName || '业务') + '（退货）',
+                    businessDesc: t.businessDesc || '销售退货',
+                    incomeAmount: -refund, expenseAmount: -cost, shippingCost: 0, otherCost: 0,
+                    customerName: t.customerName || '', remark: '退货冲减' + (note ? ' · ' + note : ''),
+                    profit: profit, skuId: t.skuId, saleQty: qty, isReturn: true, refId: t.id, docNo: docNo
+                };
+            }
+            trades.unshift(rt);
+
+            /* 3) 原单已退追踪 */
+            t.returnedQty = num(t.returnedQty) + qty;
+            if (t.returnedQty >= origQty) t.returned = true;
+
+            /* 4) 退货单据 */
+            var name = p ? baseProdLabel(p) : (t.businessType === 'phone'
+                ? [t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ')
+                : (t.businessName || '业务'));
+            pushDoc({
+                no: docNo, kind: 'return', date: rdate, party: t.customerName || '',
+                items: [{ name: name, qty: qty, price: r2(refund / qty), unit: p ? (p.unit || '件') : '件' }],
+                total: -refund, cost: -cost, extra: 0, profit: profit, remark: note, refId: t.id
+            });
+
+            persist();
+            refreshV68();
+            closeModal();
+            toast('已退货 ' + qty + ' 件，退款 ¥' + refund.toFixed(2) + ' · 利润影响 ' + (profit < 0 ? '-¥' : '+¥') + Math.abs(profit).toFixed(2));
+        }
+
+        win.openReturnModal = openReturnModal;
+        win.v68ReturnCalc = v68ReturnCalc;
+        win.saveReturn = saveReturn;
+
+        /* ============================================================
+           单据中心 / 打印 / 存图
+           ============================================================ */
+        function docCenterRows(list) {
+            if (!list.length) return '<div class="v68-empty">还没有单据记录<br>通过「进货入库 / 销售开单 / 记支出 / 销售退货」会自动生成单据编号</div>';
+            return '<table class="v68-table"><thead><tr>' +
+                '<th style="width:20%">单号</th><th style="width:10%">类型</th><th style="width:12%">日期</th>' +
+                '<th style="width:18%">往来方</th><th style="width:12%">金额</th><th style="width:16%">备注</th><th style="width:12%">操作</th>' +
+                '</tr></thead><tbody>' + list.map(function (d) {
+                    var meta = kindOfDoc(d);
+                    var first = (d.items && d.items[0]) ? (d.items[0].name + (d.items.length > 1 ? ' 等' + d.items.length + '项' : '')) : '';
+                    return '<tr>' +
+                        '<td><span class="v68-docno">' + esc(d.no) + '</span><div class="pm-sub" style="margin:0">' + esc(first) + '</div></td>' +
+                        '<td><span class="v68-kind ' + meta.cls + '">' + meta.label + '</span></td>' +
+                        '<td>' + esc(d.date || '') + '</td>' +
+                        '<td>' + esc(d.party || '—') + '</td>' +
+                        '<td class="pm-money" style="font-weight:700">' + docTotalText(d) + '</td>' +
+                        '<td title="' + esc(d.remark || '') + '">' + esc((d.remark || '—').slice(0, 16)) + '</td>' +
+                        '<td style="white-space:nowrap">' +
+                            '<button class="mini-btn v68-row-btn" onclick="printDoc(\'' + esc(d.no) + '\')">🖨 打印</button> ' +
+                            '<button class="mini-btn v68-row-btn" onclick="saveDocImage(\'' + esc(d.no) + '\')">🖼 存图</button>' +
+                        '</td></tr>';
+                }).join('') + '</tbody></table>';
+        }
+
+        function renderDocCenter() {
+            var box = $('docCenterBox');
+            if (!box) return;
+            var kind = ($('docCenterKind') || {}).value || 'all';
+            var kw = (($('docCenterSearch') || {}).value || '').trim().toLowerCase();
+            var list = docs.filter(function (d) {
+                var k = (d.kind === 'return' || d.kind === 'ret') ? 'ret' : (d.kind || 'sale');
+                if (kind !== 'all' && k !== kind) return false;
+                if (kw) {
+                    var text = [d.no, d.date, d.party, d.remark].concat((d.items || []).map(function (it) { return it.name; })).join(' ').toLowerCase();
+                    if (text.indexOf(kw) < 0) return false;
+                }
+                return true;
+            });
+            box.innerHTML = docCenterRows(list.slice(0, 60));
+            var cnt = $('docCenterCount');
+            if (cnt) cnt.textContent = '共 ' + list.length + ' 张' + (list.length > 60 ? '（显示最近 60 张）' : '');
+        }
+
+        function openDocCenter() {
+            var html = '<div class="v68-toolbar">' +
+                '<select id="docCenterKind" onchange="renderDocCenter()">' +
+                    '<option value="all">全部单据</option>' +
+                    '<option value="sale">销售单</option>' +
+                    '<option value="purchase">进货单</option>' +
+                    '<option value="expense">支出单</option>' +
+                    '<option value="ret">退货单</option>' +
+                '</select>' +
+                '<input type="text" id="docCenterSearch" placeholder="搜索单号、往来方、商品、备注…" oninput="renderDocCenter()" style="flex:1 1 200px">' +
+                '<span class="pm-sub" id="docCenterCount" style="margin:0"></span>' +
+                '</div>' +
+                '<div id="docCenterBox" style="max-height:440px;overflow:auto"></div>' +
+                '<div class="set-desc" style="margin-top:10px">「打印」会打开一张 A5 小票页面并调起系统打印；「存图」会直接下载一张 PNG 小票图片，可发微信给客户。</div>' +
+                '<div class="pm-form-actions"><button class="mini-btn ok" onclick="closeModal()">关闭</button></div>';
+            openModal('🧾 单据中心', html);
+            renderDocCenter();
+        }
+
+        function receiptHtml(d) {
+            var meta = kindOfDoc(d);
+            var rows = (d.items || []).map(function (it) {
+                var amt = num(it.qty) * num(it.price);
+                return '<tr><td>' + esc(it.name) + '</td><td style="text-align:center">' + esc(it.qty) + (it.unit ? ' ' + esc(it.unit) : '') + '</td>' +
+                    '<td style="text-align:right">¥' + num(it.price).toFixed(2) + '</td><td style="text-align:right">¥' + amt.toFixed(2) + '</td></tr>';
+            }).join('');
+            return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + meta.label + ' ' + esc(d.no) + '</title>' +
+                '<style>' +
+                '@page{size:148mm 210mm;margin:8mm}' +
+                'body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1e1b2e;margin:0;padding:10px 14px;width:auto}' +
+                '.r-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e1b2e;padding-bottom:8px}' +
+                '.r-brand{font-size:20px;font-weight:800;letter-spacing:1px}' +
+                '.r-kind{font-size:13px;font-weight:700;padding:3px 10px;border:1px solid #1e1b2e;border-radius:4px}' +
+                '.r-meta{display:flex;justify-content:space-between;font-size:12px;margin:10px 0;color:#3b3556}' +
+                'table{width:100%;border-collapse:collapse;font-size:12px}' +
+                'th,td{padding:6px 4px;border-bottom:1px dashed #b9b5c9;text-align:left;vertical-align:top}' +
+                'th{font-size:11px;color:#6d6785}' +
+                '.r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:800;margin-top:10px;padding-top:8px;border-top:2px solid #1e1b2e}' +
+                '.r-remark{font-size:11.5px;color:#5b5573;margin-top:12px;line-height:1.8;min-height:36px}' +
+                '.r-foot{font-size:10.5px;color:#8a84a0;margin-top:22px;text-align:center;border-top:1px dashed #b9b5c9;padding-top:8px}' +
+                '</style></head><body>' +
+                '<div class="r-head"><div class="r-brand">好灵通讯</div><div class="r-kind">' + meta.label + '</div></div>' +
+                '<div class="r-meta"><span>单号：<b>' + esc(d.no || '—') + '</b></span><span>日期：' + esc(d.date || '') + '</span></div>' +
+                '<div class="r-meta"><span>往来方：' + esc(d.party || '—') + '</span><span>' + (d.kind === 'return' ? '（退货冲减）' : '') + '</span></div>' +
+                '<table><thead><tr><th style="width:46%">项目</th><th style="width:16%;text-align:center">数量</th><th style="width:19%;text-align:right">单价</th><th style="width:19%;text-align:right">金额</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody></table>' +
+                '<div class="r-total"><span>合计</span><span>' + (num(d.total) < 0 ? '-¥' : '¥') + Math.abs(num(d.total)).toFixed(2) + '</span></div>' +
+                '<div class="r-remark">备注：' + esc(d.remark || '无') + '</div>' +
+                '<div class="r-foot">好灵通讯 · 记账小票 · 生成于 ' + new Date().toLocaleString('zh-CN') + '</div>' +
+                '</body></html>';
+        }
+
+        function printDoc(no) {
+            var d = findDoc(no);
+            if (!d) { toast('未找到这张单据', true); return false; }
+            var w = win.open('', '_blank', 'width=560,height=760');
+            if (!w) {
+                /* 弹窗被拦截 → 退化为页内打印预览 */
+                openModal('🖨 ' + kindOfDoc(d).label + ' · ' + d.no,
+                    '<div class="set-desc">浏览器拦截了新窗口，可在下方预览后点「打印」。</div>' +
+                    '<div style="max-height:420px;overflow:auto;border:1px solid #d8d3e8;border-radius:12px;padding:10px;background:#fff">' +
+                    receiptHtml(d).replace(/^[\s\S]*?<body>/, '').replace(/<\/body>[\s\S]*$/, '') + '</div>' +
+                    '<div class="pm-form-actions"><button class="mini-btn" onclick="closeModal()">关闭</button>' +
+                    '<button class="mini-btn ok" onclick="window.print()">打印</button></div>');
+                return false;
+            }
+            w.document.open();
+            w.document.write(receiptHtml(d));
+            w.document.close();
+            w.focus();
+            setTimeout(function () { try { w.print(); } catch (e) {} }, 260);
+            return true;
+        }
+
+        function printTradeReceipt(tradeId) {
+            var t = findTrade(tradeId);
+            if (!t) return false;
+            var d = findDoc(t.docNo) || tradeToDoc(t);
+            var w = win.open('', '_blank', 'width=560,height=760');
+            if (!w) {
+                openModal('🖨 交易小票',
+                    '<div class="set-desc">浏览器拦截了新窗口，可在下方预览。</div>' +
+                    '<div style="max-height:420px;overflow:auto;border:1px solid #d8d3e8;border-radius:12px;padding:10px;background:#fff">' +
+                    receiptHtml(d).replace(/^[\s\S]*?<body>/, '').replace(/<\/body>[\s\S]*$/, '') + '</div>' +
+                    '<div class="pm-form-actions"><button class="mini-btn ok" onclick="closeModal()">关闭</button></div>');
+                return false;
+            }
+            w.document.open();
+            w.document.write(receiptHtml(d));
+            w.document.close();
+            w.focus();
+            setTimeout(function () { try { w.print(); } catch (e) {} }, 260);
+            return true;
+        }
+
+        function docCanvas(d) {
+            var meta = kindOfDoc(d);
+            var items = d.items || [];
+            var lineH = 34, topH = 190, bottomH = 170;
+            var h = topH + bottomH + Math.max(1, items.length) * lineH + 40;
+            var W = 640, scale = 2;
+            var cv = doc.createElement('canvas');
+            cv.width = W * scale; cv.height = h * scale;
+            var ctx = cv.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, h);
+            ctx.fillStyle = '#1e1b2e';
+            ctx.font = '800 28px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.fillText('好灵通讯', 32, 54);
+            ctx.font = '700 16px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(meta.label, W - 32, 52);
+            ctx.textAlign = 'left';
+            ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(32, 70); ctx.lineTo(W - 32, 70); ctx.stroke();
+            ctx.font = '13px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.fillStyle = '#3b3556';
+            ctx.fillText('单号：' + (d.no || '—'), 32, 96);
+            ctx.textAlign = 'right'; ctx.fillText('日期：' + (d.date || ''), W - 32, 96);
+            ctx.textAlign = 'left';
+            ctx.fillText('往来方：' + (d.party || '—'), 32, 120);
+            /* 表头 */
+            ctx.fillStyle = '#6d6785'; ctx.font = '12px "Microsoft YaHei","PingFang SC",sans-serif';
+            var y = 154;
+            ctx.fillText('项目', 32, y);
+            ctx.fillText('数量', 370, y);
+            ctx.textAlign = 'right'; ctx.fillText('单价', 500, y); ctx.fillText('金额', W - 32, y); ctx.textAlign = 'left';
+            ctx.strokeStyle = '#c9c4da'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(32, y + 10); ctx.lineTo(W - 32, y + 10); ctx.stroke();
+            y += 38;
+            ctx.fillStyle = '#1e1b2e'; ctx.font = '13px "Microsoft YaHei","PingFang SC",sans-serif';
+            items.forEach(function (it) {
+                var nm = String(it.name || '');
+                if (nm.length > 20) nm = nm.slice(0, 20) + '…';
+                ctx.fillText(nm, 32, y);
+                ctx.fillText(String(it.qty) + (it.unit ? ' ' + it.unit : ''), 370, y);
+                ctx.textAlign = 'right';
+                ctx.fillText('¥' + num(it.price).toFixed(2), 500, y);
+                ctx.fillText('¥' + (num(it.qty) * num(it.price)).toFixed(2), W - 32, y);
+                ctx.textAlign = 'left';
+                ctx.strokeStyle = '#e6e2f0';
+                ctx.beginPath(); ctx.moveTo(32, y + 11); ctx.lineTo(W - 32, y + 11); ctx.stroke();
+                y += lineH;
+            });
+            y += 8;
+            ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(32, y); ctx.lineTo(W - 32, y); ctx.stroke();
+            y += 32;
+            ctx.font = '800 18px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.fillText('合计', 32, y);
+            ctx.textAlign = 'right';
+            ctx.fillText((num(d.total) < 0 ? '-¥' : '¥') + Math.abs(num(d.total)).toFixed(2), W - 32, y);
+            ctx.textAlign = 'left';
+            y += 32;
+            ctx.font = '12px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.fillStyle = '#5b5573';
+            ctx.fillText('备注：' + (d.kind === 'return' ? '（退货冲减）' : '') + String(d.remark || '无').slice(0, 36), 32, y);
+            y += 24;
+            ctx.fillStyle = '#8a84a0'; ctx.font = '11px "Microsoft YaHei","PingFang SC",sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('好灵通讯 · 记账小票 · ' + new Date().toLocaleString('zh-CN'), W / 2, h - 24);
+            return cv;
+        }
+
+        function saveDocImage(no) {
+            var d = findDoc(no);
+            if (!d) { toast('未找到这张单据', true); return null; }
+            try {
+                var cv = docCanvas(d);
+                var url = cv.toDataURL('image/png');
+                var a = doc.createElement('a');
+                a.href = url; a.download = '小票_' + (d.no || 'doc') + '.png';
+                doc.body.appendChild(a); a.click();
+                setTimeout(function () { try { a.remove(); } catch (e) {} }, 300);
+                toast('小票图片已保存：小票_' + d.no + '.png');
+                return url;
+            } catch (e) {
+                toast('生成图片失败：' + e.message, true);
+                return null;
+            }
+        }
+
+        win.openDocCenter = openDocCenter;
+        win.renderDocCenter = renderDocCenter;
+        win.printDoc = printDoc;
+        win.printTradeReceipt = printTradeReceipt;
+        win.saveDocImage = saveDocImage;
+        win.buildDocReceipt = receiptHtml;
+
+        /* ============================================================
+           库存盘点
+           ============================================================ */
+        function openStockCheck() {
+            var list = [];
+            try { list = baseProducts().filter(function (p) { return p.type !== 'service'; }); } catch (e) {}
+            if (!list.length) { toast('还没有实物商品档案，请先到「商品档案」新增商品', true); return; }
+            var rows = list.map(function (p) {
+                var st = baseStockOf(p.id);
+                var u = esc(p.unit || '件');
+                return '<tr>' +
+                    '<td><div class="pm-name">' + esc(baseProdLabel(p)) + '</div><div class="pm-sub">' + baseBizIcon(p.biz) + baseBizText(p.biz) + ' · 均价 ¥' + r2(st.avg).toFixed(2) + '</div></td>' +
+                    '<td class="pm-money" style="font-weight:700">' + st.qty + ' ' + u + '</td>' +
+                    '<td><input type="number" min="0" step="1" class="v68-sc-input" data-sku="' + esc(p.id) + '" placeholder="实盘数" oninput="v68CheckDiff(this)"></td>' +
+                    '<td><span class="v68-check-res" data-res="' + esc(p.id) + '">—</span></td>' +
+                    '</tr>';
+            }).join('');
+            var hist = '';
+            if (stockChecks.length) {
+                hist = '<div class="v68-hist"><div class="v68-hist-title">📋 最近盘点记录</div>' +
+                    stockChecks.slice(0, 6).map(function (c) {
+                        return '<div class="v68-hist-item"><b>' + esc(c.date) + '</b>' +
+                            '<span>盘点 ' + num(c.counted) + ' 项</span>' +
+                            '<span class="gain">盘盈 ' + num(c.gainQty) + ' 件' + (num(c.gainValue) ? '（¥' + num(c.gainValue).toFixed(2) + '）' : '') + '</span>' +
+                            '<span class="loss">盘亏 ' + num(c.lossQty) + ' 件' + (num(c.lossValue) ? '（¥' + num(c.lossValue).toFixed(2) + '）' : '') + '</span>' +
+                            '<span class="sp"></span><span>' + esc(c.remark || '') + '</span></div>';
+                    }).join('') + '</div>';
+            }
+            var html = '<div class="pm-form">' +
+                '<div class="pm-form-row">' +
+                    '<div class="form-group"><label>盘点日期</label><input type="date" id="scDate" value="' + todayStr() + '"></div>' +
+                    '<div class="form-group"><label>备注（选填）</label><input type="text" id="scRemark" placeholder="如 月末盘点、门店盘库"></div>' +
+                '</div>' +
+                '<div class="v68-sc-wrap"><table class="v68-table v68-sc-table"><thead><tr>' +
+                    '<th style="width:46%">商品</th><th style="width:14%">系统在库</th><th style="width:18%">实盘数量</th><th style="width:22%">差异</th>' +
+                '</tr></thead><tbody id="scTableBody">' + rows + '</tbody></table></div>' +
+                '<div class="v68-sc-actions"><span class="pm-sub" style="margin:0">只填需要盘点的商品，留空的不会调整；盘盈按当前加权均价入库，盘亏从最早入库的库存扣减。</span>' +
+                '<span class="sp"></span><button class="mini-btn ok" onclick="saveStockCheck()">保存盘点结果</button></div>' +
+                hist + '</div>';
+            openModal('📋 库存盘点', html);
+        }
+
+        function v68CheckDiff(inp) {
+            var tr = inp.closest('tr');
+            var sku = inp.getAttribute('data-sku');
+            var res = tr ? tr.querySelector('.v68-check-res') : null;
+            if (!res) return;
+            var raw = String(inp.value == null ? '' : inp.value).trim();
+            inp.classList.remove('diff-gain', 'diff-loss');
+            if (raw === '' || !/^\d+$/.test(raw)) { res.textContent = raw === '' ? '—' : '需为非负整数'; res.style.color = raw === '' ? '' : '#b91c1c'; return; }
+            var p = null;
+            try { p = baseProducts().find(function (x) { return String(x.id) === String(sku); }); } catch (e) {}
+            if (!p) return;
+            var book = baseStockOf(p.id).qty;
+            var diff = Number(raw) - book;
+            var u = p.unit || '件';
+            if (diff === 0) { res.textContent = '无差异'; res.style.color = '#0e7490'; }
+            else if (diff > 0) { res.textContent = '盘盈 +' + diff + ' ' + u; res.style.color = '#0e7490'; inp.classList.add('diff-gain'); }
+            else { res.textContent = '盘亏 ' + diff + ' ' + u; res.style.color = '#b91c1c'; inp.classList.add('diff-loss'); }
+        }
+
+        function saveStockCheck() {
+            var date = ($('scDate') || {}).value;
+            if (!date) { toast('请选择盘点日期', true); return; }
+            var remark = (($('scRemark') || {}).value || '').trim();
+            var inputs = doc.querySelectorAll('.v68-sc-input');
+            var plan = [], counted = 0, err = '';
+            Array.prototype.forEach.call(inputs, function (inp) {
+                var raw = String(inp.value == null ? '' : inp.value).trim();
+                if (raw === '') return;
+                if (!/^\d+$/.test(raw)) { err = '实盘数量必须为非负整数'; return; }
+                var sku = inp.getAttribute('data-sku');
+                var p = null;
+                try { p = baseProducts().find(function (x) { return String(x.id) === String(sku); }); } catch (e) {}
+                if (!p) return;
+                var st = baseStockOf(p.id);
+                var actual = Number(raw);
+                var diff = actual - st.qty;
+                var unitCost = st.avg > 0 ? r2(st.avg) : r2(num(p.refPrice));
+                plan.push({ p: p, book: st.qty, actual: actual, diff: diff, unitCost: unitCost, units: st.units.slice() });
+                counted++;
+            });
+            if (err) { toast(err, true); return; }
+            if (!counted) { toast('请至少填写一个商品的实盘数量', true); return; }
+
+            var items = [], gainQty = 0, lossQty = 0, gainValue = 0, lossValue = 0;
+            plan.forEach(function (x) {
+                if (x.diff === 0) return;
+                if (x.diff > 0) {
+                    for (var i = 0; i < x.diff; i++) {
+                        inventory.unshift({
+                            id: (typeof uid === 'function' ? uid() : uid68()), skuId: x.p.id,
+                            brand: x.p.brand || '', model: x.p.name, storage: x.p.spec || '', color: x.p.color || '',
+                            cost: x.unitCost, date: date, status: 'in', source: 'check', unit: x.p.unit || '件',
+                            supplier: '', remark: '盘盈调整' + (remark ? ' · ' + remark : '')
+                        });
+                    }
+                    gainQty += x.diff;
+                    gainValue += x.diff * x.unitCost;
+                } else {
+                    var need = -x.diff;
+                    var units = x.units.slice().sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+                    var take = units.slice(0, Math.min(need, units.length));
+                    var removeIds = {};
+                    take.forEach(function (u) { removeIds[String(u.id)] = 1; });
+                    inventory = inventory.filter(function (it) { return !removeIds[String(it.id)]; });
+                    var realLoss = take.length;
+                    lossQty += realLoss;
+                    var lv = 0;
+                    take.forEach(function (u) { lv += num(u.cost); });
+                    lossValue += lv;
+                }
+                items.push({
+                    skuId: x.p.id, name: baseProdLabel(x.p), book: x.book, actual: x.actual,
+                    diff: x.diff, unitCost: x.unitCost, unit: x.p.unit || '件'
+                });
+            });
+
+            if (!items.length) {
+                stockChecks.unshift({ id: uid68(), date: date, ts: Date.now(), counted: counted, items: [], gainQty: 0, lossQty: 0, gainValue: 0, lossValue: 0, remark: remark || '无差异' });
+                if (stockChecks.length > 100) stockChecks.length = 100;
+                saveExtras(); persist(); refreshV68(); closeModal();
+                toast('盘点完成：' + counted + ' 项全部无差异');
+                return;
+            }
+            stockChecks.unshift({
+                id: uid68(), date: date, ts: Date.now(), counted: counted, items: items,
+                gainQty: gainQty, lossQty: lossQty, gainValue: r2(gainValue), lossValue: r2(lossValue), remark: remark
+            });
+            if (stockChecks.length > 100) stockChecks.length = 100;
+            saveExtras();
+            persist();
+            refreshV68();
+            closeModal();
+            toast('盘点完成：盘盈 ' + gainQty + ' 件' + (gainValue ? '（¥' + gainValue.toFixed(2) + '）' : '') +
+                ' · 盘亏 ' + lossQty + ' 件' + (lossValue ? '（¥' + lossValue.toFixed(2) + '）' : ''));
+        }
+
+        win.openStockCheck = openStockCheck;
+        win.v68CheckDiff = v68CheckDiff;
+        win.saveStockCheck = saveStockCheck;
+
+        /* ============================================================
+           全局钩子
+           ============================================================ */
+        function hookGlobals() {
+            if (typeof win.renderTrades === 'function') {
+                var _rt = win.renderTrades;
+                win.renderTrades = function () {
+                    var r = _rt.apply(this, arguments);
+                    try { decorateRows(); } catch (e) {}
+                    return r;
+                };
+            }
+            if (typeof win.persist === 'function') {
+                var _ps = win.persist;
+                win.persist = function () {
+                    var r = _ps.apply(this, arguments);
+                    saveExtras();
+                    return r;
+                };
+            }
+            if (typeof win.buildBackupJson === 'function') {
+                var _bb = win.buildBackupJson;
+                win.buildBackupJson = function () {
+                    return _bb.apply(this, arguments).then(function (str) {
+                        try {
+                            var o = JSON.parse(str);
+                            o.docs = docs; o.stockChecks = stockChecks;
+                            return JSON.stringify(o, null, 2);
+                        } catch (e) { return str; }
+                    });
+                };
+            }
+            if (typeof win.applyImportedExtras === 'function') {
+                var _ai = win.applyImportedExtras;
+                win.applyImportedExtras = function (data) {
+                    try {
+                        docs = Array.isArray(data.docs) ? data.docs : [];
+                        stockChecks = Array.isArray(data.stockChecks) ? data.stockChecks : [];
+                        saveExtras();
+                    } catch (e) {}
+                    var r = _ai.apply(this, arguments);
+                    try { renderV68AfterImport(); } catch (e) {}
+                    return r;
+                };
+            }
+            if (typeof win.wipeAllData === 'function') {
+                var _wp = win.wipeAllData;
+                win.wipeAllData = function () {
+                    var r = _wp.apply(this, arguments);
+                    try {
+                        docs = []; stockChecks = []; docSeq = {};
+                        saveExtras();
+                    } catch (e) {}
+                    return r;
+                };
+            }
+        }
+        function renderV68AfterImport() {
+            try { renderTrades(); } catch (e) {}
+            try { pmRender(); } catch (e) {}
+        }
+
+        function bootV68() {
+            hookGlobals();
+            try { decorateRows(); } catch (e) {}
+        }
+        if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bootV68);
+        else bootV68();
+    })();
+    </script>
+
 </body>
 </html>
