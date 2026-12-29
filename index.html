@@ -4272,6 +4272,199 @@
         @media (max-width: 900px) {
             .pm-form-row { grid-template-columns: 1fr; gap: 0; }
         }
+
+        /* ==== v65 ==== */
+/* ============================================================
+   v65 顶部导航层 —— 把侧边栏功能菜单整体移到页面顶部
+   1) 布局：.app-shell 改纵向；.sidebar 变横向吸顶导航条
+   2) 视觉：品牌 | 菜单（胶囊项 + 当前页流光） | 底边彩色流动光线
+   3) 内容：去掉左侧 232px 侧栏，主体满宽显示
+   4) 移动端：品牌一行 + 菜单可横向滑动，保持原有紧凑体验
+   ============================================================ */
+
+/* ---------- 1) 壳层与顶部导航条 ---------- */
+.app-shell {
+    flex-direction: column;
+}
+.sidebar {
+    width: 100%;
+    height: auto;
+    min-height: 62px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0 clamp(14px, 2.2vw, 28px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-right: none;
+    border-bottom: 1px solid rgba(46, 38, 100, 0.10);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 245, 255, 0.94)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 28px -24px rgba(78, 60, 150, 0.55);
+}
+
+/* 底边流动彩线（原 v55 侧栏右侧流光，改为横向底边） */
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg,
+        rgba(124, 58, 237, 0) 0%,
+        rgba(124, 58, 237, 0.62) 18%,
+        rgba(6, 182, 212, 0.62) 40%,
+        rgba(236, 72, 153, 0.55) 62%,
+        rgba(124, 58, 237, 0) 100%);
+    background-size: 220% 100%;
+    animation: v65TopFlow 7s linear infinite;
+    opacity: 0.9;
+    pointer-events: none;
+}
+@keyframes v65TopFlow {
+    to { background-position: 220% 0; }
+}
+
+/* ---------- 2) 品牌区（左） ---------- */
+.brand {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 0;
+    border-bottom: none;
+}
+.brand::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 1px;
+    height: 26px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, transparent, rgba(46, 38, 100, 0.20), transparent);
+}
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+}
+.brand-name {
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+.brand-sub {
+    font-size: 10.5px;
+    margin-top: 1px;
+    white-space: nowrap;
+}
+
+/* ---------- 3) 菜单：横向胶囊项 ---------- */
+.nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.nav::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.nav-label { display: none; }
+
+.nav-item {
+    position: relative;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-align: center;
+    letter-spacing: 0.1px;
+}
+.nav-item:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, rgba(124, 58, 237, 0.10), rgba(6, 182, 212, 0.06));
+    color: #1e1b2e;
+}
+.nav-item:active { transform: translateY(0) scale(0.98); }
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.17), rgba(124, 58, 237, 0.07) 52%, rgba(6, 182, 212, 0.11));
+    color: #4c1d95;
+    box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.26), 0 8px 16px -12px rgba(124, 58, 237, 0.55);
+}
+.nav-item.active::after {
+    border-radius: 12px;
+    opacity: 0.6;
+}
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 8px;
+}
+.nav-icon svg { width: 18px; height: 18px; }
+.nav-badge {
+    margin-left: 0;
+    padding-left: 1px;
+}
+
+/* 日期已在顶栏右侧展示，顶部导航条不再重复占位 */
+.sidebar-footer { display: none; }
+
+/* ---------- 4) 主体满宽 ---------- */
+.main-area {
+    width: 100%;
+    padding: 18px clamp(18px, 2.2vw, 34px) 44px;
+}
+
+/* ---------- 5) 响应式 ---------- */
+@media (max-width: 1240px) {
+    .brand { padding-right: 12px; }
+    .brand::after { display: none; }
+    .brand-sub { display: none; }
+    .nav-item { padding: 8px 9px; font-size: 13px; gap: 5px; }
+}
+@media (max-width: 1024px) {
+    .nav-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+    .nav-icon svg { width: 17px; height: 17px; }
+    .nav-item { padding: 7px 8px; font-size: 12.5px; }
+}
+@media (max-width: 900px) {
+    .sidebar {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        min-height: 0;
+    }
+    .brand { padding: 10px 14px 6px; }
+    .brand::after { display: none; }
+    .brand-sub { display: block; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; animation: none; }
+    .brand-name { font-size: 16px; }
+    .nav { padding: 4px 10px 10px; gap: 4px; }
+    .nav-item { padding: 8px 10px; font-size: 13px; }
+    .nav-item:hover { transform: none; }
+}
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
