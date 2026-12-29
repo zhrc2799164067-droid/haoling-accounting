@@ -4885,6 +4885,182 @@
     .bc-profit { font-size: 23px; }
 }
 
+
+/* ===== v67 层（追加）===== */
+/* ===== v67：欠款部分还款 / 账龄 / 催款 + 开销科目与固定支出 + 月报环比同比 ===== */
+
+/* 账龄分布条 */
+.debt-aging-wrap {
+    margin: 12px 0 14px;
+    padding: 11px 14px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(46, 38, 100, 0.1);
+    box-shadow: 0 4px 14px rgba(80, 60, 140, 0.05);
+}
+.debt-aging-title {
+    font-size: 11px;
+    color: #5b5573;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: .2px;
+}
+.debt-aging-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.debt-age-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(46, 38, 100, 0.1);
+}
+.debt-age-chip .da-label { font-size: 10.5px; color: #5b5573; }
+.debt-age-chip .da-val { font-size: 16px; font-weight: 800; color: #1e1b2e; font-variant-numeric: tabular-nums; }
+.debt-age-chip .da-cnt { font-size: 10px; color: #6d6785; }
+.debt-age-chip.lv1 { border-color: rgba(217, 119, 6, 0.28); background: rgba(253, 246, 230, 0.7); }
+.debt-age-chip.lv1 .da-val { color: #b45309; }
+.debt-age-chip.lv2 { border-color: rgba(234, 88, 12, 0.32); background: rgba(255, 244, 235, 0.72); }
+.debt-age-chip.lv2 .da-val { color: #c2410c; }
+.debt-age-chip.lv3 { border-color: rgba(220, 38, 38, 0.3); background: rgba(254, 242, 242, 0.75); }
+.debt-age-chip.lv3 .da-val { color: #dc2626; }
+
+/* 欠款账龄标签 */
+.debt-age {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    background: rgba(109, 103, 133, 0.11);
+    color: #6d6785;
+    font-variant-numeric: tabular-nums;
+}
+.debt-age.a30 { background: rgba(217, 119, 6, 0.14); color: #b45309; }
+.debt-age.a60 { background: rgba(234, 88, 12, 0.15); color: #c2410c; }
+.debt-age.a90 { background: rgba(220, 38, 38, 0.13); color: #dc2626; }
+.dr-pay {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    color: #0e7490;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.debt-all .da-status {
+    width: auto;
+    min-width: 52px;
+    white-space: nowrap;
+}
+
+/* 交易明细里的开销科目小标签 */
+.cat-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    margin-left: 4px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.6;
+    vertical-align: middle;
+    background: rgba(210, 53, 125, 0.1);
+    border: 1px solid rgba(210, 53, 125, 0.16);
+    color: #a7005a;
+    white-space: nowrap;
+}
+
+/* 记一笔：开销科目行 */
+#otherCategory {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.cat-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.cat-row .mini-btn { flex: 0 0 auto; white-space: nowrap; }
+
+/* 固定支出管理列表 */
+.fx-list { display: flex; flex-direction: column; gap: 6px; }
+.fx-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(46, 38, 100, 0.1);
+    font-size: 12.5px;
+    color: #1e1b2e;
+}
+.fx-item .fx-name { font-weight: 700; }
+.fx-item .fx-amt { margin-left: auto; font-weight: 700; color: #0e7490; font-variant-numeric: tabular-nums; }
+.fx-empty { font-size: 11.5px; color: #6d6785; padding: 4px 2px 6px; }
+
+/* 固定支出带入弹窗 */
+.fx-pick-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow: auto; }
+.fx-pick-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(46, 38, 100, 0.12);
+    font-size: 12.5px;
+    color: #1e1b2e;
+    cursor: pointer;
+}
+.fx-pick-row:hover { border-color: rgba(210, 53, 125, 0.35); }
+.fx-pick-row input { width: auto; margin: 0; cursor: pointer; }
+.fx-pick-row .fx-name { font-weight: 700; }
+.fx-pick-row .fx-amt { margin-left: auto; font-weight: 700; color: #0e7490; font-variant-numeric: tabular-nums; }
+.fx-pick-row .fx-done { font-size: 10.5px; color: #b45309; white-space: nowrap; }
+
+/* 月报：开销科目 + 环比同比 */
+.v67-report-extra { margin-top: 2px; }
+.v67-sub-note { font-size: 10.5px; color: #5b5573; margin: 4px 0 2px; }
+.v67-cmp { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.v67-cmp-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr .72fr 1fr .72fr;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #3b3556;
+    font-variant-numeric: tabular-nums;
+}
+.v67-cmp-row.head {
+    font-size: 10.5px;
+    color: #5b5573;
+    font-weight: 600;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+.v67-cmp-row:not(.head) {
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(46, 38, 100, 0.1);
+}
+.v67-cmp-row > span { text-align: right; }
+.v67-cmp-row > span:first-child { text-align: left; font-weight: 700; color: #1e1b2e; }
+.v67-cmp-row .up { color: #0891b2; font-weight: 700; }
+.v67-cmp-row .down { color: #dc2626; font-weight: 700; }
+.v67-cmp-row .flat { color: #6d6785; }
+
+@media print {
+    .debt-aging-wrap, .v67-cmp-row:not(.head) { background: #fff !important; box-shadow: none !important; }
+}
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -5333,6 +5509,25 @@
                             <label>业务描述</label>
                             <textarea id="businessDesc" rows="3" placeholder="详细描述业务内容..."></textarea>
                         </div>
+                        <div class="form-group">
+                            <label>开销科目（有支出时选）</label>
+                            <div class="cat-row">
+                                <select id="otherCategory">
+                                    <option value="">未分类</option>
+                                    <option value="房租">房租</option>
+                                    <option value="工资">工资</option>
+                                    <option value="水电">水电</option>
+                                    <option value="物流快递">物流快递</option>
+                                    <option value="招待">招待</option>
+                                    <option value="维修">维修</option>
+                                    <option value="采购进货">采购进货</option>
+                                    <option value="税费">税费</option>
+                                    <option value="办公">办公</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                                <button type="button" class="mini-btn" onclick="openFixedExpensePicker()">⚙️ 固定支出 / 一键带入</button>
+                            </div>
+                        </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>收入金额 (元)</label>
@@ -5636,6 +5831,8 @@
                     </div>
                 </div>
 
+                <div id="debtAging" class="debt-aging-wrap"></div>
+
                 <div class="cust-grid">
                     <div class="panel-box">
                         <h3>👥 名单</h3>
@@ -5835,10 +6032,34 @@
                 <p class="set-desc" style="margin-top:8px">低于预警值的交易在明细里以 ⚠️ 标黄，方便复核。分红比例会同步到概览、明细、分红页与月报的所有数字。<br>本月利润目标填 <b>0</b> 表示不设目标，概览页会隐藏进度条；不填则按默认 ¥10,000 计算。</p>
             </div>
 
+            <div class="panel-box" id="fixedExpensePanel">
+                <h3>🧾 固定支出 <span class="dv-side-tip" style="margin-left:8px;padding:2px 8px;font-size:10px">每月一键带入记一笔</span></h3>
+                <div class="form-mini" style="margin-bottom:10px;grid-template-columns:1.2fr .8fr .7fr auto">
+                    <input type="text" id="fxName" placeholder="名称，如房租 / 员工工资">
+                    <select id="fxCategory">
+                        <option value="房租">房租</option>
+                        <option value="工资">工资</option>
+                        <option value="水电">水电</option>
+                        <option value="物流快递">物流快递</option>
+                        <option value="招待">招待</option>
+                        <option value="维修">维修</option>
+                        <option value="采购进货">采购进货</option>
+                        <option value="税费">税费</option>
+                        <option value="办公">办公</option>
+                        <option value="其他">其他</option>
+                    </select>
+                    <input type="number" id="fxAmount" placeholder="金额" step="0.01" min="0">
+                    <button class="mini-btn ok" onclick="addFixedExpense()">＋ 添加</button>
+                </div>
+                <div id="fixedExpList" class="fx-list"></div>
+                <p class="set-desc" style="margin-top:8px">在「记一笔」选其他业务时，点「固定支出 / 一键带入」可把这些支出按当天或指定日期批量记入；本月已经记过的项目会标注并默认不勾选。</p>
+            </div>
+
             <div class="panel-box">
                 <h3>⌨️ 键盘快捷键</h3>
                 <p class="set-desc">电脑端专用，录入时手不用离开键盘。</p>
-                <div class="set-row"><span><kbd>Alt</kbd> + <kbd>1</kbd>～<kbd>7</kbd></span><b>切换页面（概览 / 记一笔 / 明细 / 分红 / 客户 / 库存 / 数据）</b></div>
+                <div class="set-row"><span><kbd>Alt</kbd> + <kbd>1</kbd>～<kbd>8</kbd></span><b>切换页面（概览 / 记一笔 / 明细 / 分红 / 客户 / 库存 / 商品 / 数据）</b></div>
+                <div class="set-row"><span><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><b>撤销最近一次删除（从回收站恢复）</b></div>
                 <div class="set-row"><span><kbd>Ctrl</kbd> + <kbd>S</kbd></span><b>表单内＝提交本笔；其他位置＝完整备份</b></div>
                 <div class="set-row"><span><kbd>Enter</kbd></span><b>表单内直接提交</b></div>
                 <div class="set-row"><span><kbd>/</kbd></span><b>跳到交易明细并聚焦搜索框</b></div>
@@ -6232,6 +6453,7 @@
             dividend: ['股东分红', '累计利润计提，亏损自动冲抵'],
             customers: ['客户账本', '客户与供货商的欠款、结清一目了然'],
             inventory: ['库存台账', '在库机器、成本与售出情况'],
+            products: ['商品档案', '商品与服务档案、分类与加权成本'],
             data: ['数据管理', '备份、回收站、目标、密码与主题']
         };
         function switchView(view) {
@@ -6399,6 +6621,7 @@
                 setField('otherCostOther', t.otherCost || 0);
                 setField('customerName', t.customerName || '');
                 setField('otherRemark', t.remark || '');
+                setSelectValue('otherCategory', t.expenseCategory || '');
             }
             switchView('record');
             calculatePreview();
@@ -6672,7 +6895,8 @@
         function showShortcuts() {
             openModal('⌨️ 快捷键', `
                 <div style="font-size:12.5px;line-height:2.1;color:#3b3556">
-                    <div><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>7</kbd> 切换页面</div>
+                    <div><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>8</kbd> 切换页面（含商品档案）</div>
+                    <div><kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销最近一次删除</div>
                     <div><kbd>Ctrl</kbd> + <kbd>S</kbd> 表单内提交本笔 / 其他位置完整备份</div>
                     <div><kbd>Enter</kbd> 表单内提交</div>
                     <div><kbd>Ctrl</kbd> + <kbd>K</kbd> 打开全局搜索</div>
@@ -6685,7 +6909,7 @@
         }
 
         // 全局快捷键
-        const VIEW_KEYS = ['dashboard', 'record', 'records', 'dividend', 'customers', 'inventory', 'data'];
+        const VIEW_KEYS = ['dashboard', 'record', 'records', 'dividend', 'customers', 'inventory', 'products', 'data'];
         document.addEventListener('keydown', function (e) {
             const el = e.target || {};
             const tag = (el.tagName || '').toLowerCase();
@@ -6700,7 +6924,7 @@
                 }
                 return;
             }
-            if (e.altKey && /^[1-7]$/.test(e.key || '')) {
+            if (e.altKey && /^[1-8]$/.test(e.key || '')) {
                 e.preventDefault();
                 switchView(VIEW_KEYS[Number(e.key) - 1]);
                 return;
@@ -7021,6 +7245,7 @@
                 trade.otherCost = parseFloat(document.getElementById('otherCostOther').value) || 0;
                 trade.customerName = document.getElementById('customerName').value || '';
                 trade.remark = document.getElementById('otherRemark').value || '';
+                trade.expenseCategory = (document.getElementById('otherCategory') || {}).value || '';
                 trade.profit = trade.incomeAmount - trade.expenseAmount - trade.shippingCost - trade.otherCost;
             }
             
@@ -7248,6 +7473,7 @@
                 } else {
                     businessTag = `<span class="business-type-tag business-other">📦 其他</span>`;
                     detail = `<strong>${escapeHtml(trade.businessName || '其他业务')}</strong>`;
+                    if (trade.expenseCategory) detail += ` <span class="cat-tag">${escapeHtml(trade.expenseCategory)}</span>`;
                     if (trade.businessDesc) {
                         detail += `<br><span style="color:#6c6684;font-size:12px;">${escapeHtml(trade.businessDesc.substring(0, 30))}${trade.businessDesc.length > 30 ? '...' : ''}</span>`;
                     }
@@ -8294,6 +8520,7 @@
                 setField('otherCostOther', t.otherCost || 0);
                 setField('customerName', t.customerName || '');
                 setField('otherRemark', t.remark || '');
+                setSelectValue('otherCategory', t.expenseCategory || '');
             }
             pendingPhotoId = t.photoId || null;
             photoDirty = false;
@@ -8323,7 +8550,7 @@
                 ['brand', 'model', 'storage', 'color', 'buyPrice', 'sellPrice', 'sellPriceAgent', 'ownerPrice', 'ownerCost', 'ownerName', 'shippingCost', 'otherCost', 'remark']
                     .forEach(id => snap[id] = document.getElementById(id).value);
             } else {
-                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark']
+                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark', 'otherCategory']
                     .forEach(id => snap[id] = document.getElementById(id).value);
             }
             return snap;
@@ -8351,7 +8578,7 @@
                 ['brand', 'model', 'storage', 'color', 'buyPrice', 'sellPrice', 'sellPriceAgent', 'ownerPrice', 'ownerCost', 'ownerName', 'shippingCost', 'otherCost', 'remark']
                     .forEach(id => { if (s[id] !== undefined) setField(id, s[id]); });
             } else {
-                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark']
+                ['businessName', 'businessDesc', 'incomeAmount', 'expenseAmount', 'shippingCostOther', 'otherCostOther', 'customerName', 'otherRemark', 'otherCategory']
                     .forEach(id => { if (s[id] !== undefined) setField(id, s[id]); });
             }
             calculatePreview();
@@ -11415,5 +11642,553 @@
     })();
     </script>
 
+<script>
+/* ========================================================
+   v67：欠款部分还款 / 账龄 / 催款文案
+        + 其他业务开销科目、固定支出（设置 + 一键带入）
+        + 月报环比 / 同比 + 开销科目汇总
+        + 快捷键补漏（Alt+8 商品档案、Ctrl+Z 撤销上一次删除）
+   ======================================================== */
+(function () {
+    'use strict';
+    var win = window;
+
+    function todayStr() { return toDateStr(new Date()); }
+    function money(v) { return '¥' + (Number(v) || 0).toFixed(2); }
+    function esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function round2(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+
+    /* ---------------- 欠款：已还 / 余额 / 账龄 ---------------- */
+    win.debtPaid = function (d) {
+        if (!d) return 0;
+        if (d.settled) return num(d.amount);
+        return (d.payments || []).reduce(function (s, p) { return s + num(p.amount); }, 0);
+    };
+    win.debtLeft = function (d) {
+        if (!d) return 0;
+        if (d.settled) return 0;
+        var left = num(d.amount) - win.debtPaid(d);
+        return left > 0 ? round2(left) : 0;
+    };
+    win.debtAgeDays = function (d) {
+        if (!d || d.settled) return 0;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d.date || ''));
+        if (!m) return 0;
+        var now = new Date();
+        var todayTs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var ts = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+        return Math.max(0, Math.floor((todayTs - ts) / 86400000));
+    };
+    function ageCls(days) { return days > 90 ? 'a90' : (days > 60 ? 'a60' : (days > 30 ? 'a30' : '')); }
+    function ageTag(d, text) {
+        var days = win.debtAgeDays(d);
+        if (!days) return '';
+        return '<span class="debt-age ' + ageCls(days) + '">' + (text || ('已欠 ' + days + ' 天')) + '</span>';
+    }
+
+    /* ---------------- 账龄分布条 ---------------- */
+    win.renderDebtAging = function () {
+        var box = document.getElementById('debtAging');
+        if (!box) return;
+        var buckets = [
+            { key: 'lv0', label: '未逾期 ≤30 天', max: 30, sum: 0, cnt: 0 },
+            { key: 'lv1', label: '31–60 天', max: 60, sum: 0, cnt: 0 },
+            { key: 'lv2', label: '61–90 天', max: 90, sum: 0, cnt: 0 },
+            { key: 'lv3', label: '90 天以上', max: 1e9, sum: 0, cnt: 0 }
+        ];
+        debts.forEach(function (d) {
+            if (d.settled) return;
+            var left = win.debtLeft(d);
+            if (left <= 0) return;
+            var days = win.debtAgeDays(d);
+            var b = buckets[3];
+            for (var i = 0; i < buckets.length; i++) { if (days <= buckets[i].max) { b = buckets[i]; break; } }
+            b.sum += left; b.cnt++;
+        });
+        box.innerHTML = '<div class="debt-aging-title">⏳ 未结欠款账龄分布（应收 + 应付）</div>' +
+            '<div class="debt-aging-row">' + buckets.map(function (b) {
+                return '<div class="debt-age-chip ' + b.key + '">' +
+                    '<span class="da-label">' + b.label + '</span>' +
+                    '<b class="da-val">¥' + b.sum.toFixed(2) + '</b>' +
+                    '<span class="da-cnt">' + b.cnt + ' 笔未结</span>' +
+                '</div>';
+            }).join('') + '</div>';
+    };
+
+    /* ---------------- 客户列表 / 明细 / 全部流水 ---------------- */
+    win.renderCustomers = function () {
+        var list = document.getElementById('custList');
+        if (!list) return;
+        var recv = 0, pay = 0;
+        debts.forEach(function (d) {
+            if (d.settled) return;
+            var left = win.debtLeft(d);
+            if (d.dir === 'in') recv += left; else pay += left;
+        });
+        function setTxt(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+        setTxt('custReceivable', money(recv));
+        setTxt('custPayable', money(pay));
+        setTxt('custCount', customers.length);
+        setTxt('custSettled', debts.filter(function (d) { return d.settled; }).length);
+        if (customers.length && !customers.some(function (c) { return String(c.id) === String(activeCustomerId); })) {
+            activeCustomerId = customers[0].id;
+        }
+        if (!customers.length) {
+            list.innerHTML = '<div class="dv-empty">还没有客户，先在上方添加</div>';
+        } else {
+            list.innerHTML = customers.map(function (c) {
+                var mine = debts.filter(function (d) { return String(d.customerId) === String(c.id) && !d.settled; });
+                var bal = mine.reduce(function (s, d) { return s + (d.dir === 'in' ? win.debtLeft(d) : -win.debtLeft(d)); }, 0);
+                var maxAge = 0;
+                mine.forEach(function (d) { var a = win.debtAgeDays(d); if (a > maxAge) maxAge = a; });
+                var age = maxAge > 0
+                    ? '<span class="debt-age ' + ageCls(maxAge) + '" title="最久未结欠款已过 ' + maxAge + ' 天">' + maxAge + '天</span>'
+                    : '';
+                return '<div class="cust-item ' + (String(activeCustomerId) === String(c.id) ? 'active' : '') + '" onclick="selectCustomer(\'' + c.id + '\')">' +
+                    '<div class="cust-avatar">' + (c.type === 'supplier' ? '🏭' : '👤') + '</div>' +
+                    '<div style="min-width:0">' +
+                        '<div class="cust-name">' + esc(c.name) + '</div>' +
+                        '<div class="cust-sub">' + (c.type === 'supplier' ? '供货商' : '客户') + (c.phone ? ' · ' + esc(c.phone) : '') + (age ? ' ' + age : '') + '</div>' +
+                    '</div>' +
+                    '<button class="mini-btn" style="padding:2px 7px;font-size:11px;flex:0 0 auto" title="改名" onclick="event.stopPropagation();renameCustomer(\'' + c.id + '\')">✏️</button>' +
+                    '<div class="cust-bal ' + (bal > 0 ? 'pos' : (bal < 0 ? 'neg' : 'zero')) + '">' + (bal ? (bal > 0 ? '欠 ¥' : '付 ¥') + Math.abs(bal).toFixed(0) : '已清') + '</div>' +
+                '</div>';
+            }).join('');
+        }
+        win.renderDebtAging();
+        win.renderCustomerDetail();
+        win.renderAllDebts();
+    };
+
+    win.renderCustomerDetail = function () {
+        var box = document.getElementById('custDetail');
+        var title = document.getElementById('custDetailTitle');
+        if (!box) return;
+        var c = customers.filter(function (x) { return String(x.id) === String(activeCustomerId); })[0];
+        if (!c) {
+            box.innerHTML = '<div class="dv-empty">先在左侧选择一个客户</div>';
+            if (title) title.textContent = '📒 欠款流水';
+            return;
+        }
+        if (title) title.textContent = '📒 ' + c.name + ' · 欠款流水';
+        var rows = debts.filter(function (d) { return String(d.customerId) === String(c.id); })
+            .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        var bal = rows.filter(function (d) { return !d.settled; }).reduce(function (s, d) {
+            return s + (d.dir === 'in' ? win.debtLeft(d) : -win.debtLeft(d));
+        }, 0);
+        var oldest = 0;
+        rows.forEach(function (d) {
+            if (d.settled) return;
+            var a = win.debtAgeDays(d);
+            if (a > oldest) oldest = a;
+        });
+        var rowsHtml = rows.length ? rows.map(function (d) {
+            var left = win.debtLeft(d), paid = win.debtPaid(d), settled = !!d.settled;
+            var sub = (paid > 0 && !settled) ? '<span class="dr-pay">已还 ' + money(paid) + ' · 余 ' + money(left) + '</span>' : '';
+            return '<div class="debt-row ' + (settled ? 'settled' : '') + '">' +
+                '<span class="dr-date">' + esc(d.date) + '</span>' +
+                '<span class="debt-dir ' + (d.dir === 'in' ? 'in' : 'out') + '">' + (d.dir === 'in' ? '应收' : '应付') + '</span>' +
+                '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(d.note || '-') + '</span>' +
+                sub +
+                (settled ? '' : ageTag(d)) +
+                '<span class="dr-amt">' + money(d.amount) + '</span>' +
+                (settled
+                    ? '<span style="font-size:10px;color:#0e7490">已结清</span>'
+                    : '<button class="mini-btn ok" onclick="openRepayDebt(\'' + d.id + '\')">还款</button>' +
+                      '<button class="mini-btn" onclick="settleDebt(\'' + d.id + '\')">结清</button>') +
+                '<button class="mini-btn danger" onclick="removeDebt(\'' + d.id + '\')">删</button>' +
+            '</div>';
+        }).join('') : '<div class="dv-empty">暂无欠款记录</div>';
+
+        box.innerHTML =
+            '<div class="form-mini" style="margin-bottom:10px">' +
+                '<select id="debtDir">' +
+                    '<option value="in">应收（对方欠我）</option>' +
+                    '<option value="out">应付（我欠对方）</option>' +
+                '</select>' +
+                '<input type="number" id="debtAmount" placeholder="金额" step="0.01">' +
+                '<input type="date" id="debtDate" value="' + todayStr() + '">' +
+                '<input type="text" id="debtNote" placeholder="事由 / 备注">' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">' +
+                '<button class="mini-btn ok" onclick="addDebt(\'' + c.id + '\')">＋ 记一笔欠款</button>' +
+                '<button class="mini-btn" onclick="copyDunText(\'' + c.id + '\')">📋 复制催款文案</button>' +
+                '<button class="mini-btn danger" onclick="deleteCustomer(\'' + c.id + '\')">删除该客户</button>' +
+                '<span style="margin-left:auto;font-size:11.5px;color:#6d6785">净欠：<b style="color:' + (bal > 0 ? '#dc2626' : '#0e7490') + '">¥' + Math.abs(bal).toFixed(2) + '</b>' +
+                (oldest > 30 ? ' <span class="debt-age ' + ageCls(oldest) + '">最久 ' + oldest + ' 天</span>' : '') + '</span>' +
+            '</div>' +
+            '<div>' + rowsHtml + '</div>';
+    };
+
+    win.renderAllDebts = function () {
+        var box = document.getElementById('debtAll');
+        if (!box) return;
+        var rows = debts.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 10);
+        if (!rows.length) { box.innerHTML = '<div class="dv-empty">还没有欠款记录</div>'; return; }
+        box.innerHTML = rows.map(function (d) {
+            var c = customers.filter(function (x) { return String(x.id) === String(d.customerId); })[0];
+            var paid = win.debtPaid(d), left = win.debtLeft(d);
+            var status = d.settled ? '已结清' : (paid > 0 ? '余 ' + money(left) : '未结');
+            var color = d.settled ? '#0e7490' : '#b45309';
+            return '<div class="debt-row ' + (d.settled ? 'settled' : '') + '">' +
+                '<span class="dr-date">' + esc(d.date) + '</span>' +
+                '<span class="da-name">' + esc(c ? c.name : '未知') + '</span>' +
+                '<span class="debt-dir ' + (d.dir === 'in' ? 'in' : 'out') + '">' + (d.dir === 'in' ? '应收' : '应付') + '</span>' +
+                '<span class="da-note">' + esc(d.note || '-') + '</span>' +
+                (d.settled ? '' : ageTag(d)) +
+                '<span class="dr-amt">' + money(d.amount) + '</span>' +
+                '<span class="da-status" style="color:' + color + '">' + status + '</span>' +
+            '</div>';
+        }).join('');
+    };
+
+    /* ---------------- 结清 / 部分还款 ---------------- */
+    win.settleDebt = function (id) {
+        var d = debts.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!d || d.settled) return;
+        var left = win.debtLeft(d);
+        if (left > 0.005) {
+            d.payments = d.payments || [];
+            d.payments.push({ id: uid(), date: todayStr(), amount: round2(left), note: '结清' });
+        }
+        d.settled = true;
+        d.settledAt = todayStr();
+        persist();
+        win.renderCustomers();
+        showToast('已结清');
+    };
+
+    win.openRepayDebt = function (id) {
+        var d = debts.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!d || d.settled) return;
+        var c = customers.filter(function (x) { return String(x.id) === String(d.customerId); })[0];
+        var left = win.debtLeft(d);
+        openModal('💵 记一笔还款',
+            '<div style="font-size:12px;color:#5b5573;margin-bottom:10px">' + esc(c ? c.name : '客户') + ' · ' +
+                esc(d.note || (d.dir === 'in' ? '应收' : '应付')) + ' · 原金额 ' + money(d.amount) +
+                ' · 已还 ' + money(win.debtPaid(d)) + ' · <b style="color:#dc2626">待还 ' + money(left) + '</b></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+                '<label class="set-label">本次还款金额（元）<input type="number" id="repayAmount" step="0.01" min="0.01" value="' + left + '"></label>' +
+                '<label class="set-label">还款日期<input type="date" id="repayDate" value="' + todayStr() + '"></label>' +
+            '</div>' +
+            '<div class="form-group" style="margin-top:8px"><label>备注（可选）</label><input type="text" id="repayNote" placeholder="如：微信转账 / 现金"></div>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">' +
+                '<button class="mini-btn" onclick="closeModal()">取消</button>' +
+                '<button class="mini-btn ok" onclick="doRepayDebt(\'' + d.id + '\')">确认还款</button>' +
+            '</div>');
+        setTimeout(function () {
+            var el = document.getElementById('repayAmount');
+            if (el) { el.focus(); el.select(); }
+        }, 60);
+    };
+
+    win.doRepayDebt = function (id) {
+        var d = debts.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!d) return;
+        var amtEl = document.getElementById('repayAmount');
+        var amt = parseFloat(amtEl ? amtEl.value : '');
+        var dateEl = document.getElementById('repayDate');
+        var date = (dateEl && dateEl.value) || todayStr();
+        var noteEl = document.getElementById('repayNote');
+        var note = noteEl ? String(noteEl.value || '').trim() : '';
+        var left = win.debtLeft(d);
+        if (!isFinite(amt) || amt <= 0) return showToast('请填写正确的还款金额', true);
+        if (amt > left + 0.005) return showToast('还款金额不能超过待还余额 ' + money(left), true);
+        d.payments = d.payments || [];
+        d.payments.push({ id: uid(), date: date, amount: round2(amt), note: note });
+        var rest = round2(left - amt);
+        if (rest <= 0.005) { d.settled = true; d.settledAt = date; }
+        persist();
+        win.renderCustomers();
+        closeModal();
+        showToast(rest > 0.005 ? '已还 ' + money(amt) + '，还剩 ' + money(rest) : '已还 ' + money(amt) + '，该笔已结清');
+    };
+
+    /* ---------------- 催款文案 ---------------- */
+    function fallbackCopy(txt) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        } catch (e) { return false; }
+    }
+
+    win.copyDunText = function (custId) {
+        var c = customers.filter(function (x) { return String(x.id) === String(custId); })[0];
+        if (!c) return;
+        var mine = debts.filter(function (d) {
+            return String(d.customerId) === String(c.id) && !d.settled && win.debtLeft(d) > 0;
+        }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+        if (!mine.length) return showToast('该客户目前没有未结欠款');
+        var total = 0;
+        var lines = mine.map(function (d) {
+            var left = win.debtLeft(d), days = win.debtAgeDays(d);
+            total += left;
+            return '· ' + d.date + ' ' + (d.note || (d.dir === 'in' ? '欠款' : '应付')) + ' ¥' + left.toFixed(2) +
+                (days > 30 ? '（已过 ' + days + ' 天）' : '');
+        });
+        var txt = c.name + '，您好：\n' + lines.join('\n') +
+            '\n合计未结：¥' + total.toFixed(2) +
+            '\n方便的时候麻烦安排一下，谢谢！';
+        function done(ok) {
+            if (ok) showToast('催款文案已复制，可直接粘贴到微信');
+            else showToast('复制失败，请检查浏览器剪贴板权限', true);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(fallbackCopy(txt)); });
+        } else {
+            done(fallbackCopy(txt));
+        }
+    };
+
+    /* ---------------- 固定支出 ---------------- */
+    function fxList() {
+        if (!Array.isArray(settings.fixedExpenses)) settings.fixedExpenses = [];
+        return settings.fixedExpenses;
+    }
+
+    win.renderFixedExpenses = function () {
+        var box = document.getElementById('fixedExpList');
+        if (!box) return;
+        var items = fxList();
+        if (!items.length) {
+            box.innerHTML = '<div class="fx-empty">还没有固定支出。添加后，记一笔选「其他业务」时点「固定支出 / 一键带入」即可批量记账（如房租、工资、水电）。</div>';
+            return;
+        }
+        box.innerHTML = items.map(function (it) {
+            return '<div class="fx-item">' +
+                '<span class="fx-name">' + esc(it.name) + '</span>' +
+                '<span class="cat-tag">' + esc(it.category || '其他') + '</span>' +
+                '<span class="fx-amt">' + money(it.amount) + '</span>' +
+                '<button class="mini-btn danger" style="padding:2px 8px;font-size:11px" onclick="removeFixedExpense(\'' + it.id + '\')">删除</button>' +
+            '</div>';
+        }).join('');
+    };
+
+    win.addFixedExpense = function () {
+        var nameEl = document.getElementById('fxName');
+        var amtEl = document.getElementById('fxAmount');
+        var catEl = document.getElementById('fxCategory');
+        var name = nameEl ? String(nameEl.value || '').trim() : '';
+        var amount = parseFloat(amtEl ? amtEl.value : '');
+        var cat = (catEl && catEl.value) || '其他';
+        if (!name) return showToast('请填写固定支出名称', true);
+        if (!isFinite(amount) || amount <= 0) return showToast('请填写正确的金额', true);
+        fxList().push({ id: uid(), name: name, amount: round2(amount), category: cat });
+        if (nameEl) nameEl.value = '';
+        if (amtEl) amtEl.value = '';
+        persist();
+        win.renderFixedExpenses();
+        showToast('已添加固定支出：' + name);
+    };
+
+    win.removeFixedExpense = function (id) {
+        settings.fixedExpenses = fxList().filter(function (x) { return String(x.id) !== String(id); });
+        persist();
+        win.renderFixedExpenses();
+        showToast('已删除');
+    };
+
+    function fxRecordedThisMonth(it) {
+        var ym = todayStr().slice(0, 7);
+        return trades.some(function (t) {
+            return t.businessType !== 'phone' && t.date && t.date.slice(0, 7) === ym &&
+                String(t.businessName || '') === String(it.name) &&
+                t.remark === '固定支出' &&
+                num(t.expenseAmount) === num(it.amount) &&
+                String(t.expenseCategory || '') === String(it.category || '其他');
+        });
+    }
+
+    win.openFixedExpensePicker = function () {
+        var items = fxList();
+        if (!items.length) {
+            openModal('🧾 固定支出',
+                '<div style="font-size:12.5px;color:#5b5573;line-height:1.9;margin-bottom:12px">还没有设置固定支出。<br>先到「数据管理 → 🧾 固定支出」里添加房租、工资、水电等每月固定要花的项目，以后就能在这里一键带入。</div>' +
+                '<div style="text-align:right"><button class="mini-btn ok" onclick="closeModal();switchView(\'data\')">去设置</button></div>');
+            return;
+        }
+        var rows = items.map(function (it, i) {
+            var done = fxRecordedThisMonth(it);
+            return '<label class="fx-pick-row">' +
+                '<input type="checkbox" class="fx-pick-chk" data-idx="' + i + '"' + (done ? '' : ' checked') + '>' +
+                '<span class="fx-name">' + esc(it.name) + '</span>' +
+                '<span class="cat-tag">' + esc(it.category || '其他') + '</span>' +
+                '<span class="fx-amt">' + money(it.amount) + '</span>' +
+                (done ? '<span class="fx-done">本月已记</span>' : '') +
+            '</label>';
+        }).join('');
+        openModal('🧾 带入固定支出',
+            '<div class="fx-pick-list">' + rows + '</div>' +
+            '<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">' +
+                '<label class="set-label" style="flex:0 0 auto">记账日期 <input type="date" id="fxDate" value="' + todayStr() + '" style="margin-left:6px"></label>' +
+                '<span style="font-size:11px;color:#5b5573">勾选的每项会生成一笔「其他业务」支出</span>' +
+                '<button class="mini-btn ok" style="margin-left:auto" onclick="applyFixedExpenses()">带入所选</button>' +
+            '</div>');
+    };
+
+    win.applyFixedExpenses = function () {
+        var items = fxList();
+        var dateEl = document.getElementById('fxDate');
+        var date = (dateEl && dateEl.value) || todayStr();
+        var chks = document.querySelectorAll('.fx-pick-chk');
+        var picked = [];
+        for (var i = 0; i < chks.length; i++) {
+            if (chks[i].checked) {
+                var it = items[Number(chks[i].getAttribute('data-idx'))];
+                if (it) picked.push(it);
+            }
+        }
+        if (!picked.length) return showToast('请先勾选要带入的项目', true);
+        picked.forEach(function (it) {
+            var amt = num(it.amount);
+            trades.unshift({
+                id: uid(),
+                date: date,
+                businessType: 'other',
+                businessName: it.name,
+                businessDesc: '固定支出 · 每月自动带入',
+                incomeAmount: 0,
+                expenseAmount: amt,
+                shippingCost: 0,
+                otherCost: 0,
+                customerName: '',
+                remark: '固定支出',
+                expenseCategory: it.category || '其他',
+                profit: -amt
+            });
+        });
+        persist();
+        try { renderTrades(); } catch (e) {}
+        try { updateStats(); } catch (e) {}
+        try { updateDividendList(); } catch (e) {}
+        try { renderDashboardCharts(); } catch (e) {}
+        closeModal();
+        showToast('已带入 ' + picked.length + ' 笔固定支出');
+    };
+
+    /* ---------------- 月报：开销科目汇总 + 环比 / 同比 ---------------- */
+    var origRenderReport = win.renderReport;
+    win.renderReport = function () {
+        if (typeof origRenderReport === 'function') origRenderReport.apply(this, arguments);
+        var body = document.getElementById('reportBody');
+        if (!body) return;
+        var old = body.querySelector('.v67-report-extra');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var ym = (typeof reportMonth === 'string' && reportMonth) ? reportMonth : todayStr().slice(0, 7);
+        function ymOf(y, m) {
+            while (m < 1) { m += 12; y--; }
+            while (m > 12) { m -= 12; y++; }
+            return y + '-' + (m < 10 ? '0' : '') + m;
+        }
+        var parts = ym.split('-');
+        var Y = Number(parts[0]) || new Date().getFullYear();
+        var M = Number(parts[1]) || (new Date().getMonth() + 1);
+        function stat(key) {
+            var list = trades.filter(function (t) { return t.date && t.date.slice(0, 7) === key; });
+            var income = list.reduce(function (s, t) {
+                return s + (t.businessType === 'phone' ? num(t.sellPrice) : num(t.incomeAmount));
+            }, 0);
+            var profit = list.reduce(function (s, t) { return s + num(t.profit); }, 0);
+            var days = {};
+            list.forEach(function (t) { days[t.date] = 1; });
+            return { list: list, count: list.length, income: income, profit: profit, days: Object.keys(days).length };
+        }
+        var cur = stat(ym), prev = stat(ymOf(Y, M - 1)), yoy = stat(ymOf(Y - 1, M));
+        function delta(c, p) {
+            if (!p) return c ? { text: '新增', cls: 'up' } : { text: '—', cls: 'flat' };
+            var r = (c - p) / Math.abs(p) * 100;
+            if (!isFinite(r)) return { text: '—', cls: 'flat' };
+            if (Math.abs(r) < 0.05) return { text: '持平', cls: 'flat' };
+            return { text: (r > 0 ? '+' : '') + r.toFixed(1) + '%', cls: r > 0 ? 'up' : 'down' };
+        }
+        function cmpRow(lbl, f, fmt) {
+            var cv = f(cur), pv = f(prev), yv = f(yoy);
+            var d1 = delta(cv, pv), d2 = delta(cv, yv);
+            return '<div class="v67-cmp-row">' +
+                '<span>' + lbl + '</span>' +
+                '<span>' + fmt(cv) + '</span>' +
+                '<span>' + fmt(pv) + '</span>' +
+                '<span class="' + d1.cls + '">' + d1.text + '</span>' +
+                '<span>' + fmt(yv) + '</span>' +
+                '<span class="' + d2.cls + '">' + d2.text + '</span>' +
+            '</div>';
+        }
+        var fMoney = function (v) { return '¥' + (Number(v) || 0).toFixed(2); };
+        var fInt = function (v) { return String(v); };
+        var compareHtml =
+            '<div class="rep-sub">月度对比（环比 / 同比）</div>' +
+            '<div class="v67-cmp">' +
+                '<div class="v67-cmp-row head"><span>指标</span><span>' + ym + '</span><span>' + ymOf(Y, M - 1) + '</span><span>环比</span><span>' + ymOf(Y - 1, M) + '</span><span>同比</span></div>' +
+                cmpRow('净利润', function (x) { return x.profit; }, fMoney) +
+                cmpRow('收入', function (x) { return x.income; }, fMoney) +
+                cmpRow('交易笔数', function (x) { return x.count; }, fInt) +
+                cmpRow('营业天数', function (x) { return x.days; }, fInt) +
+            '</div>';
+
+        var catSum = {}, catTotal = 0;
+        cur.list.forEach(function (t) {
+            if (t.businessType === 'phone') return;
+            var e = num(t.expenseAmount);
+            if (e <= 0) return;
+            var k = t.expenseCategory || '未分类';
+            catSum[k] = (catSum[k] || 0) + e;
+            catTotal += e;
+        });
+        var cats = Object.keys(catSum).sort(function (a, b) { return catSum[b] - catSum[a]; });
+        var maxCat = cats.length ? catSum[cats[0]] : 1;
+        var catHtml = '<div class="rep-sub">开销科目汇总（其他 / 酒水业务支出）</div>' +
+            (cats.length
+                ? cats.map(function (k) {
+                    return '<div class="rep-row">' +
+                        '<span style="width:72px">' + esc(k) + '</span>' +
+                        '<div class="dv-track" style="flex:1"><div class="dv-fill" style="width:' + Math.max(3, catSum[k] / maxCat * 100) + '%"></div></div>' +
+                        '<span class="rr-val">¥' + catSum[k].toFixed(2) + '</span>' +
+                        '<span style="width:54px;text-align:right;color:#5b5573">' + (catTotal > 0 ? (catSum[k] / catTotal * 100).toFixed(1) : '0') + '%</span>' +
+                    '</div>';
+                }).join('') + '<div class="v67-sub-note">科目合计 ¥' + catTotal.toFixed(2) + '（不含运费与其他成本；未选科目的支出计为「未分类」）</div>'
+                : '<div class="dv-empty">该月暂无分类支出</div>');
+
+        var wrap = document.createElement('div');
+        wrap.className = 'v67-report-extra';
+        wrap.innerHTML = catHtml + compareHtml;
+        body.appendChild(wrap);
+    };
+
+    /* ---------------- Ctrl+Z 撤销上一次删除 ---------------- */
+    document.addEventListener('keydown', function (e) {
+        if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+        if (String(e.key || '').toLowerCase() !== 'z') return;
+        var el = e.target || {};
+        var tag = String(el.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable) return;
+        var mask = document.getElementById('modalMask');
+        if (mask && mask.classList.contains('show')) return;
+        if (!trash.length) return;
+        e.preventDefault();
+        if (typeof restoreLastDeleted === 'function') restoreLastDeleted();
+    });
+
+    /* ---------------- 启动 ---------------- */
+    function boot() {
+        try { win.renderFixedExpenses(); } catch (e) {}
+        try { win.renderCustomers(); } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+    setTimeout(boot, 350);
+})();
+
+</script>
 </body>
 </html>
