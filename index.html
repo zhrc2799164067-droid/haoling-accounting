@@ -4465,6 +4465,426 @@
     .nav-item:hover { transform: none; }
 }
 
+
+        /* ==== v66 ==== */
+/* ============================================================
+   v66 首页排版重做层 —— 去重复、强聚焦
+   结构：Hero（本期净利润 + 收支构成 + 本月目标）
+         → 业务拆解（占比条 + 三业务卡片 + 分红/留存）
+         → 利润趋势 + 最近交易
+         → 经营速览 / 本月vs上月 / 品牌TOP5 / 每日分红
+   ============================================================ */
+
+/* ---------- 1) Hero：头部行 + 左右两栏 ---------- */
+.hero-panel {
+    display: block;
+}
+.hero-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+.hero-eyebrow .hero-tip {
+    margin-left: 2px;
+}
+.hero-top .hero-ranges {
+    align-self: center;
+}
+.hero-body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+.hero-side {
+    padding-left: 22px;
+    border-left: 1px dashed rgba(46, 38, 100, 0.14);
+    gap: 10px;
+}
+.hero-side-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5b5573;
+    letter-spacing: 0.3px;
+}
+.hero-side-head i {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #8a84a0;
+}
+.hero-meters {
+    gap: 8px;
+    margin-top: 0;
+}
+.hero-goal {
+    margin-top: 4px;
+    padding: 10px 12px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(46, 38, 100, 0.08);
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+}
+.hero-goal:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(217, 119, 6, 0.32);
+}
+.hero-goal .goal-head { margin-bottom: 6px; }
+.hero-goal .goal-track { background: rgba(46, 38, 100, 0.08); }
+.hero-goal .goal-sub {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #6c6684;
+    line-height: 1.5;
+}
+
+/* ---------- 2) 业务拆解 ---------- */
+.biz-panel {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    padding: 18px 22px 16px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle 420px at 100% 0%, rgba(6, 182, 212, 0.07), transparent 70%),
+        linear-gradient(170deg, rgba(255, 255, 255, 0.96), rgba(250, 248, 255, 0.84));
+    border: 1px solid rgba(46, 38, 100, 0.12);
+    box-shadow: 0 16px 36px -26px rgba(40, 30, 90, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+.biz-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.biz-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.biz-title-wrap h3 {
+    font-size: 15px;
+    margin: 0;
+    color: #1e1b2e;
+}
+.biz-sub {
+    font-size: 11.5px;
+    color: #6c6684;
+}
+.biz-tip {
+    font-size: 11px;
+    color: #8a84a0;
+    cursor: help;
+    white-space: nowrap;
+    padding-top: 2px;
+}
+.biz-bar {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+    margin-bottom: 14px;
+    border-radius: 99px;
+    background: rgba(46, 38, 100, 0.07);
+    overflow: hidden;
+}
+.biz-seg {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.22, 0.9, 0.28, 1);
+    min-width: 0;
+}
+.biz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.biz-card {
+    --biz-rgb: 124, 58, 237;
+    --biz: #7c3aed;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    font-family: inherit;
+    padding: 14px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    border: 1px solid rgba(46, 38, 100, 0.10);
+    background: linear-gradient(165deg, rgba(var(--biz-rgb), 0.10), rgba(255, 255, 255, 0.94) 46%, rgba(255, 255, 255, 0.80));
+    box-shadow: 0 10px 24px -18px rgba(40, 30, 90, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.biz-card[data-tone="phone"] { --biz-rgb: 37, 99, 235; --biz: #2563eb; }
+.biz-card[data-tone="liquor"] { --biz-rgb: 124, 58, 237; --biz: #7c3aed; }
+.biz-card[data-tone="other"] { --biz-rgb: 210, 53, 125; --biz: #d2357d; }
+.biz-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(var(--biz-rgb), 0.36);
+    box-shadow: 0 18px 34px -18px rgba(var(--biz-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.biz-card:active { transform: translateY(-1px) scale(0.996); }
+.bc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.bc-ico {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--biz);
+    background: rgba(var(--biz-rgb), 0.14);
+    box-shadow: inset 0 0 0 1px rgba(var(--biz-rgb), 0.22);
+}
+.bc-ico svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.bc-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e1b2e;
+    white-space: nowrap;
+}
+.bc-cnt {
+    margin-left: auto;
+    flex: none;
+    font-size: 11px;
+    color: #6c6684;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(46, 38, 100, 0.08);
+    border-radius: 99px;
+    padding: 2px 8px;
+    white-space: nowrap;
+}
+.bc-profit {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+    color: var(--biz);
+    font-variant-numeric: tabular-nums;
+}
+.bc-profit.neg { color: #dc2626; }
+.bc-share {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #6c6684;
+}
+.bc-share-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(46, 38, 100, 0.08);
+    overflow: hidden;
+}
+.bc-share-track i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, rgba(var(--biz-rgb), 0.5), rgba(var(--biz-rgb), 1));
+    transition: width 0.6s ease;
+}
+.bc-share em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--biz);
+    min-width: 30px;
+    text-align: right;
+}
+.bc-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(46, 38, 100, 0.10);
+}
+.bc-metrics span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: #6c6684;
+    white-space: nowrap;
+}
+.bc-metrics b {
+    font-weight: 600;
+    color: #3b3556;
+    font-variant-numeric: tabular-nums;
+}
+.biz-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(46, 38, 100, 0.10);
+    font-size: 11px;
+    color: #6c6684;
+    line-height: 1.7;
+}
+.biz-foot b { color: #1e1b2e; font-weight: 600; }
+.bf-link {
+    margin-left: 6px;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7c3aed;
+    cursor: pointer;
+}
+.bf-link:hover { text-decoration: underline; }
+
+/* ---------- 3) 趋势 + 最近交易 ---------- */
+.v66-row-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 16px;
+}
+.v66-row-main .chart-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.v66-row-main .recent-card {
+    padding: 18px 20px;
+}
+.v66-row-main .recent-list {
+    flex: 1 1 auto;
+}
+/* 趋势卡加高，让柱体更饱满，与右侧「最近交易」高度基本齐平 */
+.v66-row-main .trend-card .bar-chart {
+    flex: 1 1 auto;
+    height: 260px;
+}
+.v66-row-main .trend-card .bar-chart.line-mode {
+    display: flex;
+    align-items: center;
+    height: 260px;
+}
+.v66-row-main .trend-card .bar-chart.line-mode .trend-line {
+    width: 100%;
+}
+
+/* ---------- 4) 四张洞察小卡 ---------- */
+.v66-row-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+.v66-row-cards .chart-card {
+    min-width: 0;
+}
+.v66-mini {
+    padding: 16px 16px 14px;
+}
+.v66-mini h3 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+.v66-mini .chart-sub {
+    margin-bottom: 10px;
+    font-size: 11px;
+}
+.v66-mini .mom-row {
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr) 56px;
+    gap: 4px;
+    font-size: 11.5px;
+}
+.v66-mini .mom-v { font-size: 11.5px; white-space: nowrap; }
+.v66-mini .mom-d { font-size: 11px; text-align: right; }
+.v66-mini .mom-list { gap: 10px; }
+.v66-mini .brand-name2 { width: 62px; font-size: 11.5px; }
+.v66-mini .brand-val { font-size: 11.5px; }
+.v66-mini .heat-date { width: 42px; font-size: 11px; }
+.v66-mini .heat-val { font-size: 11px; }
+
+/* ---------- 5) 响应式 ---------- */
+@media (max-width: 1320px) {
+    .v66-row-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1100px) {
+    .v66-row-main {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 900px) {
+    .hero-body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .hero-side {
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: none;
+        border-top: 1px dashed rgba(46, 38, 100, 0.14);
+    }
+    .biz-panel {
+        padding: 16px 16px 14px;
+    }
+    .biz-grid {
+        grid-template-columns: 1fr;
+    }
+    .v66-row-cards {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .hero-top {
+        align-items: flex-start;
+    }
+    .hero-top .hero-ranges {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .hero-top .hero-ranges::-webkit-scrollbar { display: none; }
+    .hero-range {
+        flex: 1 0 auto;
+        white-space: nowrap;
+    }
+    .biz-title-wrap h3 { font-size: 14px; }
+    .bc-profit { font-size: 23px; }
+}
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -4629,229 +5049,127 @@
             </div>
 
             <div class="view" id="view-dashboard">
-        <div class="backup-banner" id="backupBanner" style="display:none">
-            <span>🔔</span>
-            <div id="backupBannerText">数据已有一段时间没有备份，建议立即导出一次，防止手机丢失或清理缓存导致数据丢失。</div>
-            <button class="bb-btn" onclick="saveDataToFile()">立即备份</button>
-            <button class="bb-close" onclick="dismissBackupBanner()">✕</button>
-        </div>
-        <!-- v63 首屏 Hero：本期净利润 + 时段切换 + 快捷主操作 -->
-        <section class="hero-panel" id="heroPanel" aria-label="本期经营概览">
-            <div class="hero-main">
-                <div class="hero-eyebrow">
-                    <span class="hero-pulse"></span>
-                    <span>本期净利润</span>
-                    <span class="hero-range-tag" id="heroRangeTag">本月</span>
-                    <span class="hero-tip" title="净利润 = 各业务收入 − 采购/支出成本 − 快递及其他费用；净利率 = 净利润 ÷ 总收入；较上期为等长上一时段。">ⓘ 口径</span>
-                </div>
-                <div class="hero-figure pos" id="heroFigure">
-                    <span class="hero-cur">¥</span><strong id="heroProfit">0.00</strong>
-                </div>
-                <div class="hero-chips">
-                    <span class="hero-chip" id="heroMom">较上期 —</span>
-                    <span class="hero-chip" id="heroMargin">净利率 —</span>
-                    <span class="hero-chip ghost" id="heroCount">0 笔</span>
-                </div>
-                <div class="hero-actions">
-                    <button class="hero-btn primary" onclick="switchView('record')">＋ 记一笔</button>
-                    <button class="hero-btn" onclick="heroQuickSale()">⚡ 快速销售</button>
-                    <button class="hero-btn" onclick="switchView('inventory')">📦 入库 / 库存</button>
-                    <button class="hero-btn ghost" id="heroDrillBtn" onclick="toggleProfitDrill()">📊 利润明细 ▾</button>
-                </div>
+            <div class="backup-banner" id="backupBanner" style="display:none">
+                <span>🔔</span>
+                <div id="backupBannerText">数据已有一段时间没有备份，建议立即导出一次，防止手机丢失或清理缓存导致数据丢失。</div>
+                <button class="bb-btn" onclick="saveDataToFile()">立即备份</button>
+                <button class="bb-close" onclick="dismissBackupBanner()">✕</button>
             </div>
-            <div class="hero-side">
-                <div class="hero-ranges" role="tablist" aria-label="统计时段">
-                    <button class="hero-range active" data-hero-range="month" onclick="setHeroRange('month')">本月</button>
-                    <button class="hero-range" data-hero-range="30d" onclick="setHeroRange('30d')">近 30 天</button>
-                    <button class="hero-range" data-hero-range="7d" onclick="setHeroRange('7d')">近 7 天</button>
-                    <button class="hero-range" data-hero-range="all" onclick="setHeroRange('all')">全部</button>
-                </div>
-                <div class="hero-spark-head"><span>近 14 日利润走势</span><i>点击柱子看当天流水</i></div>
-                <div class="hero-spark" id="heroSpark"></div>
-                <div class="hero-meters" id="heroMeters"></div>
-            </div>
-        </section>
 
-        <!-- v63 利润明细下钻：收入 − 成本 − 费用 = 净利润，按业务拆解 -->
-        <section class="drill-panel" id="profitDrill">
-            <div class="drill-head">
-                <div class="drill-title">
-                    <b>利润明细</b>
-                    <span id="drillSub">按所选时段拆解 · 点击任意业务查看流水</span>
-                </div>
-                <button class="drill-toggle" type="button" onclick="toggleProfitDrill()">收起 ▴</button>
-            </div>
-            <div class="drill-formula" id="drillFormula"></div>
-            <div class="drill-scroll">
-                <div class="drill-table">
-                    <div class="drill-row-head drill-row">
-                        <span>业务</span><span>收入</span><span>采购 / 支出</span><span>快递 / 其他</span><span>净利润</span><span>净利率</span><span>笔数</span>
+            <!-- v66 首屏 Hero：本期净利润 + 时段切换 + 主操作 + 收支构成 + 本月目标 -->
+            <section class="hero-panel" id="heroPanel" aria-label="本期经营概览">
+                <div class="hero-top">
+                    <div class="hero-eyebrow">
+                        <span class="hero-pulse"></span>
+                        <span>本期净利润</span>
+                        <span class="hero-tip" title="净利润 = 各业务收入 − 采购/支出成本 − 快递及其他费用；净利率 = 净利润 ÷ 总收入；较上期为等长上一时段。">ⓘ 口径</span>
                     </div>
-                    <div id="drillRows"></div>
-                </div>
-            </div>
-            <div class="drill-foot" id="drillFoot"></div>
-        </section>
-
-        <!-- 统计面板 -->
-        <div class="stats-panel">
-            <div class="stat-card profit" onclick="jumpToBusiness('phone')" title="点击查看数码业务流水">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.4" ry="2.9"/><path d="M4.6 6.2v5.1c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V6.2"/><path d="M4.6 11.3v5.2c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9v-5.2"/></svg></div>
-                <div class="stat-text">
-                <div class="label">数码业务净利润</div>
-                <div class="value" id="phoneProfit">¥0</div>
-                </div>
-            </div>
-            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);" onclick="jumpToBusiness('liquor')" title="点击查看酒水业务流水">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.2h8.8l-1.1 6.3a3.9 3.9 0 0 1-7.6 0z"/><path d="M7.9 6.7h8.2"/><path d="M12 13.4v6.4"/><path d="M8.4 21h7.2"/></svg></div>
-                <div class="stat-text">
-                <div class="label">酒水业务利润</div>
-                <div class="value" id="liquorProfit" style="color: #7c3aed;">¥0</div>
-                </div>
-            </div>
-            <div class="stat-card" style="background: rgba(210,53,125, 0.15); border-color: rgba(210,53,125, 0.3);" onclick="jumpToBusiness('other')" title="点击查看其他业务流水">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l8.2 4.3v9.5L12 21l-8.2-4.3V7.2z"/><path d="M3.8 7.2L12 11.5l8.2-4.3"/><path d="M12 11.5V21"/></svg></div>
-                <div class="stat-text">
-                <div class="label">其他业务利润</div>
-                <div class="value" id="otherProfit" style="color: #d2357d;">¥0</div>
-                </div>
-            </div>
-            <div class="stat-card" style="background: rgba(8,145,178, 0.15); border-color: rgba(8,145,178, 0.3);" onclick="viewAllRecords()" title="点击查看全部交易流水">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 9.9v4.2M17.6 9.9v4.2"/></svg></div>
-                <div class="stat-text">
-                <div class="label">总收入</div>
-                <div class="value" id="totalIncome" style="color: #0891b2;">¥0</div>
-                </div>
-            </div>
-            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);" onclick="switchView('dividend')" title="点击查看股东分红">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.3"/><circle cx="5.5" cy="18.4" r="2.3"/><circle cx="18.5" cy="18.4" r="2.3"/><path d="M12 7.2v4.2"/><path d="M5.5 16v-4.6h13v4.6"/></svg></div>
-                <div class="stat-text">
-                <div class="label">股东分红总额</div>
-                <div class="value" id="shareholderDividend" style="color: var(--ac);">¥0</div>
-                </div>
-            </div>
-            <div class="stat-card cost" onclick="viewAllRecords()" title="点击查看全部交易流水">
-                <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 20.4V11M10 20.4V5.2M15.2 20.4v-7.2M20.4 20.4V8.8" stroke-width="2.4"/><path d="M2.4 20.4h19.2"/></svg></div>
-                <div class="stat-text">
-                <div class="label">总交易笔数</div>
-                <div class="value" id="totalCount">0</div>
-                </div>
-            </div>
-        </div>
-        
-
-                <!-- 数据可视化 -->
-                <div class="charts-grid">
-                    <div class="chart-card trend-card">
-                        <div class="trend-head">
-                            <div>
-                                <h3>📈 利润趋势</h3>
-                                <div class="chart-sub" id="trendSub">近 7 天每日净利润 · 点击柱子跳到当天明细</div>
-                            </div>
-                            <div class="trend-tools">
-                                <div class="seg-ctl" role="group" aria-label="趋势区间">
-                                    <button class="seg-btn active" type="button" data-trend-range="7d" onclick="setChartRange('7d')">7 天</button>
-                                    <button class="seg-btn" type="button" data-trend-range="30d" onclick="setChartRange('30d')">30 天</button>
-                                </div>
-                                <div class="seg-ctl" role="group" aria-label="图表类型">
-                                    <button class="seg-btn active" type="button" data-trend-type="bar" onclick="setChartType('bar')" title="柱状图">▥</button>
-                                    <button class="seg-btn" type="button" data-trend-type="line" onclick="setChartType('line')" title="折线图">↗</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bar-chart" id="profitChart"></div>
+                    <div class="hero-ranges" role="tablist" aria-label="统计时段">
+                        <button class="hero-range active" data-hero-range="month" onclick="setHeroRange('month')">本月</button>
+                        <button class="hero-range" data-hero-range="30d" onclick="setHeroRange('30d')">近 30 天</button>
+                        <button class="hero-range" data-hero-range="7d" onclick="setHeroRange('7d')">近 7 天</button>
+                        <button class="hero-range" data-hero-range="all" onclick="setHeroRange('all')">全部</button>
                     </div>
-                    <div class="chart-card">
-                        <h3>🎯 业务利润占比</h3>
-                        <div class="chart-sub">三类业务利润分布</div>
-                        <div class="donut-area">
-                            <div class="donut" id="profitDonut" onclick="switchView('records')" title="点击查看全部交易明细">
-                                <div class="donut-center"><span>总利润</span><strong id="donutTotal">¥0</strong></div>
-                            </div>
-                            <div class="legend" id="profitLegend"></div>
+                </div>
+                <div class="hero-body">
+                    <div class="hero-main">
+                        <div class="hero-figure pos" id="heroFigure">
+                            <span class="hero-cur">¥</span><strong id="heroProfit">0.00</strong>
                         </div>
-                        <div class="goal-row" id="goalRow" onclick="editGoal()" title="点击修改本月目标">
-                            <div class="goal-head"><span id="goalLabel">本月目标 ¥10,000</span><strong id="goalPct">0%</strong></div>
+                        <div class="hero-chips">
+                            <span class="hero-chip" id="heroMom">较上期 —</span>
+                            <span class="hero-chip" id="heroMargin">净利率 —</span>
+                            <span class="hero-chip ghost" id="heroCount">0 笔</span>
+                            <span class="hero-chip ghost" id="heroToday">今日 —</span>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="hero-btn primary" onclick="switchView('record')">＋ 记一笔</button>
+                            <button class="hero-btn" onclick="heroQuickSale()">⚡ 快速销售</button>
+                            <button class="hero-btn" onclick="switchView('inventory')">📦 入库 / 库存</button>
+                        </div>
+                    </div>
+                    <div class="hero-side">
+                        <div class="hero-side-head"><span>收支构成</span><i>所选时段</i></div>
+                        <div class="hero-meters" id="heroMeters"></div>
+                        <div class="hero-goal" id="goalRow" onclick="editGoal()" title="点击修改本月目标">
+                            <div class="goal-head"><span id="goalLabel">本月目标</span><strong id="goalPct">0%</strong></div>
                             <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+                            <div class="goal-sub" id="goalSub"></div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="dashboard-grid">
-                    <div class="dash-card quick-card">
-                        <div class="qc-head">
-                            <h3><span class="qc-badge">⚡</span>快捷操作</h3>
-                            <span class="qc-chip">一键直达</span>
-                        </div>
-                        <div class="quick-grid">
-                            <button class="quick-tile" data-tone="violet" onclick="switchView('record')">
-                                <span class="qt-arrow">↗</span>
-                                <span class="qt-icon">➕</span>
-                                <b>记一笔交易</b>
-                                <i>新增记录</i>
-                            </button>
-                            <button class="quick-tile" data-tone="blue" onclick="switchView('records')">
-                                <span class="qt-arrow">↗</span>
-                                <span class="qt-icon">📋</span>
-                                <b>交易明细</b>
-                                <i>筛选搜索</i>
-                            </button>
-                            <button class="quick-tile" data-tone="gold" onclick="switchView('dividend')">
-                                <span class="qt-arrow">↗</span>
-                                <span class="qt-icon">🤝</span>
-                                <b>股东分红</b>
-                                <i>按日汇总</i>
-                            </button>
-                            <button class="quick-tile" data-tone="green" onclick="saveDataToFile()">
-                                <span class="qt-arrow">↗</span>
-                                <span class="qt-icon">💾</span>
-                                <b>完整备份</b>
-                                <i>含凭证图片</i>
-                            </button>
-                        </div>
-                        <div class="qc-foot">
-                            <div class="qc-stat"><span>今日笔数</span><b id="qcTodayCount">0</b></div>
-                            <div class="qc-sep"></div>
-                            <div class="qc-stat"><span>今日利润</span><b id="qcTodayProfit">¥0.00</b></div>
-                        </div>
+            <!-- v66 业务拆解：合并原统计卡 / 下钻表格 / 环形图 -->
+            <section class="biz-panel" id="bizPanel" aria-label="业务拆解">
+                <div class="biz-head">
+                    <div class="biz-title-wrap">
+                        <h3>业务拆解</h3>
+                        <span class="biz-sub" id="bizSub">按业务看利润构成 · 点击卡片查看对应流水</span>
                     </div>
-                    <div class="dash-card recent-card">
-                        <div class="recent-head">
-                            <h3>🕒 最近交易</h3>
-                            <button class="recent-more" onclick="switchView('records')">查看全部 ›</button>
-                        </div>
-                        <div id="recentList" class="recent-list"><div class="recent-empty">暂无交易记录，点击「记一笔」开始</div></div>
-                    </div>
+                    <span class="biz-tip" title="净利润 = 收入 − 采购/支出 − 快递及其他费用；占比按各业务净利润绝对值计算">ⓘ 口径</span>
                 </div>
+                <div class="biz-bar" id="bizBar"></div>
+                <div class="biz-grid" id="bizGrid"></div>
+                <div class="biz-foot" id="bizFoot"></div>
+            </section>
 
-                <div class="bottom-grid">
-                    <div class="chart-card">
-                        <h3>📅 每日分红</h3>
-                        <div class="chart-sub">最近 6 个有交易的日期</div>
-                        <div id="dividendHeat"></div>
+            <!-- v66 利润趋势 + 最近交易 -->
+            <div class="v66-row-main">
+                <div class="chart-card trend-card">
+                    <div class="trend-head">
+                        <div>
+                            <h3>📈 利润趋势</h3>
+                            <div class="chart-sub" id="trendSub">近 7 天每日净利润 · 点击柱子跳到当天明细</div>
+                        </div>
+                        <div class="trend-tools">
+                            <div class="seg-ctl" role="group" aria-label="趋势区间">
+                                <button class="seg-btn active" type="button" data-trend-range="7d" onclick="setChartRange('7d')">7 天</button>
+                                <button class="seg-btn" type="button" data-trend-range="30d" onclick="setChartRange('30d')">30 天</button>
+                            </div>
+                            <div class="seg-ctl" role="group" aria-label="图表类型">
+                                <button class="seg-btn active" type="button" data-trend-type="bar" onclick="setChartType('bar')" title="柱状图">▥</button>
+                                <button class="seg-btn" type="button" data-trend-type="line" onclick="setChartType('line')" title="折线图">↗</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="chart-card">
-                        <h3>💡 经营速览</h3>
-                        <div class="chart-sub">关键指标一目了然</div>
-                        <div id="insightBox"></div>
-                    </div>
+                    <div class="bar-chart" id="profitChart"></div>
                 </div>
-
-                <div class="charts-grid" style="margin-top:16px">
-                    <div class="chart-card">
-                        <h3>📊 本月 vs 上月</h3>
-                        <div class="chart-sub">利润 / 笔数 / 单均利润 · 青蓝为变好</div>
-                        <div id="momBox" class="mom-list"></div>
+                <div class="chart-card recent-card">
+                    <div class="recent-head">
+                        <h3>🕒 最近交易</h3>
+                        <button class="recent-more" onclick="switchView('records')">查看全部 ›</button>
                     </div>
-                    <div class="chart-card">
-                        <h3>🏆 品牌利润 TOP 5</h3>
-                        <div class="chart-sub">数码业务按品牌累计利润</div>
-                        <div id="brandTop"></div>
-                    </div>
+                    <div id="recentList" class="recent-list"><div class="recent-empty">暂无交易记录，点击「记一笔」开始</div></div>
                 </div>
             </div>
 
-            <div class="view" id="view-record" style="display:none">
+            <!-- v66 四张洞察小卡 -->
+            <div class="v66-row-cards">
+                <div class="chart-card v66-mini">
+                    <h3>💡 经营速览</h3>
+                    <div class="chart-sub">关键指标一目了然</div>
+                    <div id="insightBox"></div>
+                </div>
+                <div class="chart-card v66-mini">
+                    <h3>📊 本月 vs 上月</h3>
+                    <div class="chart-sub">笔数 / 单均利润 · 青蓝为变好</div>
+                    <div id="momBox" class="mom-list"></div>
+                </div>
+                <div class="chart-card v66-mini">
+                    <h3>🏆 品牌利润 TOP 5</h3>
+                    <div class="chart-sub">数码业务按品牌累计利润</div>
+                    <div id="brandTop"></div>
+                </div>
+                <div class="chart-card v66-mini">
+                    <h3>📅 每日分红</h3>
+                    <div class="chart-sub">最近 6 个有交易的日期</div>
+                    <div id="dividendHeat"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view" id="view-record" style="display:none">
             <!-- 录入表单 -->
             <div class="form-panel">
                 <h2 id="formTitle">📝 新增交易</h2>
@@ -5958,7 +6276,7 @@
                 qcProfit.style.color = todayProfit >= 0 ? '#0891b2' : '#dc2626';
             }
             if (trades.length === 0) {
-                box.innerHTML = '<div class="recent-empty">暂无交易记录，点击左侧「记一笔」开始</div>';
+                box.innerHTML = '<div class="recent-empty">暂无交易记录，点击「记一笔」开始</div>';
                 return;
             }
             const sorted = [...trades].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
@@ -6315,7 +6633,6 @@
             if (mom) {
                 const a = stat(curM), b = stat(prevM);
                 const rows = [
-                    ['净利润', a.profit, b.profit, true],
                     ['交易笔数', a.n, b.n, false],
                     ['单均利润', a.avg, b.avg, true]
                 ];
@@ -6997,22 +7314,8 @@
             const _ds = computeDailyStats();
             const totalDividend = Object.keys(_ds).reduce((s, d) => s + _ds[d].dividend, 0);
 
-            document.getElementById('phoneProfit').style.color = phoneProfit >= 0 ? '#0891b2' : '#dc2626';
-            setStatValue('phoneProfit', phoneProfit);
-
-            document.getElementById('liquorProfit').style.color = liquorProfit >= 0 ? '#7c3aed' : '#dc2626';
-            setStatValue('liquorProfit', liquorProfit);
-
-            document.getElementById('otherProfit').style.color = otherProfit >= 0 ? '#d2357d' : '#dc2626';
-            setStatValue('otherProfit', otherProfit);
-
-            document.getElementById('totalIncome').style.color = totalIncome >= 0 ? '#0891b2' : '#dc2626';
-            setStatValue('totalIncome', totalIncome);
-
-            document.getElementById('shareholderDividend').style.color = totalDividend >= 0 ? 'var(--ac)' : '#dc2626';
-            setStatValue('shareholderDividend', totalDividend);
-
-            setStatValue('totalCount', trades.length, { plain: true });
+            // v66：首页改为「业务拆解」卡片（由 v66 脚本渲染），不再更新旧统计卡元素
+            void phoneProfit; void liquorProfit; void otherProfit; void totalIncome; void totalDividend;
             
             // 更新分红明细
             updateDividendList();
@@ -9480,7 +9783,7 @@
                 var showLabel = chartRange === '7d' || (i % 5 === 0) || i === days.length - 1;
                 var txt = (d.val !== 0 && showLabel) ? (d.val < 0 ? '-¥' : '¥') + Math.abs(d.val).toFixed(0) : '';
                 var tip = d.key + '：' + (d.val < 0 ? '-' : '') + '¥' + moneyAbs(d.val) + '（点击查看当天明细）';
-                var h = d.val !== 0 ? Math.max(6, Math.abs(d.val) / maxVal * 118) : 3;
+                var h = d.val !== 0 ? Math.max(6, Math.abs(d.val) / maxVal * 190) : 3;
                 return '<div class="bar-wrap" onclick="jumpToDate(\'' + d.key + '\')" title="' + tip + '">' +
                     '<div class="bar-value" style="animation-delay:' + (i * 0.04).toFixed(2) + 's">' + txt + '</div>' +
                     '<div class="bar ' + (d.val < 0 ? 'negative' : '') + ' ' + (d.val === 0 ? 'empty' : '') + '" data-h="' + h + '"></div>' +
@@ -10873,5 +11176,244 @@
         else initV64();
     })();
     </script>
+
+    <script>
+    /* ============================================================
+       v66 首页排版重做 —— 去重复、聚焦核心
+       1) Hero 右侧：收支构成 + 本月目标（原环形图卡里的目标挪过来）
+       2) 业务拆解卡：三项业务占比条 + 三张业务卡（利润/占比/收入/成本/费用/净利率/笔数）
+          —— 合并原「6 张统计卡 + 利润下钻表格 + 环形图」
+       3) 今日速览 chip：在 Hero 内补一个「今日」数据
+       纯增强脚本：任何异常都不影响主流程
+       ============================================================ */
+    (function () {
+        'use strict';
+        var doc = document, win = window;
+
+        var RANGE_META = { month: '本月', '30d': '近 30 天', '7d': '近 7 天', all: '全部' };
+        var ICO = {
+            phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.4" ry="2.9"/><path d="M4.6 6.2v5.1c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V6.2"/><path d="M4.6 11.3v5.2c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9v-5.2"/></svg>',
+            liquor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.2h8.8l-1.1 6.3a3.9 3.9 0 0 1-7.6 0z"/><path d="M7.9 6.7h8.2"/><path d="M12 13.4v6.4"/><path d="M8.4 21h7.2"/></svg>',
+            other: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l8.2 4.3v9.5L12 21l-8.2-4.3V7.2z"/><path d="M3.8 7.2L12 11.5l8.2-4.3"/><path d="M12 11.5V21"/></svg>'
+        };
+
+        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        function ds(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+        function moneyAbs(v) {
+            var x = Number(v) || 0;
+            return Math.abs(x).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function moneyInt(v) {
+            var x = Number(v) || 0;
+            return Math.abs(x).toLocaleString('zh-CN', { maximumFractionDigits: 0 });
+        }
+        function signedMoney(v) { return ((Number(v) || 0) < 0 ? '-' : '') + '¥' + moneyAbs(v); }
+        function sumBy(list, fn) {
+            var s = 0;
+            for (var i = 0; i < list.length; i++) s += fn(list[i]) || 0;
+            return s;
+        }
+        function tradeIncome(t) { return (t.businessType === 'phone') ? num(t.sellPrice) : num(t.incomeAmount); }
+        function tradeCost(t) {
+            if (t.businessType !== 'phone') return num(t.expenseAmount);
+            return t.tradeType === 'agent' ? num(t.ownerPrice) : num(t.buyPrice);
+        }
+        function tradeExtra(t) { return num(t.shippingCost) + num(t.otherCost); }
+
+        /* ---------- 当前时段（与 v63 Hero 共用同一个 localStorage 键） ---------- */
+        function curRange() {
+            try {
+                var r = localStorage.getItem('haolingHeroRange');
+                if (r && RANGE_META[r]) return r;
+            } catch (e) {}
+            return 'month';
+        }
+        function rangeBounds(r) {
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var from = '', to = '';
+            if (r === 'month') {
+                from = ds(new Date(today.getFullYear(), today.getMonth(), 1));
+                to = ds(new Date(today.getFullYear(), today.getMonth() + 1, 0));
+            } else if (r === '30d') {
+                var s30 = new Date(today); s30.setDate(s30.getDate() - 29); from = ds(s30); to = ds(today);
+            } else if (r === '7d') {
+                var s7 = new Date(today); s7.setDate(s7.getDate() - 6); from = ds(s7); to = ds(today);
+            }
+            return { from: from, to: to };
+        }
+        function rangeList() {
+            var b = rangeBounds(curRange());
+            if (!b.from) return (trades || []).slice();
+            return (trades || []).filter(function (t) { return t.date && t.date >= b.from && t.date <= b.to; });
+        }
+
+        /* ---------- 1) Hero 今日 chip ---------- */
+        function renderToday() {
+            var el = doc.getElementById('heroToday');
+            if (!el) return;
+            var today = ds(new Date());
+            var arr = (trades || []).filter(function (t) { return t.date === today; });
+            var pf = sumBy(arr, function (t) { return num(t.profit); });
+            el.textContent = '今日 ' + (pf < 0 ? '-' : '+') + '¥' + moneyAbs(pf) + ' · ' + arr.length + ' 笔';
+            el.className = 'hero-chip ' + (pf > 0 ? 'up' : (pf < 0 ? 'down' : 'ghost'));
+        }
+
+        /* ---------- 2) 本月目标进度（挪到 Hero 右侧） ---------- */
+        function renderGoal() {
+            var row = doc.getElementById('goalRow');
+            if (!row) return;
+            var now = new Date();
+            var prefix = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+            var monthProfit = (trades || []).filter(function (t) { return t.date && t.date.indexOf(prefix) === 0; })
+                .reduce(function (s, t) { return s + num(t.profit); }, 0);
+            var raw = (typeof settings === 'object' && settings && settings.target !== undefined && settings.target !== null && settings.target !== '')
+                ? Number(settings.target) : 10000;
+            var goalVal = isFinite(raw) && raw > 0 ? raw : 0;
+            var label = doc.getElementById('goalLabel');
+            var pctEl = doc.getElementById('goalPct');
+            var fill = doc.getElementById('goalFill');
+            var sub = doc.getElementById('goalSub');
+            if (goalVal > 0) {
+                var pct = Math.min(100, Math.max(0, monthProfit / goalVal * 100));
+                row.style.display = '';
+                if (label) label.textContent = '本月目标 ¥' + goalVal.toLocaleString('zh-CN');
+                if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
+                if (fill) fill.style.width = pct + '%';
+                if (sub) {
+                    if (monthProfit >= goalVal) {
+                        sub.textContent = '已达成本月目标，超出 ' + signedMoney(monthProfit - goalVal);
+                    } else {
+                        sub.textContent = '本月已赚 ' + signedMoney(monthProfit) + ' · 还差 ¥' + moneyAbs(goalVal - monthProfit);
+                    }
+                }
+            } else {
+                row.style.display = 'none';
+            }
+        }
+
+        /* ---------- 3) 业务拆解 ---------- */
+        function renderBiz() {
+            var grid = doc.getElementById('bizGrid');
+            if (!grid) return;
+            var range = curRange();
+            var b = rangeBounds(range);
+            var list = rangeList();
+            var defs = [
+                { type: 'phone', name: '数码业务', color: '#2563eb' },
+                { type: 'liquor', name: '酒水业务', color: '#7c3aed' },
+                { type: 'other', name: '其他业务', color: '#d2357d' }
+            ];
+            var rows = defs.map(function (d) {
+                var arr = list.filter(function (t) { return (t.businessType || 'phone') === d.type; });
+                var inc = sumBy(arr, tradeIncome);
+                var cst = sumBy(arr, tradeCost);
+                var ext = sumBy(arr, tradeExtra);
+                var pf = sumBy(arr, function (t) { return num(t.profit); });
+                return {
+                    d: d, inc: inc, cst: cst, ext: ext, pf: pf, cnt: arr.length,
+                    mg: inc > 0 ? pf / inc * 100 : null
+                };
+            });
+            var totalAbs = rows.reduce(function (s, r) { return s + Math.abs(r.pf); }, 0);
+            var totalProfit = sumBy(list, function (t) { return num(t.profit); });
+
+            // 占比条
+            var bar = doc.getElementById('bizBar');
+            if (bar) {
+                if (totalAbs <= 0) {
+                    bar.innerHTML = '';
+                } else {
+                    bar.innerHTML = rows.map(function (r) {
+                        var a = Math.abs(r.pf);
+                        if (a <= 0) return '';
+                        var w = Math.max(2, a / totalAbs * 100);
+                        var pct = (a / totalAbs * 100).toFixed(0);
+                        return '<span class="biz-seg" style="width:' + w.toFixed(2) + '%;background:' + r.d.color +
+                            '" title="' + r.d.name + ' ' + pct + '%（净利 ¥' + moneyAbs(r.pf) + '）"></span>';
+                    }).join('');
+                }
+            }
+
+            // 三张业务卡
+            grid.innerHTML = rows.map(function (r) {
+                var share = totalAbs > 0 ? Math.abs(r.pf) / totalAbs * 100 : 0;
+                return '<button type="button" class="biz-card" data-tone="' + r.d.type + '" onclick="drillToBusiness(\'' + r.d.type + '\')" title="点击查看' + r.d.name + '对应流水">' +
+                    '<div class="bc-top">' +
+                        '<span class="bc-ico">' + ICO[r.d.type] + '</span>' +
+                        '<span class="bc-name">' + r.d.name + '</span>' +
+                        '<span class="bc-cnt">' + r.cnt + ' 笔</span>' +
+                    '</div>' +
+                    '<div class="bc-profit' + (r.pf < 0 ? ' neg' : '') + '">' + signedMoney(r.pf) + '</div>' +
+                    '<div class="bc-share">' +
+                        '<span class="bc-share-track"><i style="width:' + share.toFixed(1) + '%"></i></span>' +
+                        '<em>' + share.toFixed(0) + '%</em>' +
+                    '</div>' +
+                    '<div class="bc-metrics">' +
+                        '<span><i>收入</i><b>¥' + moneyInt(r.inc) + '</b></span>' +
+                        '<span><i>成本</i><b>¥' + moneyInt(r.cst) + '</b></span>' +
+                        '<span><i>费用</i><b>¥' + moneyInt(r.ext) + '</b></span>' +
+                        '<span><i>净利率</i><b>' + (r.mg === null ? '—' : r.mg.toFixed(1) + '%') + '</b></span>' +
+                    '</div>' +
+                '</button>';
+            }).join('');
+
+            // 副标题
+            var sub = doc.getElementById('bizSub');
+            if (sub) {
+                sub.textContent = RANGE_META[range] +
+                    (range === 'all' ? '' : '（' + b.from + ' ~ ' + b.to + '）') +
+                    ' · 净利润共 ' + signedMoney(totalProfit) + ' · 点击卡片查看对应流水';
+            }
+
+            // 底部：口径 + 分红/留存
+            var foot = doc.getElementById('bizFoot');
+            if (foot) {
+                var div = (typeof win.dividendOf === 'function') ? win.dividendOf(list) : 0;
+                var keep = totalProfit - div;
+                foot.innerHTML =
+                    '<span>📌 口径：净利润 = 收入 − 采购/支出 − 快递及其他费用；占比按各业务净利润绝对值计算。</span>' +
+                    '<span>股东分红计提 <b>' + signedMoney(div) + '</b> · 留存 <b>' + signedMoney(keep) + '</b>' +
+                    '<button type="button" class="bf-link" onclick="switchView(\'dividend\')">分红明细 ›</button></span>';
+            }
+        }
+
+        /* ---------- 统一渲染 ---------- */
+        function renderV66() {
+            try { renderToday(); } catch (e) { if (win.console) console.error(e); }
+            try { renderGoal(); } catch (e) { if (win.console) console.error(e); }
+            try { renderBiz(); } catch (e) { if (win.console) console.error(e); }
+        }
+
+        /* ---------- 挂到数据刷新 / 时段切换链路上 ---------- */
+        if (typeof win.renderDashboardCharts === 'function') {
+            var _rdc = win.renderDashboardCharts;
+            win.renderDashboardCharts = function () {
+                var r = _rdc.apply(this, arguments);
+                try { renderV66(); } catch (e) { if (win.console) console.error(e); }
+                return r;
+            };
+        }
+        if (typeof win.setHeroRange === 'function') {
+            var _shr = win.setHeroRange;
+            win.setHeroRange = function (rg) {
+                var r = _shr.apply(this, arguments);
+                try { renderV66(); } catch (e) { if (win.console) console.error(e); }
+                return r;
+            };
+        }
+        win.v66Render = renderV66;
+
+        if (doc.readyState === 'loading') {
+            doc.addEventListener('DOMContentLoaded', function () {
+                renderV66();
+                setTimeout(renderV66, 350);
+            });
+        } else {
+            renderV66();
+            setTimeout(renderV66, 350);
+        }
+    })();
+    </script>
+
 </body>
 </html>
