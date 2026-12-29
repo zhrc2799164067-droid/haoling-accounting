@@ -3793,6 +3793,347 @@
             animation: none !important;
         }
 
+        /* ============================================================
+           v63 首屏 Hero 层 —— 本期净利润焦点 + 利润明细下钻 + 趋势切换 +
+           顶部全局搜索 / 库存预警铃 / 全屏。亮色底不变，动效保持轻量。
+           ============================================================ */
+        /* ---------- 0) 顶部工具（搜索 / 库存铃 / 全屏） ---------- */
+        .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+        .tb-tool {
+            position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 36px; padding: 0 12px; border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.74));
+            border: 1px solid rgba(46,38,100,0.14);
+            color: #3b3556; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 12px -6px rgba(40,30,90,0.22), inset 0 1px 0 rgba(255,255,255,0.9);
+            transition: transform .18s ease, border-color .2s, box-shadow .2s, color .2s;
+        }
+        .tb-tool:hover {
+            transform: translateY(-1px); color: #4c1d95; border-color: rgba(124,58,237,0.40);
+            box-shadow: 0 10px 20px -10px rgba(124,58,237,0.55);
+        }
+        .tb-tool:active { transform: translateY(0) scale(.97); }
+        .tb-tool svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .tb-tool kbd {
+            font-family: inherit; font-size: 10px; font-weight: 600; color: #6c6684;
+            background: rgba(46,38,100,0.06); border: 1px solid rgba(46,38,100,0.10);
+            border-radius: 6px; padding: 1px 5px; line-height: 1.4;
+        }
+        .tb-tool.tb-bell, .tb-tool.tb-fs { padding: 0 10px; }
+        .tb-tool.tb-fs.on {
+            color: #4c1d95; border-color: rgba(124,58,237,0.45);
+            background: linear-gradient(135deg, rgba(124,58,237,0.16), rgba(6,182,212,0.10));
+        }
+        .tb-badge {
+            position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px;
+            border-radius: 99px; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center;
+            color: #fff; background: linear-gradient(135deg, #7c3aed, #2563eb);
+            box-shadow: 0 2px 6px rgba(124,58,237,0.45); pointer-events: none;
+        }
+        .tb-badge.calm { background: linear-gradient(135deg, #a78bfa, #93c5fd); box-shadow: none; }
+        .tb-badge.warn { background: linear-gradient(135deg, #f43f5e, #d2357d); animation: tbBellPulse 1.9s ease-out infinite; }
+        @keyframes tbBellPulse {
+            0% { box-shadow: 0 0 0 0 rgba(244,63,94,0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(244,63,94,0); }
+            100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+        }
+
+        /* ---------- 1) 首屏 Hero ---------- */
+        .hero-panel {
+            position: relative; overflow: hidden;
+            display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px;
+            padding: 22px 24px; margin-bottom: 16px; border-radius: 20px;
+            background:
+                radial-gradient(circle 520px at 0% 0%, rgba(124,58,237,0.15), transparent 70%),
+                radial-gradient(circle 460px at 100% 100%, rgba(6,182,212,0.13), transparent 70%),
+                radial-gradient(circle 300px at 88% 0%, rgba(210,53,125,0.10), transparent 72%),
+                linear-gradient(135deg, rgba(255,255,255,0.97), rgba(250,248,255,0.86));
+            border: 1px solid rgba(124,58,237,0.22);
+            box-shadow: 0 24px 54px -30px rgba(78,60,150,0.48), 0 2px 8px rgba(40,30,90,0.05), inset 0 1px 0 rgba(255,255,255,0.95);
+            animation: riseIn .6s cubic-bezier(.22,1,.36,1) both;
+        }
+        .hero-panel::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+            background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.58) 48%, transparent 58%);
+            background-size: 240% 100%; animation: heroSheen 10s ease-in-out infinite;
+        }
+        @keyframes heroSheen {
+            0%, 58% { background-position: 130% 0; }
+            100% { background-position: -90% 0; }
+        }
+        .hero-main, .hero-side { position: relative; z-index: 1; min-width: 0; }
+        .hero-side {
+            display: flex; flex-direction: column; gap: 9px;
+            padding-left: 20px; border-left: 1px dashed rgba(46,38,100,0.14);
+        }
+        .hero-eyebrow {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-size: 12.5px; font-weight: 600; color: #5b5573; letter-spacing: .4px;
+        }
+        .hero-pulse {
+            width: 8px; height: 8px; border-radius: 50%; background: #0891b2; flex: none;
+            animation: heroDotPulse 2.1s ease-out infinite;
+        }
+        @keyframes heroDotPulse {
+            0% { box-shadow: 0 0 0 0 rgba(8,145,178,0.55); }
+            70% { box-shadow: 0 0 0 9px rgba(8,145,178,0); }
+            100% { box-shadow: 0 0 0 0 rgba(8,145,178,0); }
+        }
+        .hero-range-tag {
+            font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
+            color: #5b21b6; background: rgba(124,58,237,0.10); border: 1px solid rgba(124,58,237,0.22);
+        }
+        .hero-tip { font-size: 11px; color: #8a84a0; cursor: help; margin-left: auto; font-weight: 500; }
+        .hero-figure { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 10px; line-height: 1.05; }
+        .hero-figure .hero-cur { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; color: #6d28d9; opacity: .82; }
+        .hero-figure strong {
+            font-size: clamp(40px, 5vw, 62px); font-weight: 800; letter-spacing: -1.5px;
+            font-variant-numeric: tabular-nums;
+            background: linear-gradient(120deg, #312e81 0%, #6d28d9 42%, #c026d3 74%, #d2357d 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-figure.neg strong { background: none; -webkit-text-fill-color: #dc2626; color: #dc2626; }
+        .hero-figure.neg .hero-cur { color: #dc2626; }
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .hero-chip {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 99px;
+            color: #3b3556; background: rgba(255,255,255,0.84); border: 1px solid rgba(46,38,100,0.12);
+            font-variant-numeric: tabular-nums;
+        }
+        .hero-chip.up { color: #0e7490; background: rgba(8,145,178,0.10); border-color: rgba(8,145,178,0.26); }
+        .hero-chip.down { color: #b91c1c; background: rgba(220,38,38,0.08); border-color: rgba(220,38,38,0.24); }
+        .hero-chip.flat { color: #5b5573; }
+        .hero-chip.ghost { color: #6c6684; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .hero-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            height: 38px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+            font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .2px;
+            color: #3b3556; background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.78));
+            border: 1px solid rgba(46,38,100,0.14);
+            box-shadow: 0 6px 16px -10px rgba(40,30,90,0.35), inset 0 1px 0 rgba(255,255,255,0.95);
+            transition: transform .18s ease, box-shadow .2s, border-color .2s, color .2s, filter .2s;
+        }
+        .hero-btn:hover {
+            transform: translateY(-2px); color: #4c1d95; border-color: rgba(124,58,237,0.42);
+            box-shadow: 0 12px 24px -12px rgba(124,58,237,0.55);
+        }
+        .hero-btn:active { transform: translateY(0) scale(.97); }
+        .hero-btn.primary {
+            color: #fff; border-color: transparent;
+            background: linear-gradient(100deg, #6d28d9 0%, #7c3aed 14%, #c026d3 34%, #2563eb 58%, #7c3aed 82%, #6d28d9 96%, #6d28d9 100%);
+            background-size: 200% 100%; animation: v54BtnFlow 5.5s linear infinite;
+            box-shadow: 0 12px 24px -10px rgba(124,58,237,0.82), inset 0 1px 0 rgba(255,255,255,0.30);
+        }
+        .hero-btn.primary:hover { color: #fff; filter: saturate(1.1) brightness(1.04); border-color: transparent; }
+        .hero-btn.ghost { background: rgba(255,255,255,0.55); color: #4c1d95; border-style: dashed; border-color: rgba(124,58,237,0.35); }
+
+        .hero-ranges {
+            display: flex; gap: 4px; padding: 3px; align-self: flex-start;
+            border-radius: 12px; background: rgba(46,38,100,0.05); border: 1px solid rgba(46,38,100,0.08);
+        }
+        .hero-range {
+            border: none; background: transparent; font-family: inherit; font-size: 12px; font-weight: 600;
+            color: #5b5573; padding: 5px 12px; border-radius: 9px; cursor: pointer; transition: all .18s;
+        }
+        .hero-range:hover { color: #4c1d95; }
+        .hero-range.active {
+            color: #fff; background: linear-gradient(135deg, #7c3aed, #c026d3 60%, #2563eb);
+            box-shadow: 0 6px 14px -8px rgba(124,58,237,0.78);
+        }
+        .hero-spark-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: #5b5573; font-weight: 600; margin-top: 2px; }
+        .hero-spark-head i { font-style: normal; font-size: 10.5px; color: #8a84a0; font-weight: 500; }
+        .hero-spark {
+            display: flex; align-items: flex-end; gap: 4px; height: 56px;
+            padding: 4px 2px 0; border-bottom: 1px solid rgba(46,38,100,0.10);
+            background-image: repeating-linear-gradient(to top, rgba(46,38,100,0.045) 0 1px, transparent 1px 28px);
+        }
+        .hs-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 0; border: none; background: transparent; cursor: pointer; }
+        .hs-bar i {
+            display: block; width: 100%; height: var(--h, 10%); min-height: 3px;
+            border-radius: 4px 4px 1px 1px;
+            background: linear-gradient(180deg, #a78bfa, #7c3aed);
+            opacity: .82; transition: height .25s ease, opacity .18s, transform .18s;
+        }
+        .hs-bar:hover i { opacity: 1; transform: scaleX(1.18); }
+        .hs-bar.neg i { background: linear-gradient(180deg, #fca5a5, #dc2626); }
+        .hs-bar.zero i { background: rgba(46,38,100,0.14); }
+        .hero-meters { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+        .hero-meter { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 11.5px; }
+        .hm-label { color: #6c6684; white-space: nowrap; }
+        .hm-track { height: 5px; border-radius: 99px; background: rgba(46,38,100,0.07); overflow: hidden; }
+        .hm-track i { display: block; height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(.22,.9,.28,1); }
+        .hm-val { font-weight: 600; color: #1e1b2e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        /* ---------- 2) 利润明细下钻 ---------- */
+        .drill-panel {
+            position: relative; margin-bottom: 16px; padding: 16px 20px 14px; border-radius: 18px;
+            background: linear-gradient(170deg, rgba(255,255,255,0.93), rgba(250,248,255,0.82));
+            border: 1px solid rgba(46,38,100,0.12);
+            box-shadow: 0 16px 36px -26px rgba(40,30,90,0.46), inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+        .drill-panel.collapsed { display: none; }
+        .drill-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .drill-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+        .drill-title b { font-size: 14.5px; color: #1e1b2e; }
+        .drill-title span { font-size: 11.5px; color: #6c6684; }
+        .drill-toggle {
+            flex: none; border: 1px solid rgba(46,38,100,0.12); background: rgba(255,255,255,0.72);
+            color: #5b5573; font-family: inherit; font-size: 11.5px; font-weight: 600;
+            padding: 4px 10px; border-radius: 99px; cursor: pointer; transition: all .18s;
+        }
+        .drill-toggle:hover { color: #4c1d95; border-color: rgba(124,58,237,0.4); background: rgba(124,58,237,0.08); }
+        .drill-formula {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+            padding: 10px 14px; margin-bottom: 12px; border-radius: 12px;
+            background: linear-gradient(100deg, rgba(124,58,237,0.065), rgba(6,182,212,0.05));
+            border: 1px solid rgba(124,58,237,0.13);
+        }
+        .df-item { display: flex; align-items: baseline; gap: 8px; }
+        .df-item span { font-size: 11.5px; color: #6c6684; white-space: nowrap; }
+        .df-item b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #1e1b2e; }
+        .df-item.total { margin-left: auto; padding-left: 12px; border-left: 1px dashed rgba(46,38,100,0.16); }
+        .df-item.total b { font-size: 18px; }
+        .df-item.total b.pos { color: #4c1d95; }
+        .df-item.total b.neg { color: #dc2626; }
+        .df-op { font-style: normal; color: #a59fbb; font-weight: 600; font-size: 13px; }
+        .drill-scroll { overflow-x: auto; }
+        .drill-table { min-width: 620px; }
+        .drill-row-head, .drill-row-data {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr .75fr .55fr; gap: 8px; align-items: center;
+        }
+        .drill-row-head { font-size: 11px; color: #8a84a0; padding: 0 10px 6px; border-bottom: 1px solid rgba(46,38,100,0.08); }
+        .drill-row-head span:not(:first-child) { text-align: right; }
+        .drill-row-data {
+            width: 100%; border: none; background: transparent; font-family: inherit; text-align: left;
+            padding: 9px 10px; border-radius: 10px; cursor: pointer; transition: background .18s;
+        }
+        .drill-row-data + .drill-row-data { border-top: 1px solid rgba(46,38,100,0.05); }
+        .drill-row-data:hover { background: linear-gradient(90deg, rgba(124,58,237,0.09), rgba(6,182,212,0.04)); }
+        .drill-biz { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #1e1b2e; min-width: 0; text-align: left; }
+        .drill-biz i { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(124,58,237,0.08); }
+        .drill-biz b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .drill-biz em { font-style: normal; font-size: 10.5px; color: #8a84a0; flex: none; }
+        .drill-num { text-align: right; font-size: 12.5px; color: #3b3556; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .drill-num.strong { font-weight: 700; }
+        .drill-num.pos { color: #0e7490; }
+        .drill-num.neg { color: #dc2626; }
+        .drill-num.cnt { color: #6c6684; }
+        .drill-foot {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px;
+            margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(46,38,100,0.10);
+            font-size: 11px; color: #6c6684; line-height: 1.7;
+        }
+        .drill-foot b { color: #1e1b2e; font-weight: 600; }
+
+        /* ---------- 3) 趋势图：区间 / 柱线切换 / 点击联动 ---------- */
+        .trend-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+        .trend-head h3 { margin-bottom: 4px; }
+        .trend-head .chart-sub { margin-bottom: 0; }
+        .trend-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .seg-ctl {
+            display: inline-flex; padding: 2px; border-radius: 10px;
+            background: rgba(46,38,100,0.055); border: 1px solid rgba(46,38,100,0.09);
+        }
+        .seg-btn {
+            border: none; background: transparent; font-family: inherit; font-size: 11.5px; font-weight: 600;
+            color: #5b5573; padding: 4px 9px; border-radius: 8px; cursor: pointer; line-height: 1.35;
+            transition: all .16s;
+        }
+        .seg-btn:hover { color: #4c1d95; }
+        .seg-btn.active { color: #fff; background: linear-gradient(135deg, #7c3aed, #2563eb); box-shadow: 0 5px 12px -7px rgba(124,58,237,0.8); }
+        .bar-chart .bar-wrap { cursor: pointer; border-radius: 8px; transition: background .18s; }
+        .bar-chart .bar-wrap:hover { background: rgba(124,58,237,0.05); }
+        .bar-chart.line-mode { display: block; padding-top: 4px; height: 150px; }
+        .trend-line { position: relative; width: 100%; height: 150px; }
+        .trend-line svg { position: absolute; left: 0; top: 0; width: 100%; height: 120px; overflow: visible; display: block; }
+        .trend-stroke {
+            fill: none; stroke: #7c3aed; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round;
+            vector-effect: non-scaling-stroke;
+            filter: drop-shadow(0 3px 5px rgba(124,58,237,0.28));
+            stroke-dasharray: 2200; stroke-dashoffset: 2200;
+            animation: trendDraw 1.05s cubic-bezier(.22,.9,.28,1) forwards;
+        }
+        @keyframes trendDraw { to { stroke-dashoffset: 0; } }
+        .trend-zero { stroke: rgba(46,38,100,0.22); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+        .trend-dot {
+            position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0;
+            border-radius: 50%; border: 2px solid #fff; background: #7c3aed; cursor: pointer;
+            transition: transform .16s ease, box-shadow .16s ease; z-index: 2;
+        }
+        .trend-dot:hover { transform: scale(1.45); box-shadow: 0 0 0 5px rgba(124,58,237,0.16); }
+        .trend-dot.neg { background: #dc2626; }
+        .trend-dot.zero { background: #c4bfd8; }
+        .trend-labels { position: absolute; left: 0; right: 0; top: 124px; height: 20px; }
+        .trend-labels span { position: absolute; transform: translateX(-50%); font-size: 10px; color: #6c6684; white-space: nowrap; }
+
+        /* 第 6 张「总交易笔数」卡旧样式把数值写成红色，改成与卡片角标一致的蓝色 */
+        .stats-panel .stat-card.cost .value { color: #2563eb !important; text-shadow: 0 0 18px rgba(37,99,235,0.26) !important; }
+        /* ---------- 4) 概览统计卡可点击 ---------- */
+        .stat-card[onclick] { cursor: pointer; }
+
+        /* ---------- 5) 全局搜索弹窗 ---------- */
+        .gs-wrap { display: flex; flex-direction: column; gap: 8px; }
+        .gs-bar {
+            display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
+            background: #fff; border: 1.5px solid rgba(124,58,237,0.34);
+            box-shadow: 0 10px 30px -18px rgba(124,58,237,0.5);
+            transition: border-color .18s, box-shadow .18s;
+        }
+        .gs-bar:focus-within { border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(124,58,237,0.10); }
+        .gs-ico { font-size: 15px; }
+        .gs-bar input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; color: #1e1b2e; }
+        .gs-bar kbd { font-family: inherit; font-size: 10px; color: #6c6684; border: 1px solid rgba(46,38,100,0.14); border-radius: 6px; padding: 1px 6px; background: rgba(46,38,100,0.04); }
+        .gs-hint { font-size: 11px; color: #8a84a0; padding: 0 4px 2px; }
+        .gs-hint b { color: #5b5573; font-weight: 600; }
+        .gs-results { display: flex; flex-direction: column; gap: 4px; max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+        .gs-group-t { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6d28d9; letter-spacing: .4px; padding: 8px 4px 3px; }
+        .gs-group-t em { font-style: normal; font-weight: 500; color: #8a84a0; font-size: 10.5px; }
+        .gs-row {
+            display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+            padding: 9px 10px; border-radius: 11px; border: 1px solid transparent;
+            background: rgba(255,255,255,0.55); font-family: inherit; cursor: pointer; transition: all .15s;
+        }
+        .gs-row:hover, .gs-row:focus-visible { background: linear-gradient(90deg, rgba(124,58,237,0.10), rgba(6,182,212,0.05)); border-color: rgba(124,58,237,0.22); }
+        .gs-tag { flex: none; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 7px; white-space: nowrap; }
+        .gs-tag.phone { color: #0e7490; background: rgba(8,145,178,0.12); }
+        .gs-tag.liquor { color: #5b21b6; background: rgba(124,58,237,0.12); }
+        .gs-tag.other { color: #a7005a; background: rgba(210,53,125,0.12); }
+        .gs-tag.inv { color: #b45309; background: rgba(217,119,6,0.13); }
+        .gs-tag.cust { color: #1d4ed8; background: rgba(37,99,235,0.12); }
+        .gs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .gs-main b { font-size: 12.5px; font-weight: 600; color: #1e1b2e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .gs-main i { font-style: normal; font-size: 11px; color: #6c6684; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .gs-val { flex: none; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: #5b5573; white-space: nowrap; }
+        .gs-val.pos { color: #0891b2; }
+        .gs-val.neg { color: #dc2626; }
+        .gs-empty { text-align: center; color: #8a84a0; font-size: 12px; line-height: 1.9; padding: 26px 10px; }
+
+        /* ---------- 6) 响应式 / 减少动态 / 打印 ---------- */
+        @media (max-width: 900px) {
+            .hero-panel { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+            .hero-side { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px dashed rgba(46,38,100,0.14); }
+            .topbar-right { justify-content: center; }
+            .tb-tool .tb-tool-tx, .tb-tool kbd { display: none; }
+            .tb-tool, .tb-tool.tb-bell, .tb-tool.tb-fs { padding: 0 10px; }
+        }
+        @media (max-width: 600px) {
+            .hero-figure strong { font-size: 42px; }
+            .hero-actions .hero-btn { flex: 1 1 calc(50% - 4px); padding: 0 10px; }
+            .df-item.total { margin-left: 0; padding-left: 0; border-left: none; width: 100%; padding-top: 6px; border-top: 1px dashed rgba(46,38,100,0.12); }
+            .trend-head { align-items: center; }
+            .trend-tools { width: 100%; justify-content: flex-start; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-panel, .hero-panel::before, .hero-pulse, .tb-badge.warn, .hero-btn.primary, .trend-stroke {
+                animation: none !important;
+            }
+        }
+        @media print {
+            .topbar-right .tb-tool { display: none !important; }
+            .hero-panel::before { display: none !important; }
+        }
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -3914,9 +4255,23 @@
                     <h1 class="page-title" id="pageTitle">数据概览</h1>
                     <p class="page-desc" id="pageDesc">全部业务收支与利润一目了然</p>
                 </div>
-                <div class="header-date">
-                    <div class="date-main" id="todayDate">--</div>
-                    <div class="date-sub" id="todayWeekday">--</div>
+                <div class="topbar-right">
+                    <button class="tb-tool tb-search" id="globalSearchBtn" onclick="openGlobalSearch()" title="全局搜索（Ctrl + K）" aria-label="全局搜索">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+                        <span class="tb-tool-tx">搜索</span>
+                        <kbd>Ctrl K</kbd>
+                    </button>
+                    <button class="tb-tool tb-bell" id="invBellBtn" onclick="jumpToInventory()" title="库存预警" aria-label="库存预警">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.4-2 6.4h16S18 14 18 9z"/><path d="M10.2 19.4a2 2 0 0 0 3.6 0"/></svg>
+                        <span class="tb-badge" id="invBellBadge">0</span>
+                    </button>
+                    <button class="tb-tool tb-fs" id="fsBtn" onclick="toggleFullscreen()" title="全屏显示（F）" aria-label="全屏显示">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    </button>
+                    <div class="header-date">
+                        <div class="date-main" id="todayDate">--</div>
+                        <div class="date-sub" id="todayWeekday">--</div>
+                    </div>
                 </div>
             </header>
 
@@ -3934,44 +4289,102 @@
             <button class="bb-btn" onclick="saveDataToFile()">立即备份</button>
             <button class="bb-close" onclick="dismissBackupBanner()">✕</button>
         </div>
+        <!-- v63 首屏 Hero：本期净利润 + 时段切换 + 快捷主操作 -->
+        <section class="hero-panel" id="heroPanel" aria-label="本期经营概览">
+            <div class="hero-main">
+                <div class="hero-eyebrow">
+                    <span class="hero-pulse"></span>
+                    <span>本期净利润</span>
+                    <span class="hero-range-tag" id="heroRangeTag">本月</span>
+                    <span class="hero-tip" title="净利润 = 各业务收入 − 采购/支出成本 − 快递及其他费用；净利率 = 净利润 ÷ 总收入；较上期为等长上一时段。">ⓘ 口径</span>
+                </div>
+                <div class="hero-figure pos" id="heroFigure">
+                    <span class="hero-cur">¥</span><strong id="heroProfit">0.00</strong>
+                </div>
+                <div class="hero-chips">
+                    <span class="hero-chip" id="heroMom">较上期 —</span>
+                    <span class="hero-chip" id="heroMargin">净利率 —</span>
+                    <span class="hero-chip ghost" id="heroCount">0 笔</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="hero-btn primary" onclick="switchView('record')">＋ 记一笔</button>
+                    <button class="hero-btn" onclick="heroQuickSale()">⚡ 快速销售</button>
+                    <button class="hero-btn" onclick="switchView('inventory')">📦 入库 / 库存</button>
+                    <button class="hero-btn ghost" id="heroDrillBtn" onclick="toggleProfitDrill()">📊 利润明细 ▾</button>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="hero-ranges" role="tablist" aria-label="统计时段">
+                    <button class="hero-range active" data-hero-range="month" onclick="setHeroRange('month')">本月</button>
+                    <button class="hero-range" data-hero-range="30d" onclick="setHeroRange('30d')">近 30 天</button>
+                    <button class="hero-range" data-hero-range="7d" onclick="setHeroRange('7d')">近 7 天</button>
+                    <button class="hero-range" data-hero-range="all" onclick="setHeroRange('all')">全部</button>
+                </div>
+                <div class="hero-spark-head"><span>近 14 日利润走势</span><i>点击柱子看当天流水</i></div>
+                <div class="hero-spark" id="heroSpark"></div>
+                <div class="hero-meters" id="heroMeters"></div>
+            </div>
+        </section>
+
+        <!-- v63 利润明细下钻：收入 − 成本 − 费用 = 净利润，按业务拆解 -->
+        <section class="drill-panel" id="profitDrill">
+            <div class="drill-head">
+                <div class="drill-title">
+                    <b>利润明细</b>
+                    <span id="drillSub">按所选时段拆解 · 点击任意业务查看流水</span>
+                </div>
+                <button class="drill-toggle" type="button" onclick="toggleProfitDrill()">收起 ▴</button>
+            </div>
+            <div class="drill-formula" id="drillFormula"></div>
+            <div class="drill-scroll">
+                <div class="drill-table">
+                    <div class="drill-row-head drill-row">
+                        <span>业务</span><span>收入</span><span>采购 / 支出</span><span>快递 / 其他</span><span>净利润</span><span>净利率</span><span>笔数</span>
+                    </div>
+                    <div id="drillRows"></div>
+                </div>
+            </div>
+            <div class="drill-foot" id="drillFoot"></div>
+        </section>
+
         <!-- 统计面板 -->
         <div class="stats-panel">
-            <div class="stat-card profit">
+            <div class="stat-card profit" onclick="jumpToBusiness('phone')" title="点击查看数码业务流水">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.4" ry="2.9"/><path d="M4.6 6.2v5.1c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V6.2"/><path d="M4.6 11.3v5.2c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9v-5.2"/></svg></div>
                 <div class="stat-text">
                 <div class="label">数码业务净利润</div>
                 <div class="value" id="phoneProfit">¥0</div>
                 </div>
             </div>
-            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);">
+            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);" onclick="jumpToBusiness('liquor')" title="点击查看酒水业务流水">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.2h8.8l-1.1 6.3a3.9 3.9 0 0 1-7.6 0z"/><path d="M7.9 6.7h8.2"/><path d="M12 13.4v6.4"/><path d="M8.4 21h7.2"/></svg></div>
                 <div class="stat-text">
                 <div class="label">酒水业务利润</div>
                 <div class="value" id="liquorProfit" style="color: #7c3aed;">¥0</div>
                 </div>
             </div>
-            <div class="stat-card" style="background: rgba(210,53,125, 0.15); border-color: rgba(210,53,125, 0.3);">
+            <div class="stat-card" style="background: rgba(210,53,125, 0.15); border-color: rgba(210,53,125, 0.3);" onclick="jumpToBusiness('other')" title="点击查看其他业务流水">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l8.2 4.3v9.5L12 21l-8.2-4.3V7.2z"/><path d="M3.8 7.2L12 11.5l8.2-4.3"/><path d="M12 11.5V21"/></svg></div>
                 <div class="stat-text">
                 <div class="label">其他业务利润</div>
                 <div class="value" id="otherProfit" style="color: #d2357d;">¥0</div>
                 </div>
             </div>
-            <div class="stat-card" style="background: rgba(8,145,178, 0.15); border-color: rgba(8,145,178, 0.3);">
+            <div class="stat-card" style="background: rgba(8,145,178, 0.15); border-color: rgba(8,145,178, 0.3);" onclick="viewAllRecords()" title="点击查看全部交易流水">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 9.9v4.2M17.6 9.9v4.2"/></svg></div>
                 <div class="stat-text">
                 <div class="label">总收入</div>
                 <div class="value" id="totalIncome" style="color: #0891b2;">¥0</div>
                 </div>
             </div>
-            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);">
+            <div class="stat-card" style="background: rgba(124,58,237, 0.15); border-color: rgba(124,58,237, 0.3);" onclick="switchView('dividend')" title="点击查看股东分红">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.3"/><circle cx="5.5" cy="18.4" r="2.3"/><circle cx="18.5" cy="18.4" r="2.3"/><path d="M12 7.2v4.2"/><path d="M5.5 16v-4.6h13v4.6"/></svg></div>
                 <div class="stat-text">
                 <div class="label">股东分红总额</div>
                 <div class="value" id="shareholderDividend" style="color: var(--ac);">¥0</div>
                 </div>
             </div>
-            <div class="stat-card cost">
+            <div class="stat-card cost" onclick="viewAllRecords()" title="点击查看全部交易流水">
                 <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 20.4V11M10 20.4V5.2M15.2 20.4v-7.2M20.4 20.4V8.8" stroke-width="2.4"/><path d="M2.4 20.4h19.2"/></svg></div>
                 <div class="stat-text">
                 <div class="label">总交易笔数</div>
@@ -3983,9 +4396,23 @@
 
                 <!-- 数据可视化 -->
                 <div class="charts-grid">
-                    <div class="chart-card">
-                        <h3>📈 近 7 日利润趋势</h3>
-                        <div class="chart-sub">每日净利润走势 · 悬停查看明细</div>
+                    <div class="chart-card trend-card">
+                        <div class="trend-head">
+                            <div>
+                                <h3>📈 利润趋势</h3>
+                                <div class="chart-sub" id="trendSub">近 7 天每日净利润 · 点击柱子跳到当天明细</div>
+                            </div>
+                            <div class="trend-tools">
+                                <div class="seg-ctl" role="group" aria-label="趋势区间">
+                                    <button class="seg-btn active" type="button" data-trend-range="7d" onclick="setChartRange('7d')">7 天</button>
+                                    <button class="seg-btn" type="button" data-trend-range="30d" onclick="setChartRange('30d')">30 天</button>
+                                </div>
+                                <div class="seg-ctl" role="group" aria-label="图表类型">
+                                    <button class="seg-btn active" type="button" data-trend-type="bar" onclick="setChartType('bar')" title="柱状图">▥</button>
+                                    <button class="seg-btn" type="button" data-trend-type="line" onclick="setChartType('line')" title="折线图">↗</button>
+                                </div>
+                            </div>
+                        </div>
                         <div class="bar-chart" id="profitChart"></div>
                     </div>
                     <div class="chart-card">
@@ -4067,7 +4494,7 @@
                 <div class="charts-grid" style="margin-top:16px">
                     <div class="chart-card">
                         <h3>📊 本月 vs 上月</h3>
-                        <div class="chart-sub">利润 / 笔数 / 单均利润 · 绿色为变好</div>
+                        <div class="chart-sub">利润 / 笔数 / 单均利润 · 青蓝为变好</div>
                         <div id="momBox" class="mom-list"></div>
                     </div>
                     <div class="chart-card">
@@ -4963,32 +5390,8 @@
         function renderDashboardCharts() {
             const fmt = n => '¥' + Math.abs(n).toFixed(0);
 
-            // --- 近7日利润柱状图 ---
-            const chart = document.getElementById('profitChart');
-            if (chart) {
-                const days = [];
-                const today = new Date();
-                today.setHours(0,0,0,0);
-                for (let i = 6; i >= 0; i--) {
-                    const d = new Date(today);
-                    d.setDate(d.getDate() - i);
-                    const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-                    const val = trades.filter(t => t.date === key).reduce((sum, t) => sum + num(t.profit), 0);
-                    days.push({ key, val, label: (d.getMonth()+1) + '/' + d.getDate() });
-                }
-                const maxVal = Math.max(...days.map(d => Math.abs(d.val)), 1);
-                chart.innerHTML = days.map((d, i) => `
-                    <div class="bar-wrap" title="${d.key}：¥${d.val.toFixed(2)}">
-                        <div class="bar-value" style="animation-delay:${i*0.06}s">${d.val !== 0 ? fmt(d.val) : ''}</div>
-                        <div class="bar ${d.val < 0 ? 'negative' : ''} ${d.val === 0 ? 'empty' : ''}" data-h="${d.val !== 0 ? Math.max(6, Math.abs(d.val)/maxVal*118) : 3}"></div>
-                        <div class="bar-label">${d.label}</div>
-                    </div>`).join('');
-                requestAnimationFrame(() => {
-                    chart.querySelectorAll('.bar').forEach((b, i) => {
-                        setTimeout(() => { b.style.height = b.dataset.h + 'px'; }, i * 55);
-                    });
-                });
-            }
+            // --- 利润趋势（v63：7/30 天 + 柱/线切换 + 点击联动明细，由 v63 脚本渲染） ---
+            if (typeof renderProfitChart === 'function') renderProfitChart();
 
             // --- 业务占比环形图 ---
             const donut = document.getElementById('profitDonut');
@@ -5537,6 +5940,8 @@
                     <div><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>7</kbd> 切换页面</div>
                     <div><kbd>Ctrl</kbd> + <kbd>S</kbd> 表单内提交本笔 / 其他位置完整备份</div>
                     <div><kbd>Enter</kbd> 表单内提交</div>
+                    <div><kbd>Ctrl</kbd> + <kbd>K</kbd> 打开全局搜索</div>
+                    <div><kbd>F</kbd> 全屏 / 退出全屏</div>
                     <div><kbd>/</kbd> 跳到交易明细并搜索</div>
                     <div><kbd>Esc</kbd> 关闭弹窗 / 取消编辑</div>
                     <div><kbd>?</kbd> 打开本说明</div>
@@ -8244,6 +8649,686 @@
         });
     }
 })();
+    </script>
+    <script>
+    /* ============================================================
+       v63 首屏 Hero / 利润下钻 / 利润趋势切换 / 全局搜索 / 库存预警铃 / 全屏
+       纯增强脚本：失败不影响记账主流程
+       ============================================================ */
+    (function () {
+        'use strict';
+        var doc = document, win = window;
+
+        var HERO_RANGE_META = { month: '本月', '30d': '近 30 天', '7d': '近 7 天', all: '全部' };
+
+        /* ---------- 状态（记住上次选择） ---------- */
+        var heroRange = 'month';
+        var chartRange = '7d', chartType = 'bar';
+        try {
+            var sr = localStorage.getItem('haolingHeroRange');
+            if (sr && HERO_RANGE_META[sr]) heroRange = sr;
+            var sc = localStorage.getItem('haolingTrendCfg');
+            if (sc) {
+                var cfg = JSON.parse(sc);
+                if (cfg && (cfg.r === '7d' || cfg.r === '30d')) chartRange = cfg.r;
+                if (cfg && (cfg.t === 'bar' || cfg.t === 'line')) chartType = cfg.t;
+            }
+        } catch (e) {}
+
+        /* ---------- 小工具 ---------- */
+        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        function ds(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+        function parseDS(s) {
+            var p = String(s || '').split('-');
+            if (p.length < 3) return new Date(NaN);
+            return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        }
+        function moneyAbs(v) {
+            var x = Number(v) || 0;
+            return Math.abs(x).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function moneyShort(v) {
+            var a = Math.abs(Number(v) || 0);
+            if (a >= 100000) return '¥' + (a / 10000).toFixed(1) + '万';
+            return '¥' + Math.round(a).toLocaleString('zh-CN');
+        }
+        function esc(v) {
+            if (typeof escapeHtml === 'function') return escapeHtml(v);
+            return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+        function sumBy(list, fn) {
+            var s = 0;
+            for (var i = 0; i < list.length; i++) s += fn(list[i]) || 0;
+            return s;
+        }
+        function tradeIncome(t) {
+            return (t.businessType === 'phone') ? num(t.sellPrice) : num(t.incomeAmount);
+        }
+        function tradeCost(t) {
+            if (t.businessType !== 'phone') return num(t.expenseAmount);
+            return t.tradeType === 'agent' ? num(t.ownerPrice) : num(t.buyPrice);
+        }
+        function tradeExtra(t) { return num(t.shippingCost) + num(t.otherCost); }
+
+        /* ---------- 时段区间 ---------- */
+        function heroBounds(r) {
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var from = '', to = '', prevFrom = '', prevTo = '';
+            if (r === 'month') {
+                from = ds(new Date(today.getFullYear(), today.getMonth(), 1));
+                to = ds(new Date(today.getFullYear(), today.getMonth() + 1, 0));
+                prevFrom = ds(new Date(today.getFullYear(), today.getMonth() - 1, 1));
+                prevTo = ds(new Date(today.getFullYear(), today.getMonth(), 0));
+            } else if (r === '30d') {
+                var s30 = new Date(today); s30.setDate(s30.getDate() - 29); from = ds(s30); to = ds(today);
+                var e30 = new Date(today); e30.setDate(e30.getDate() - 30);
+                var s60 = new Date(today); s60.setDate(s60.getDate() - 59);
+                prevFrom = ds(s60); prevTo = ds(e30);
+            } else if (r === '7d') {
+                var s7 = new Date(today); s7.setDate(s7.getDate() - 6); from = ds(s7); to = ds(today);
+                var e7 = new Date(today); e7.setDate(e7.getDate() - 7);
+                var s14 = new Date(today); s14.setDate(s14.getDate() - 13);
+                prevFrom = ds(s14); prevTo = ds(e7);
+            }
+            return { from: from, to: to, prevFrom: prevFrom, prevTo: prevTo };
+        }
+        function heroList() {
+            var b = heroBounds(heroRange);
+            if (!b.from) return (trades || []).slice();
+            return (trades || []).filter(function (t) { return t.date && t.date >= b.from && t.date <= b.to; });
+        }
+
+        /* ---------- 渲染：Hero ---------- */
+        function renderHeroSpark() {
+            var box = doc.getElementById('heroSpark');
+            if (!box) return;
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var map = Object.create(null);
+            (trades || []).forEach(function (t) { if (t.date) map[t.date] = (map[t.date] || 0) + num(t.profit); });
+            var days = [];
+            for (var i = 13; i >= 0; i--) {
+                var d = new Date(today); d.setDate(d.getDate() - i);
+                var key = ds(d);
+                days.push({ key: key, val: map[key] || 0, label: (d.getMonth() + 1) + '/' + d.getDate() });
+            }
+            var max = Math.max.apply(null, days.map(function (x) { return Math.abs(x.val); }).concat([1]));
+            box.innerHTML = days.map(function (d) {
+                var h = d.val !== 0 ? Math.max(9, Math.round(Math.abs(d.val) / max * 100)) : 4;
+                var tip = d.key + '：' + (d.val < 0 ? '-' : '') + '¥' + moneyAbs(d.val) + '（点击看当天流水）';
+                return '<button type="button" class="hs-bar' + (d.val < 0 ? ' neg' : '') + (d.val === 0 ? ' zero' : '') +
+                    '" style="--h:' + h + '%" onclick="jumpToDate(\'' + d.key + '\')" title="' + tip + '" aria-label="' + d.key + '"><i></i></button>';
+            }).join('');
+        }
+
+        function renderHero() {
+            var fig = doc.getElementById('heroFigure');
+            var numEl = doc.getElementById('heroProfit');
+            if (!fig || !numEl) return;
+
+            var list = heroList();
+            var b = heroBounds(heroRange);
+            var income = sumBy(list, tradeIncome);
+            var cost = sumBy(list, tradeCost);
+            var extra = sumBy(list, tradeExtra);
+            var profit = sumBy(list, function (t) { return num(t.profit); });
+            var count = list.length;
+            var margin = income > 0 ? profit / income * 100 : null;
+
+            numEl.textContent = moneyAbs(profit);
+            fig.classList.toggle('neg', profit < 0);
+            fig.classList.toggle('pos', profit >= 0);
+
+            // 较上期
+            var momEl = doc.getElementById('heroMom');
+            if (momEl) {
+                if (!b.prevFrom) {
+                    momEl.textContent = '较上期 —';
+                    momEl.className = 'hero-chip';
+                } else {
+                    var prevList = (trades || []).filter(function (t) { return t.date && t.date >= b.prevFrom && t.date <= b.prevTo; });
+                    var prevProfit = sumBy(prevList, function (t) { return num(t.profit); });
+                    var delta = profit - prevProfit;
+                    if (!prevList.length && !list.length) {
+                        momEl.textContent = '较上期 —';
+                        momEl.className = 'hero-chip';
+                    } else if (Math.abs(delta) < 0.005) {
+                        momEl.textContent = '较上期 持平';
+                        momEl.className = 'hero-chip flat';
+                    } else {
+                        var pct = Math.abs(prevProfit) > 0.005
+                            ? ' ' + (Math.abs(delta) / Math.abs(prevProfit) * 100).toFixed(1) + '%'
+                            : '';
+                        momEl.textContent = '较上期 ' + (delta > 0 ? '↑' : '↓') + ' ' + moneyShort(delta) + pct;
+                        momEl.className = 'hero-chip ' + (delta > 0 ? 'up' : 'down');
+                    }
+                }
+            }
+            // 净利率
+            var mEl = doc.getElementById('heroMargin');
+            if (mEl) {
+                mEl.textContent = margin === null ? '净利率 —' : '净利率 ' + margin.toFixed(1) + '%';
+                mEl.className = 'hero-chip' + (margin === null ? '' : (margin >= 0 ? ' up' : ' down'));
+            }
+            var cEl = doc.getElementById('heroCount');
+            if (cEl) cEl.textContent = count + ' 笔';
+            var tagEl = doc.getElementById('heroRangeTag');
+            if (tagEl) tagEl.textContent = HERO_RANGE_META[heroRange];
+            var panel = doc.getElementById('heroPanel');
+            if (panel) panel.title = '';
+            doc.querySelectorAll('[data-hero-range]').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-hero-range') === heroRange);
+            });
+
+            renderHeroSpark();
+
+            // 收入 / 成本 / 费用 三条迷你条
+            var meters = doc.getElementById('heroMeters');
+            if (meters) {
+                var base = Math.max(Math.abs(income), Math.abs(cost) + Math.abs(extra), 1);
+                var rows = [
+                    { label: '总收入', val: income, color: '#0891b2' },
+                    { label: '采购 / 支出', val: cost, color: '#7c3aed' },
+                    { label: '快递 / 其他', val: extra, color: '#d97706' }
+                ];
+                meters.innerHTML = rows.map(function (r) {
+                    var w = Math.max(0, Math.min(100, Math.abs(r.val) / base * 100));
+                    return '<div class="hero-meter"><span class="hm-label">' + r.label + '</span>' +
+                        '<span class="hm-track"><i style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></i></span>' +
+                        '<b class="hm-val">' + (r.val < 0 ? '-' : '') + '¥' + moneyAbs(r.val) + '</b></div>';
+                }).join('');
+            }
+
+            renderDrill(list, profit, income, cost, extra);
+            renderInventoryBell();
+        }
+
+        /* ---------- 渲染：利润明细下钻 ---------- */
+        function renderDrill(list, profit, income, cost, extra) {
+            var rowsBox = doc.getElementById('drillRows');
+            if (!rowsBox) return;
+            var defs = [
+                { type: 'phone', name: '数码业务', color: '#2563eb' },
+                { type: 'liquor', name: '酒水业务', color: '#7c3aed' },
+                { type: 'other', name: '其他业务', color: '#d2357d' }
+            ];
+            var rows = defs.map(function (d) {
+                var arr = list.filter(function (t) { return (t.businessType || 'phone') === d.type; });
+                var inc = sumBy(arr, tradeIncome), cst = sumBy(arr, tradeCost), ext = sumBy(arr, tradeExtra);
+                var pf = sumBy(arr, function (t) { return num(t.profit); });
+                return { d: d, inc: inc, cst: cst, ext: ext, pf: pf, cnt: arr.length, mg: inc > 0 ? pf / inc * 100 : null };
+            });
+            var totalAbs = rows.reduce(function (s, r) { return s + Math.abs(r.pf); }, 0);
+            rowsBox.innerHTML = rows.map(function (r) {
+                var share = totalAbs > 0 ? Math.abs(r.pf) / totalAbs * 100 : 0;
+                return '<button type="button" class="drill-row-data" onclick="drillToBusiness(\'' + r.d.type + '\')" title="点击查看' + r.d.name + '流水">' +
+                    '<span class="drill-biz"><i style="background:' + r.d.color + '"></i><b>' + r.d.name + '</b><em>' + share.toFixed(0) + '%</em></span>' +
+                    '<span class="drill-num">' + (r.inc < 0 ? '-' : '') + '¥' + moneyAbs(r.inc) + '</span>' +
+                    '<span class="drill-num">' + (r.cst < 0 ? '-' : '') + '¥' + moneyAbs(r.cst) + '</span>' +
+                    '<span class="drill-num">' + (r.ext < 0 ? '-' : '') + '¥' + moneyAbs(r.ext) + '</span>' +
+                    '<span class="drill-num strong ' + (r.pf < 0 ? 'neg' : 'pos') + '">' + (r.pf < 0 ? '-' : '') + '¥' + moneyAbs(r.pf) + '</span>' +
+                    '<span class="drill-num">' + (r.mg === null ? '—' : r.mg.toFixed(1) + '%') + '</span>' +
+                    '<span class="drill-num cnt">' + r.cnt + '</span>' +
+                    '</button>';
+            }).join('');
+
+            var f = doc.getElementById('drillFormula');
+            if (f) {
+                f.innerHTML =
+                    '<div class="df-item"><span>总收入</span><b style="color:#0891b2">' + (income < 0 ? '-' : '') + '¥' + moneyAbs(income) + '</b></div>' +
+                    '<i class="df-op">−</i>' +
+                    '<div class="df-item"><span>采购 / 支出成本</span><b style="color:#7c3aed">' + (cost < 0 ? '-' : '') + '¥' + moneyAbs(cost) + '</b></div>' +
+                    '<i class="df-op">−</i>' +
+                    '<div class="df-item"><span>快递 / 其他费用</span><b style="color:#d97706">' + (extra < 0 ? '-' : '') + '¥' + moneyAbs(extra) + '</b></div>' +
+                    '<i class="df-op">=</i>' +
+                    '<div class="df-item total"><span>净利润</span><b class="' + (profit < 0 ? 'neg' : 'pos') + '">' + (profit < 0 ? '-' : '') + '¥' + moneyAbs(profit) + '</b></div>';
+            }
+            var foot = doc.getElementById('drillFoot');
+            if (foot) {
+                var div = (typeof dividendOf === 'function') ? dividendOf(list) : 0;
+                var keep = profit - div;
+                foot.innerHTML =
+                    '<span>📌 口径：净利润 = 收入 − 采购/支出 − 快递及其他费用；净利率 = 净利润 ÷ 总收入。</span>' +
+                    '<span>股东分红计提 <b style="color:#7c3aed">¥' + moneyAbs(div) + '</b> · 留存 <b>¥' + moneyAbs(keep) + '</b>（按累计利润计提，亏损自动冲抵）</span>';
+            }
+            var sub = doc.getElementById('drillSub');
+            if (sub) {
+                var b = heroBounds(heroRange);
+                sub.textContent = HERO_RANGE_META[heroRange] +
+                    (heroRange === 'all' ? '' : '（' + b.from + ' ~ ' + b.to + '）') +
+                    ' · 点击任意业务查看流水';
+            }
+            syncDrillBtn();
+        }
+
+        /* ---------- 时段 / 下钻交互 ---------- */
+        function setHeroRange(r) {
+            if (!HERO_RANGE_META[r]) return;
+            heroRange = r;
+            try { localStorage.setItem('haolingHeroRange', r); } catch (e) {}
+            renderHero();
+        }
+        function syncDrillBtn() {
+            var panel = doc.getElementById('profitDrill');
+            var btn = doc.getElementById('heroDrillBtn');
+            if (!panel) return;
+            var open = !panel.classList.contains('collapsed');
+            if (btn) btn.textContent = open ? '📊 利润明细 ▴' : '📊 利润明细 ▾';
+            var tg = panel.querySelector('.drill-toggle');
+            if (tg) tg.textContent = open ? '收起 ▴' : '展开 ▾';
+        }
+        function toggleProfitDrill(force) {
+            var panel = doc.getElementById('profitDrill');
+            if (!panel) return;
+            var open = (typeof force === 'boolean') ? force : panel.classList.contains('collapsed');
+            panel.classList.toggle('collapsed', !open);
+            try { localStorage.setItem('haolingHeroDrill', open ? '1' : '0'); } catch (e) {}
+            syncDrillBtn();
+        }
+        function applyRecordsFilter(type, from, to) {
+            if (typeof switchView === 'function') switchView('records');
+            var s = doc.getElementById('recordSearch');
+            if (s) s.value = '';
+            currentFilter = type || 'all';
+            doc.querySelectorAll('.filter-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-filter') === currentFilter);
+            });
+            var f = doc.getElementById('dateFrom'), t2 = doc.getElementById('dateTo');
+            if (f) f.value = from || '';
+            if (t2) t2.value = to || '';
+            dateFrom = from || '';
+            dateTo = to || '';
+            currentRange = 'custom';
+            doc.querySelectorAll('[data-range]').forEach(function (b) { b.classList.remove('active'); });
+            page = 1;
+            if (typeof renderTrades === 'function') renderTrades();
+        }
+        function viewAllRecords() {
+            applyRecordsFilter('all', '', '');
+        }
+        function drillToBusiness(type) {
+            var b = heroBounds(heroRange);
+            var none = heroRange === 'all';
+            applyRecordsFilter(type, none ? '' : b.from, none ? '' : b.to);
+        }
+        function jumpToDate(date) {
+            if (!date) return;
+            applyRecordsFilter('all', date, date);
+            if (typeof showToast === 'function') showToast('已筛选 ' + date + ' 的交易流水');
+        }
+        function heroQuickSale() {
+            if (typeof switchView === 'function') switchView('record');
+            try {
+                if (typeof setSelectValue === 'function') setSelectValue('businessType', 'phone');
+                if (typeof toggleBusinessType === 'function') toggleBusinessType();
+                if (typeof setSelectValue === 'function') setSelectValue('tradeType', 'self');
+                if (typeof toggleTradeType === 'function') toggleTradeType();
+            } catch (e) {}
+            setTimeout(function () {
+                var el = doc.getElementById('model');
+                if (el && !el.value) el.focus();
+            }, 90);
+        }
+
+        /* ---------- 利润趋势：7/30 天 + 柱/线 + 点击联动 ---------- */
+        function chartDays(range) {
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var n = range === '30d' ? 30 : 7;
+            var map = Object.create(null);
+            (trades || []).forEach(function (t) { if (t.date) map[t.date] = (map[t.date] || 0) + num(t.profit); });
+            var days = [];
+            for (var i = n - 1; i >= 0; i--) {
+                var d = new Date(today); d.setDate(d.getDate() - i);
+                var key = ds(d);
+                days.push({ key: key, val: map[key] || 0, label: (d.getMonth() + 1) + '/' + d.getDate() });
+            }
+            return days;
+        }
+        function saveTrendCfg() {
+            try { localStorage.setItem('haolingTrendCfg', JSON.stringify({ r: chartRange, t: chartType })); } catch (e) {}
+        }
+        function setChartRange(r) {
+            if (r !== '7d' && r !== '30d') return;
+            chartRange = r; saveTrendCfg(); renderProfitChart();
+        }
+        function setChartType(t) {
+            if (t !== 'bar' && t !== 'line') return;
+            chartType = t; saveTrendCfg(); renderProfitChart();
+        }
+        function renderProfitLine(chart, days) {
+            var n = days.length;
+            var H = 120;
+            var vals = days.map(function (d) { return d.val; });
+            var min = Math.min.apply(null, vals.concat([0]));
+            var max = Math.max.apply(null, vals.concat([0]));
+            if (max === min) max = min + 1;
+            function yOf(v) { return 8 + (1 - (v - min) / (max - min)) * (H - 16); }
+            function xOf(i) { return n > 1 ? (i / (n - 1)) * 100 : 50; }
+            var pts = days.map(function (d, i) { return { x: xOf(i), y: yOf(d.val) }; });
+            var linePts = pts.map(function (p) { return (p.x * 10).toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+            var zeroY = yOf(0);
+            var area = 'M ' + (pts[0].x * 10).toFixed(1) + ' ' + zeroY.toFixed(1) +
+                pts.map(function (p) { return ' L ' + (p.x * 10).toFixed(1) + ' ' + p.y.toFixed(1); }).join('') +
+                ' L ' + (pts[n - 1].x * 10).toFixed(1) + ' ' + zeroY.toFixed(1) + ' Z';
+            var dots = days.map(function (d, i) {
+                var p = pts[i];
+                var tip = d.key + '：' + (d.val < 0 ? '-' : '') + '¥' + moneyAbs(d.val) + '（点击看当天流水）';
+                return '<button type="button" class="trend-dot' + (d.val < 0 ? ' neg' : (d.val === 0 ? ' zero' : '')) +
+                    '" style="left:' + p.x.toFixed(2) + '%;top:' + p.y.toFixed(1) + 'px" onclick="jumpToDate(\'' + d.key + '\')" title="' + tip + '" aria-label="' + d.key + '"></button>';
+            }).join('');
+            var step = chartRange === '30d' ? 5 : 1;
+            var labels = days.map(function (d, i) {
+                var show = chartRange === '7d' || i % step === 0 || i === n - 1;
+                return '<span style="left:' + pts[i].x.toFixed(2) + '%">' + (show ? d.label : '') + '</span>';
+            }).join('');
+            chart.classList.add('line-mode');
+            chart.innerHTML =
+                '<div class="trend-line">' +
+                    '<svg viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+                        '<defs><linearGradient id="v63TrendFill" x1="0" y1="0" x2="0" y2="1">' +
+                            '<stop offset="0%" stop-color="rgba(124,58,237,0.30)"/>' +
+                            '<stop offset="100%" stop-color="rgba(6,182,212,0.02)"/>' +
+                        '</linearGradient></defs>' +
+                        '<line x1="0" y1="' + zeroY.toFixed(1) + '" x2="1000" y2="' + zeroY.toFixed(1) + '" class="trend-zero"/>' +
+                        '<path d="' + area + '" fill="url(#v63TrendFill)"/>' +
+                        '<polyline points="' + linePts + '" class="trend-stroke"/>' +
+                    '</svg>' +
+                    dots +
+                    '<div class="trend-labels">' + labels + '</div>' +
+                '</div>';
+        }
+        function renderProfitChart() {
+            var chart = doc.getElementById('profitChart');
+            if (!chart) return;
+            var days = chartDays(chartRange);
+            var sub = doc.getElementById('trendSub');
+            if (sub) {
+                sub.textContent = (chartRange === '30d' ? '近 30 天' : '近 7 天') + '每日净利润 · ' +
+                    (chartType === 'line' ? '点击圆点' : '点击柱子') + '跳到当天明细';
+            }
+            doc.querySelectorAll('[data-trend-range]').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-trend-range') === chartRange);
+            });
+            doc.querySelectorAll('[data-trend-type]').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-trend-type') === chartType);
+            });
+
+            if (chartType === 'line') { renderProfitLine(chart, days); return; }
+
+            chart.classList.remove('line-mode');
+            var maxVal = Math.max.apply(null, days.map(function (d) { return Math.abs(d.val); }).concat([1]));
+            chart.innerHTML = days.map(function (d, i) {
+                var showLabel = chartRange === '7d' || (i % 5 === 0) || i === days.length - 1;
+                var txt = (d.val !== 0 && showLabel) ? (d.val < 0 ? '-¥' : '¥') + Math.abs(d.val).toFixed(0) : '';
+                var tip = d.key + '：' + (d.val < 0 ? '-' : '') + '¥' + moneyAbs(d.val) + '（点击查看当天明细）';
+                var h = d.val !== 0 ? Math.max(6, Math.abs(d.val) / maxVal * 118) : 3;
+                return '<div class="bar-wrap" onclick="jumpToDate(\'' + d.key + '\')" title="' + tip + '">' +
+                    '<div class="bar-value" style="animation-delay:' + (i * 0.04).toFixed(2) + 's">' + txt + '</div>' +
+                    '<div class="bar ' + (d.val < 0 ? 'negative' : '') + ' ' + (d.val === 0 ? 'empty' : '') + '" data-h="' + h + '"></div>' +
+                    '<div class="bar-label">' + (showLabel ? d.label : '') + '</div>' +
+                    '</div>';
+            }).join('');
+            requestAnimationFrame(function () {
+                chart.querySelectorAll('.bar').forEach(function (b, i) {
+                    setTimeout(function () { b.style.height = b.dataset.h + 'px'; }, i * (chartRange === '30d' ? 18 : 55));
+                });
+            });
+        }
+
+        /* ---------- 库存预警铃 ---------- */
+        function renderInventoryBell() {
+            var badge = doc.getElementById('invBellBadge');
+            var btn = doc.getElementById('invBellBtn');
+            if (!badge || !btn) return;
+            var inStock = (inventory || []).filter(function (i) { return i.status !== 'sold'; });
+            var now = Date.now();
+            var stale = inStock.filter(function (i) {
+                var d = parseDS(i.date).getTime();
+                return isFinite(d) && (now - d) / 86400000 >= 30;
+            });
+            badge.textContent = stale.length ? String(stale.length) : String(inStock.length);
+            badge.classList.toggle('warn', stale.length > 0);
+            badge.classList.toggle('calm', stale.length === 0);
+            badge.style.display = (inStock.length || stale.length) ? '' : 'none';
+            btn.title = '库存预警：在库 ' + inStock.length + ' 台' +
+                (stale.length ? '，其中 ' + stale.length + ' 台已超 30 天' : '，暂无超 30 天积压') +
+                ' · 点击查看库存台账';
+        }
+        function jumpToInventory() {
+            if (typeof switchView === 'function') switchView('inventory');
+        }
+
+        /* ---------- 全局搜索（Ctrl+K） ---------- */
+        function gsToneLabel(type) {
+            if (type === 'liquor') return '🍷 酒水';
+            if (type === 'other') return '📦 其他';
+            return '📱 数码';
+        }
+        function openGlobalSearch() {
+            if (typeof openModal !== 'function') return;
+            openModal('🔍 全局搜索',
+                '<div class="gs-wrap">' +
+                    '<div class="gs-bar"><span class="gs-ico">🔍</span>' +
+                        '<input id="gsInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜交易、品牌型号、客户、备注、库存、金额…" oninput="renderGlobalSearch()" onkeydown="gsKeydown(event)">' +
+                        '<kbd>Esc</kbd>' +
+                    '</div>' +
+                    '<div class="gs-hint">支持 <b>品牌 / 型号 / 客户 / 备注 / 日期（如 12-25）/ 金额</b>，回车打开第一条结果</div>' +
+                    '<div id="gsResults" class="gs-results"></div>' +
+                '</div>');
+            renderGlobalSearch();
+            setTimeout(function () { var el = doc.getElementById('gsInput'); if (el) el.focus(); }, 70);
+        }
+        function gsKeydown(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                var first = doc.querySelector('#gsResults [data-gs]');
+                if (first) first.click();
+            }
+        }
+        function gsTradeRow(t) {
+            var isPhone = (t.businessType || 'phone') === 'phone';
+            var title = isPhone
+                ? ([t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ') || '数码交易')
+                : (t.businessName || '其他业务');
+            var subParts = [];
+            if (isPhone && t.tradeType === 'agent') subParts.push('代卖' + (t.ownerName ? ' · ' + t.ownerName : ''));
+            if (!isPhone && t.customerName) subParts.push(t.customerName);
+            if (t.remark) subParts.push(t.remark);
+            if (t.date) subParts.push(t.date);
+            var pf = num(t.profit);
+            var tagCls = isPhone ? 'phone' : (t.businessType === 'liquor' ? 'liquor' : 'other');
+            return '<button type="button" class="gs-row" data-gs="trade" onclick="gsOpenTrade(\'' + esc(String(t.id)) + '\')">' +
+                '<span class="gs-tag ' + tagCls + '">' + gsToneLabel(t.businessType) + '</span>' +
+                '<span class="gs-main"><b>' + esc(title) + '</b><i>' + esc(subParts.join(' · ') || '无备注') + '</i></span>' +
+                '<span class="gs-val ' + (pf < 0 ? 'neg' : 'pos') + '">' + (pf < 0 ? '-' : '+') + '¥' + moneyAbs(pf) + '</span>' +
+                '</button>';
+        }
+        function renderGlobalSearch() {
+            var box = doc.getElementById('gsResults');
+            if (!box) return;
+            var input = doc.getElementById('gsInput');
+            var kw = input ? input.value.trim().toLowerCase() : '';
+            if (!kw) {
+                var recent = (trades || []).slice().sort(function (a, b) {
+                    return String(b.date || '').localeCompare(String(a.date || ''));
+                }).slice(0, 5);
+                var html = '';
+                if (recent.length) {
+                    html += '<div class="gs-group-t">最近交易 <em>显示最近 5 条</em></div>' + recent.map(gsTradeRow).join('');
+                }
+                html += '<div class="gs-empty">输入关键词开始搜索：品牌、型号、客户名、业务名称、备注、日期（如 12-25）或金额（如 3500）</div>';
+                box.innerHTML = html;
+                return;
+            }
+            var isNum = /^[0-9]+(\.[0-9]+)?$/.test(kw);
+            var tMatch = (trades || []).filter(function (t) {
+                var text = [t.brand, t.model, t.storage, t.color, t.ownerName, t.customerName, t.businessName,
+                    t.businessDesc, t.remark, t.date, t.sellPrice, t.profit]
+                    .filter(function (x) { return x !== undefined && x !== null && x !== ''; })
+                    .join(' ').toLowerCase();
+                if (text.indexOf(kw) >= 0) return true;
+                if (!isNum) return false;
+                return [t.sellPrice, t.buyPrice, t.ownerPrice, t.incomeAmount, t.expenseAmount, t.shippingCost, t.otherCost, t.profit]
+                    .some(function (v) { return String(num(v)).indexOf(kw) === 0; });
+            }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+
+            var invMatch = (inventory || []).filter(function (i) {
+                var text = [i.brand, i.model, i.storage, i.color, i.date, i.cost].filter(Boolean).join(' ').toLowerCase();
+                return text.indexOf(kw) >= 0;
+            }).slice(0, 6);
+
+            var custMatch = (customers || []).filter(function (c) {
+                var text = [c.name, c.phone].filter(Boolean).join(' ').toLowerCase();
+                return text.indexOf(kw) >= 0;
+            }).slice(0, 6);
+
+            var out = '';
+            if (tMatch.length) {
+                out += '<div class="gs-group-t">交易 <em>' + tMatch.length + ' 条' + (tMatch.length > 8 ? '，显示前 8 条' : '') + '</em></div>' +
+                    tMatch.slice(0, 8).map(gsTradeRow).join('');
+            }
+            if (invMatch.length) {
+                out += '<div class="gs-group-t">库存 <em>' + invMatch.length + ' 台</em></div>' + invMatch.map(function (i) {
+                    var name = [i.brand, i.model, i.storage, i.color].filter(Boolean).join(' ') || '未命名机器';
+                    return '<button type="button" class="gs-row" data-gs="inv" onclick="gsOpenInventory()">' +
+                        '<span class="gs-tag inv">库存</span>' +
+                        '<span class="gs-main"><b>' + esc(name) + '</b><i>' + (i.status === 'sold' ? '已售出' : '在库') +
+                        ' · 成本 ¥' + num(i.cost).toFixed(0) + ' · 入库 ' + esc(i.date || '-') + '</i></span>' +
+                        '<span class="gs-val">查看 ›</span></button>';
+                }).join('');
+            }
+            if (custMatch.length) {
+                out += '<div class="gs-group-t">客户 / 供货商 <em>' + custMatch.length + ' 位</em></div>' + custMatch.map(function (c) {
+                    return '<button type="button" class="gs-row" data-gs="cust" onclick="gsOpenCustomer(\'' + esc(String(c.id)) + '\')">' +
+                        '<span class="gs-tag cust">' + (c.type === 'supplier' ? '供货商' : '客户') + '</span>' +
+                        '<span class="gs-main"><b>' + esc(c.name) + '</b><i>' + esc(c.phone || '无电话') + '</i></span>' +
+                        '<span class="gs-val">查看 ›</span></button>';
+                }).join('');
+            }
+            if (!out) {
+                out = '<div class="gs-empty">没有找到「' + esc(kw) + '」相关内容<br>换个关键词试试：品牌 / 客户名 / 备注 / 日期（12-25）/ 金额</div>';
+            }
+            box.innerHTML = out;
+        }
+        function gsOpenTrade(id) {
+            if (typeof closeModal === 'function') closeModal();
+            if (typeof editTrade === 'function') editTrade(id);
+        }
+        function gsOpenInventory() {
+            if (typeof closeModal === 'function') closeModal();
+            if (typeof switchView === 'function') switchView('inventory');
+        }
+        function gsOpenCustomer(id) {
+            if (typeof closeModal === 'function') closeModal();
+            if (typeof switchView === 'function') switchView('customers');
+            if (typeof selectCustomer === 'function') selectCustomer(id);
+        }
+
+        /* ---------- 全屏 ---------- */
+        function toggleFullscreen() {
+            var el = doc.documentElement;
+            var cur = doc.fullscreenElement || doc.webkitFullscreenElement;
+            if (!cur) {
+                var req = el.requestFullscreen || el.webkitRequestFullscreen;
+                if (!req) {
+                    if (typeof showToast === 'function') showToast('当前浏览器不支持全屏，可试试 F11', true);
+                    return;
+                }
+                try {
+                    var p = req.call(el);
+                    if (p && p.catch) p.catch(function () {
+                        if (typeof showToast === 'function') showToast('全屏被浏览器拦截，可试试 F11', true);
+                    });
+                } catch (e) {
+                    if (typeof showToast === 'function') showToast('无法进入全屏，可试试 F11', true);
+                }
+            } else {
+                var exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+                if (exit) { try { exit.call(doc); } catch (e) {} }
+            }
+        }
+        function updateFsBtn() {
+            var btn = doc.getElementById('fsBtn');
+            if (!btn) return;
+            var on = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
+            btn.classList.toggle('on', on);
+            btn.title = on ? '退出全屏（F）' : '全屏显示（F）';
+        }
+        doc.addEventListener('fullscreenchange', updateFsBtn);
+        doc.addEventListener('webkitfullscreenchange', updateFsBtn);
+
+        /* ---------- 快捷键 ---------- */
+        doc.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+                e.preventDefault();
+                openGlobalSearch();
+                return;
+            }
+            var tag = ((e.target && e.target.tagName) || '').toLowerCase();
+            var inField = tag === 'input' || tag === 'select' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+            if (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'f' || e.key === 'F')) {
+                var mask = doc.getElementById('modalMask');
+                if (mask && mask.classList.contains('show')) return;
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        /* ---------- 初始化与包装 ---------- */
+        function initHero() {
+            var drill = doc.getElementById('profitDrill');
+            if (drill) {
+                var st = null;
+                try { st = localStorage.getItem('haolingHeroDrill'); } catch (e) {}
+                if (st === '0') drill.classList.add('collapsed');
+                syncDrillBtn();
+            }
+            updateFsBtn();
+            renderHero();
+            renderProfitChart();
+        }
+
+        if (typeof win.renderDashboardCharts === 'function') {
+            var _rdc = win.renderDashboardCharts;
+            win.renderDashboardCharts = function () {
+                var r = _rdc.apply(this, arguments);
+                try { renderHero(); } catch (e) { if (win.console) console.error(e); }
+                return r;
+            };
+        }
+        if (typeof win.renderInventory === 'function') {
+            var _rinv = win.renderInventory;
+            win.renderInventory = function () {
+                var r = _rinv.apply(this, arguments);
+                try { renderInventoryBell(); } catch (e) {}
+                return r;
+            };
+        }
+
+        /* ---------- 暴露给 onclick ---------- */
+        win.setHeroRange = setHeroRange;
+        win.toggleProfitDrill = toggleProfitDrill;
+        win.drillToBusiness = drillToBusiness;
+        win.viewAllRecords = viewAllRecords;
+        win.jumpToDate = jumpToDate;
+        win.heroQuickSale = heroQuickSale;
+        win.setChartRange = setChartRange;
+        win.setChartType = setChartType;
+        win.renderProfitChart = renderProfitChart;
+        win.renderHero = renderHero;
+        win.openGlobalSearch = openGlobalSearch;
+        win.renderGlobalSearch = renderGlobalSearch;
+        win.gsKeydown = gsKeydown;
+        win.gsOpenTrade = gsOpenTrade;
+        win.gsOpenInventory = gsOpenInventory;
+        win.gsOpenCustomer = gsOpenCustomer;
+        win.jumpToInventory = jumpToInventory;
+        win.toggleFullscreen = toggleFullscreen;
+
+        if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', initHero);
+        else initHero();
+    })();
     </script>
 </body>
 </html>
