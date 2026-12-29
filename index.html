@@ -5142,6 +5142,113 @@
         .v68-sc-actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
         .v68-sc-actions .sp { flex: 1 1 auto; }
 
+
+        /* ============================================================
+           v69 经营分析：利润日历 / 多维排行 / 交易标签
+           ============================================================ */
+        .v69-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: 16px; align-items: start; }
+        .v69-sub { font-size: 11.5px; color: #8a84a0; font-weight: 400; margin-left: 6px; }
+
+        /* 利润日历 */
+        .v69-cal-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .v69-cal-stats { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+        .v69-cal-stat {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px;
+            font-size: 11px; color: #5b5573; background: rgba(var(--ac-rgb), 0.07); border: 1px solid rgba(var(--ac-rgb), 0.16);
+        }
+        .v69-cal-stat b { color: #1e1b2e; font-variant-numeric: tabular-nums; }
+        .v69-cal-stat.pos b { color: #0e7490; }
+        .v69-cal-stat.neg b { color: #b91c1c; }
+        .v69-cal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; }
+        .v69-cal-week span { text-align: center; font-size: 11px; color: #8a84a0; font-weight: 600; }
+        .v69-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+        .v69-cal-cell {
+            position: relative; min-height: 74px; padding: 6px 7px; border-radius: 11px;
+            background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(46, 38, 100, 0.08);
+            display: flex; flex-direction: column; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+            overflow: hidden;
+        }
+        .v69-cal-cell:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(46, 38, 100, 0.12); }
+        .v69-cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+        .v69-cal-cell.none { background: rgba(46, 38, 100, 0.03); cursor: default; }
+        .v69-cal-cell.none:hover { transform: none; box-shadow: none; }
+        .v69-cal-cell .cal-day { font-size: 11.5px; font-weight: 700; color: #56506e; line-height: 1.2; }
+        .v69-cal-cell .cal-val { margin-top: auto; font-size: 11.5px; font-weight: 800; color: #0e7490; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .v69-cal-cell .cal-cnt { font-size: 9.5px; color: #8a84a0; margin-top: 1px; }
+        .v69-cal-cell.lv1 { background: rgba(8, 145, 178, 0.09); border-color: rgba(8, 145, 178, 0.16); }
+        .v69-cal-cell.lv2 { background: rgba(8, 145, 178, 0.17); border-color: rgba(8, 145, 178, 0.25); }
+        .v69-cal-cell.lv3 { background: rgba(8, 145, 178, 0.28); border-color: rgba(8, 145, 178, 0.35); }
+        .v69-cal-cell.lv4 { background: rgba(8, 145, 178, 0.42); border-color: rgba(8, 145, 178, 0.5); }
+        .v69-cal-cell.lv4 .cal-day, .v69-cal-cell.lv4 .cal-val, .v69-cal-cell.lv4 .cal-cnt { color: #fff; }
+        .v69-cal-cell.neg { background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.28); }
+        .v69-cal-cell.neg .cal-val { color: #b91c1c; }
+        .v69-cal-cell.zero .cal-val { color: #6d6785; }
+        .v69-cal-cell.today { box-shadow: 0 0 0 2px rgba(var(--ac-rgb), 0.55); }
+        .v69-cal-legend { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 10.5px; color: #8a84a0; flex-wrap: wrap; }
+        .v69-cal-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -2px; margin-right: 3px; }
+        .v69-cal-legend .lg-neg { background: rgba(220, 38, 38, 0.16); border: 1px solid rgba(220, 38, 38, 0.3); }
+        .v69-cal-legend .lg-none { background: rgba(46, 38, 100, 0.05); border: 1px solid rgba(46, 38, 100, 0.1); }
+        .v69-cal-legend .lg-1 { background: rgba(8, 145, 178, 0.12); }
+        .v69-cal-legend .lg-2 { background: rgba(8, 145, 178, 0.24); }
+        .v69-cal-legend .lg-3 { background: rgba(8, 145, 178, 0.36); }
+        .v69-cal-legend .lg-4 { background: rgba(8, 145, 178, 0.5); }
+
+        /* 多维排行 */
+        .v69-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+        .v69-tab {
+            height: 28px; padding: 0 12px; border-radius: 99px; border: 1px solid rgba(46, 38, 100, 0.14);
+            background: rgba(255, 255, 255, 0.82); color: #56506e; font-family: inherit; font-size: 11.5px; cursor: pointer;
+            transition: all .16s ease;
+        }
+        .v69-tab:hover { border-color: rgba(var(--ac-rgb), 0.4); }
+        .v69-tab.active { background: rgba(var(--ac-rgb), 0.12); border-color: rgba(var(--ac-rgb), 0.5); color: #4c1d95; font-weight: 700; }
+        .v69-rank-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .v69-rank-toolbar select {
+            height: 30px; padding: 0 9px; border-radius: 9px; border: 1px solid rgba(46, 38, 100, 0.18);
+            background: rgba(255, 255, 255, 0.9); font-family: inherit; font-size: 11.5px; color: #3b3556; outline: none;
+        }
+        .v69-trend { display: flex; align-items: flex-end; gap: 10px; height: 74px; padding: 8px 10px 4px; margin-bottom: 10px; border-radius: 12px; background: rgba(var(--ac-rgb), 0.04); border: 1px solid rgba(var(--ac-rgb), 0.1); }
+        .v69-trend-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; min-width: 0; }
+        .v69-trend-col .bar { width: 62%; max-width: 26px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #22d3ee, #0891b2); min-height: 2px; }
+        .v69-trend-col.neg .bar { background: linear-gradient(180deg, #f87171, #dc2626); }
+        .v69-trend-col .lbl { font-size: 9.5px; color: #8a84a0; white-space: nowrap; }
+        .v69-trend-col .val { font-size: 9px; color: #56506e; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+        .v69-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .v69-table th {
+            text-align: left; padding: 8px 8px; color: #6d6785; font-weight: 600; font-size: 11px;
+            border-bottom: 1px dashed rgba(46, 38, 100, 0.16); white-space: nowrap;
+        }
+        .v69-table td { padding: 8px 8px; border-bottom: 1px solid rgba(46, 38, 100, 0.07); color: #2a2640; vertical-align: middle; }
+        .v69-table tr:last-child td { border-bottom: none; }
+        .v69-table tbody tr { cursor: pointer; }
+        .v69-table tbody tr:hover td { background: rgba(var(--ac-rgb), 0.04); }
+        .v69-rank-no { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 6px; font-size: 10.5px; font-weight: 800; background: rgba(46, 38, 100, 0.07); color: #56506e; }
+        .v69-rank-no.top1 { background: #fde68a; color: #92400e; }
+        .v69-rank-no.top2 { background: #e2e8f0; color: #475569; }
+        .v69-rank-no.top3 { background: #fed7aa; color: #9a3412; }
+        .v69-rank-name { font-weight: 700; color: #1e1b2e; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .v69-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 90px; }
+        .v69-bar-track { flex: 1 1 auto; height: 6px; border-radius: 99px; background: rgba(46, 38, 100, 0.08); overflow: hidden; }
+        .v69-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22d3ee, #0891b2); }
+        .v69-bar-fill.neg { background: linear-gradient(90deg, #f87171, #dc2626); }
+        .v69-bar-txt { font-size: 10.5px; color: #6d6785; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        /* 交易标签 */
+        .v69-tag-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .v69-tag-chip {
+            display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px;
+            font-size: 10.5px; font-weight: 700; color: #7c2d6e; background: rgba(210, 53, 125, 0.1);
+            border: 1px solid rgba(210, 53, 125, 0.22); white-space: nowrap;
+        }
+        .v69-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+        .v69-tag-ops { display: flex; gap: 5px; flex-wrap: wrap; }
+        .v69-tag-empty { text-align: center; color: #8a84a0; font-size: 12px; line-height: 2; padding: 22px 10px; }
+
+        @media (max-width: 1120px) {
+            .v69-top-grid { grid-template-columns: 1fr; }
+        }
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -5250,6 +5357,7 @@
                 <button class="nav-item" data-view="customers" onclick="switchView('customers')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.3" cy="8" r="3.5"/><path d="M3.2 20.4c0-3.4 2.7-6.1 6.1-6.1s6.1 2.7 6.1 6.1"/><path d="M16.2 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M18 14.7c1.7 1 2.8 2.9 2.8 5.7"/></svg></span><span>客户账本</span></button>
                 <button class="nav-item" data-view="inventory" onclick="switchView('inventory')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="3.6" width="19.2" height="4.8" rx="1.3"/><path d="M4.2 8.4V19a1.7 1.7 0 0 0 1.7 1.7h12.2A1.7 1.7 0 0 0 19.8 19V8.4"/><path d="M9.8 12.6h4.4"/></svg></span><span>库存台账</span></button>
                 <button class="nav-item" data-view="products" onclick="switchView('products')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a1.8 1.8 0 0 1-2.5 0L3.4 13.1V3.4h9.7l7.5 7.5a1.8 1.8 0 0 1 0 2.5z"/><circle cx="7.6" cy="7.6" r="1.3"/></svg></span><span>商品档案</span></button>
+                <button class="nav-item" data-view="analytics" onclick="switchView('analytics')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.2V10"/><path d="M10 19.2V4.8"/><path d="M15.8 19.2v-6.4"/><path d="M21.6 19.2H2.4"/></svg></span><span>经营分析</span></button>
                 <button class="nav-item" data-view="data" onclick="switchView('data')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="2.6"/><path d="M2.6 13.6h18.8"/><circle cx="17.6" cy="16.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>数据管理</span></button>
             </nav>
             <div class="sidebar-footer">
@@ -5637,6 +5745,11 @@
                             <label>备注</label>
                             <input type="text" id="otherRemark" placeholder="其他说明">
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>交易标签（选填）</label>
+                        <input type="text" id="tradeTags" placeholder="用逗号分隔，如 双11、企业客户、A批次">
                     </div>
 
                     <!-- 交易凭证 -->
@@ -6050,6 +6163,53 @@
                         </select>
                         <button class="mini-btn ok" onclick="pmAddCategory()">＋ 添加分类</button>
                     </div>
+                </div>
+            </div>
+
+            <div class="view" id="view-analytics" style="display:none">
+                <div class="v69-top-grid">
+                    <div class="panel-box">
+                        <h3>📅 利润日历 <span class="v69-sub" id="calMonthLabel"></span></h3>
+                        <div class="v69-cal-head">
+                            <button class="mini-btn" onclick="calShift(-1)">‹ 上月</button>
+                            <button class="mini-btn" onclick="calToday()">本月</button>
+                            <button class="mini-btn" onclick="calShift(1)">下月 ›</button>
+                            <div class="v69-cal-stats" id="calStats"></div>
+                        </div>
+                        <div class="v69-cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                        <div class="v69-cal-grid" id="calGrid"></div>
+                        <div class="v69-cal-legend">
+                            <span><i class="lg-neg"></i>亏损日</span>
+                            <span><i class="lg-none"></i>无交易</span>
+                            <span><i class="lg-1"></i><i class="lg-2"></i><i class="lg-3"></i><i class="lg-4"></i> 盈利由低到高</span>
+                            <span style="margin-left:auto">点击日期查看当天明细</span>
+                        </div>
+                    </div>
+                    <div class="panel-box">
+                        <h3>🏆 多维排行 <span class="v69-sub">按利润贡献排序 · 点击行查看明细</span></h3>
+                        <div class="v69-tabs">
+                            <button class="v69-tab active" data-dim="customer" onclick="v69SetRank('customer')">客户</button>
+                            <button class="v69-tab" data-dim="brand" onclick="v69SetRank('brand')">品牌</button>
+                            <button class="v69-tab" data-dim="model" onclick="v69SetRank('model')">型号</button>
+                            <button class="v69-tab" data-dim="biz" onclick="v69SetRank('biz')">业务</button>
+                        </div>
+                        <div class="v69-rank-toolbar">
+                            <span class="pm-sub" style="margin:0">统计时段</span>
+                            <select id="rankRange" onchange="v69SetRankRange(this.value)">
+                                <option value="all">全部时间</option>
+                                <option value="month">本月</option>
+                                <option value="30d">近 30 天</option>
+                            </select>
+                            <span class="pm-sub" style="margin-left:auto">近 6 个月利润趋势</span>
+                        </div>
+                        <div class="v69-trend" id="rankTrend"></div>
+                        <div id="rankBox"></div>
+                    </div>
+                </div>
+                <div class="panel-box" style="margin-top:16px">
+                    <h3>🏷️ 交易标签 <span class="v69-sub">在「记一笔」底部填写标签，多个用逗号分隔；明细搜索支持按标签筛选</span></h3>
+                    <div class="v69-tag-summary" id="tagSummary"></div>
+                    <div id="tagBox"></div>
                 </div>
             </div>
 
@@ -7476,7 +7636,7 @@
             if (keyword) {
                 const isNumeric = /^[0-9]+(\.[0-9]+)?$/.test(keyword);
                 list = list.filter(t => {
-                    const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date]
+                    const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date, (t.tags || []).join(' ')]
                         .filter(Boolean).join(' ').toLowerCase();
                     if (text.includes(keyword)) return true;
                     if (!isNumeric) return false;
@@ -8953,7 +9113,7 @@
             if (kw) {
                 const isNumeric = /^[0-9]+(\.[0-9]+)?$/.test(kw);
                 list = list.filter(t => {
-                    const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date].filter(Boolean).join(' ').toLowerCase();
+                    const text = [t.brand, t.model, t.ownerName, t.customerName, t.businessName, t.businessDesc, t.remark, t.date, (t.tags || []).join(' ')].filter(Boolean).join(' ').toLowerCase();
                     if (text.includes(kw)) return true;
                     if (!isNumeric) return false;
                     // 搜金额：收入/成本/利润/运费/结算额任一命中即算
@@ -10812,7 +10972,7 @@
                 trade = {
                     id: tid, date: date, businessType: 'phone', tradeType: 'self',
                     brand: p.brand || '', model: p.name, storage: p.spec || '', color: p.color || '',
-                    buyPrice: totalCost, sellPrice: revenue, ownerPrice: 0, ownerCost: 0, ownerName: '',
+                    buyPrice: totalCost, sellPrice: revenue, ownerPrice: 0, ownerCost: 0, ownerName: '', customerName: party || '',
                     shippingCost: extra, otherCost: 0, remark: remark || '', profit: profit,
                     skuId: p.id, saleQty: qty, docNo: docNo
                 };
@@ -13103,6 +13263,470 @@
         }
         if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bootV68);
         else bootV68();
+    })();
+    </script>
+
+    <script>
+    /* ============================================================
+       v69：经营分析增强
+           · 利润日历（月历热力、切月、当日明细跳转）
+           · 多维排行（客户 / 品牌 / 型号 / 业务，时段切换，近 6 个月趋势）
+           · 交易标签（记一笔录入、明细显示与搜索、标签统计与查看）
+       ============================================================ */
+    (function () {
+        'use strict';
+        var doc = document, win = window;
+
+        function $(id) { return doc.getElementById(id); }
+        function esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+        function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+        function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+        function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+        function toast(msg, err) { try { showToast(msg, err); } catch (e) {} }
+        function tradeList() { return (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : []; }
+        function tradeIncome(t) { return t.businessType === 'phone' ? num(t.sellPrice) : num(t.incomeAmount); }
+        function tradeTitle(t) {
+            if (t.businessType === 'phone') return [t.brand, t.model, t.storage, t.color].filter(Boolean).join(' ') || '数码业务';
+            return t.businessName || (t.businessType === 'liquor' ? '酒水业务' : '其他业务');
+        }
+        function money(v) { var x = num(v); return (x < 0 ? '-¥' : '¥') + Math.abs(x).toFixed(2); }
+
+        var now = new Date();
+        var calY = now.getFullYear(), calM = now.getMonth() + 1;
+        var rankDim = 'customer', rankRange = 'all';
+        var rankRows = [], tagRows = [];
+
+        /* ============================================================
+           利润日历
+           ============================================================ */
+        function calRender() {
+            var grid = $('calGrid');
+            if (!grid) return;
+            var y = calY, m = calM;
+            var ym = y + '-' + pad2(m);
+            if ($('calMonthLabel')) $('calMonthLabel').textContent = y + ' 年 ' + m + ' 月';
+            var byDay = {}, monthProfit = 0, days = 0, best = null, maxPos = 0;
+            tradeList().forEach(function (t) {
+                if (String(t.date || '').slice(0, 7) !== ym) return;
+                var d = t.date;
+                if (!byDay[d]) byDay[d] = { profit: 0, count: 0 };
+                byDay[d].profit += num(t.profit);
+                byDay[d].count++;
+            });
+            Object.keys(byDay).forEach(function (d) {
+                var p = byDay[d].profit;
+                monthProfit += p;
+                days++;
+                if (p > maxPos) maxPos = p;
+                if (!best || p > best.profit) best = { date: d, profit: p };
+            });
+            var stats = $('calStats');
+            if (stats) {
+                stats.innerHTML =
+                    '<span class="v69-cal-stat ' + (monthProfit >= 0 ? 'pos' : 'neg') + '">本月利润 <b>' + money(monthProfit) + '</b></span>' +
+                    '<span class="v69-cal-stat">交易天数 <b>' + days + ' 天</b></span>' +
+                    '<span class="v69-cal-stat">最佳单日 <b>' + (best ? money(best.profit) + ' · ' + best.date.slice(5) : '—') + '</b></span>' +
+                    '<span class="v69-cal-stat">日均 <b>' + (days ? money(monthProfit / days) : '—') + '</b></span>';
+            }
+            var first = new Date(y, m - 1, 1);
+            var startCol = (first.getDay() + 6) % 7; /* 周一为一周第一天 */
+            var daysInMonth = new Date(y, m, 0).getDate();
+            var today = todayStr();
+            var html = '';
+            for (var i = 0; i < startCol; i++) html += '<div class="v69-cal-cell empty"></div>';
+            for (var d = 1; d <= daysInMonth; d++) {
+                var ds = ym + '-' + pad2(d);
+                var info = byDay[ds];
+                var cls = 'v69-cal-cell';
+                if (!info) cls += ' none';
+                else {
+                    var p = info.profit;
+                    if (p < 0) cls += ' neg';
+                    else if (p === 0) cls += ' zero';
+                    else {
+                        var lv = maxPos > 0 ? Math.ceil(p / maxPos * 4) : 1;
+                        if (lv < 1) lv = 1; if (lv > 4) lv = 4;
+                        cls += ' lv' + lv;
+                    }
+                }
+                if (ds === today) cls += ' today';
+                html += '<div class="' + cls + '" data-date="' + ds + '" onclick="v69CalClick(\'' + ds + '\')" title="' +
+                    ds + (info ? ' · ' + info.count + ' 笔 · 利润 ' + money(info.profit) : ' · 无交易') + '">' +
+                    '<span class="cal-day">' + d + '</span>' +
+                    (info ? '<span class="cal-val">' + (info.profit < 0 ? '-¥' : '¥') + Math.abs(Math.round(info.profit)) + '</span><span class="cal-cnt">' + info.count + ' 笔</span>' : '') +
+                    '</div>';
+            }
+            var tail = (7 - (startCol + daysInMonth) % 7) % 7;
+            for (var k = 0; k < tail; k++) html += '<div class="v69-cal-cell empty"></div>';
+            grid.innerHTML = html;
+        }
+
+        win.calShift = function (delta) {
+            var d = new Date(calY, calM - 1 + delta, 1);
+            calY = d.getFullYear(); calM = d.getMonth() + 1;
+            calRender();
+        };
+        win.calToday = function () {
+            var n = new Date(); calY = n.getFullYear(); calM = n.getMonth() + 1;
+            calRender();
+        };
+        win.v69CalClick = function (ds) {
+            var has = tradeList().some(function (t) { return t.date === ds; });
+            if (!has) { toast(ds + ' 没有交易记录'); return; }
+            try { jumpToDate(ds); } catch (e) { toast('已找到 ' + ds + ' 的交易'); }
+        };
+
+        /* ============================================================
+           多维排行
+           ============================================================ */
+        function rangeTrades() {
+            var list = tradeList().slice();
+            if (rankRange === 'month') {
+                var ym = todayStr().slice(0, 7);
+                list = list.filter(function (t) { return String(t.date || '').slice(0, 7) === ym; });
+            } else if (rankRange === '30d') {
+                var d = new Date(); d.setDate(d.getDate() - 29);
+                var from = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+                list = list.filter(function (t) { return String(t.date || '') >= from; });
+            }
+            return list;
+        }
+        function rankKey(t) {
+            if (rankDim === 'customer') return String(t.customerName || '').trim() || '未填客户';
+            if (rankDim === 'brand') {
+                if (t.businessType === 'phone') return String(t.brand || '').trim() || '无品牌';
+                return t.businessName || (t.businessType === 'liquor' ? '酒水业务' : '其他业务');
+            }
+            if (rankDim === 'model') {
+                if (t.businessType === 'phone') return String(t.model || '').trim() || '未填型号';
+                return t.businessName || (t.businessType === 'liquor' ? '酒水业务' : '其他业务');
+            }
+            return t.businessType === 'phone' ? '📱 数码' : (t.businessType === 'liquor' ? '🍷 酒水' : '📦 其他');
+        }
+        function dimTitle() {
+            return rankDim === 'customer' ? '客户' : (rankDim === 'brand' ? '品牌' : (rankDim === 'model' ? '型号' : '业务'));
+        }
+        function renderTrend() {
+            var box = $('rankTrend');
+            if (!box) return;
+            var months = [];
+            var n = new Date();
+            for (var i = 5; i >= 0; i--) {
+                var d = new Date(n.getFullYear(), n.getMonth() - i, 1);
+                months.push({ ym: d.getFullYear() + '-' + pad2(d.getMonth() + 1), label: (d.getMonth() + 1) + '月', profit: 0 });
+            }
+            var idx = {};
+            months.forEach(function (m) { idx[m.ym] = m; });
+            tradeList().forEach(function (t) {
+                var ym = String(t.date || '').slice(0, 7);
+                if (idx[ym]) idx[ym].profit += num(t.profit);
+            });
+            var maxAbs = 0;
+            months.forEach(function (m) { if (Math.abs(m.profit) > maxAbs) maxAbs = Math.abs(m.profit); });
+            box.innerHTML = months.map(function (m) {
+                var h = maxAbs > 0 ? Math.max(3, Math.round(Math.abs(m.profit) / maxAbs * 34)) : 3;
+                return '<div class="v69-trend-col' + (m.profit < 0 ? ' neg' : '') + '" title="' + m.ym + ' 利润 ' + money(m.profit) + '">' +
+                    '<span class="val">' + (m.profit < 0 ? '-¥' : '¥') + Math.abs(Math.round(m.profit)) + '</span>' +
+                    '<div class="bar" style="height:' + h + 'px"></div>' +
+                    '<span class="lbl">' + m.label + '</span></div>';
+            }).join('');
+        }
+        function renderRank() {
+            var box = $('rankBox');
+            if (!box) return;
+            renderTrend();
+            var list = rangeTrades();
+            var map = {}, totalProfit = 0;
+            list.forEach(function (t) {
+                var k = rankKey(t);
+                if (!map[k]) map[k] = { key: k, count: 0, income: 0, profit: 0 };
+                map[k].count++;
+                map[k].income += tradeIncome(t);
+                map[k].profit += num(t.profit);
+                totalProfit += num(t.profit);
+            });
+            rankRows = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.profit - a.profit; });
+            if (!rankRows.length) {
+                box.innerHTML = '<div class="v69-tag-empty">该时段暂无交易记录</div>';
+                return;
+            }
+            var top = rankRows.slice(0, 12);
+            var maxAbs = 0;
+            top.forEach(function (r) { if (Math.abs(r.profit) > maxAbs) maxAbs = Math.abs(r.profit); });
+            box.innerHTML = '<table class="v69-table"><thead><tr>' +
+                '<th style="width:34px">#</th><th>' + dimTitle() + '</th><th style="width:44px">笔数</th>' +
+                '<th style="width:82px">收入</th><th style="width:88px">利润</th><th style="width:62px">利润率</th><th style="width:110px">贡献占比</th>' +
+                '</tr></thead><tbody>' + top.map(function (r, i) {
+                    var share = totalProfit > 0 && r.profit > 0 ? r.profit / totalProfit * 100 : (r.profit > 0 ? 100 : 0);
+                    var barW = maxAbs > 0 ? Math.max(4, Math.round(Math.abs(r.profit) / maxAbs * 100)) : 4;
+                    var rate = r.income > 0 ? (r.profit / r.income * 100).toFixed(1) + '%' : '—';
+                    var noCls = i === 0 ? ' top1' : (i === 1 ? ' top2' : (i === 2 ? ' top3' : ''));
+                    return '<tr onclick="v69JumpRankIdx(' + i + ')" title="点击查看相关明细">' +
+                        '<td><span class="v69-rank-no' + noCls + '">' + (i + 1) + '</span></td>' +
+                        '<td><div class="v69-rank-name" title="' + esc(r.key) + '">' + esc(r.key) + '</div></td>' +
+                        '<td>' + r.count + '</td>' +
+                        '<td class="pm-money">¥' + Math.round(r.income) + '</td>' +
+                        '<td class="pm-money" style="font-weight:700;color:' + (r.profit >= 0 ? '#0e7490' : '#b91c1c') + '">' + money(r.profit) + '</td>' +
+                        '<td>' + rate + '</td>' +
+                        '<td><div class="v69-bar-wrap"><div class="v69-bar-track"><div class="v69-bar-fill' + (r.profit < 0 ? ' neg' : '') + '" style="width:' + barW + '%"></div></div>' +
+                        '<span class="v69-bar-txt">' + (totalProfit > 0 && r.profit > 0 ? share.toFixed(1) + '%' : (r.profit > 0 ? '—' : '')) + '</span></div></td>' +
+                        '</tr>';
+                }).join('') + '</tbody></table>' +
+                (rankRows.length > 12 ? '<div class="pm-sub" style="margin:8px 2px 0">共 ' + rankRows.length + ' 项，仅显示利润前 12 项</div>' : '');
+        }
+        win.v69SetRank = function (dim) {
+            rankDim = dim;
+            doc.querySelectorAll('.v69-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-dim') === dim); });
+            renderRank();
+        };
+        win.v69SetRankRange = function (v) { rankRange = v || 'all'; renderRank(); };
+        win.v69JumpRankIdx = function (i) {
+            var r = rankRows[i];
+            if (!r) return;
+            if (rankDim === 'biz') {
+                var b = r.key.indexOf('数码') >= 0 ? 'phone' : (r.key.indexOf('酒水') >= 0 ? 'liquor' : 'other');
+                try { switchView('records'); setFilter(b); } catch (e) {}
+                return;
+            }
+            if (r.key === '未填客户' || r.key === '无品牌' || r.key === '未填型号') {
+                toast('该分组没有可用于搜索的名称');
+                return;
+            }
+            try {
+                switchView('records');
+                var s = $('recordSearch');
+                if (s) s.value = r.key;
+                if (typeof onSearchInput === 'function') onSearchInput();
+                else renderTrades();
+                toast('已筛选「' + r.key + '」相关明细');
+            } catch (e) {}
+        };
+
+        /* ============================================================
+           交易标签
+           ============================================================ */
+        function parseTags(raw) {
+            var parts = String(raw == null ? '' : raw).split(/[,，;；\s]+/);
+            var out = [], seen = {};
+            parts.forEach(function (p) {
+                var tag = p.trim().slice(0, 12);
+                if (!tag) return;
+                if (seen[tag]) return;
+                seen[tag] = 1;
+                if (out.length < 8) out.push(tag);
+            });
+            return out;
+        }
+        function collectTags() {
+            var map = {}, taggedTrades = 0;
+            tradeList().forEach(function (t) {
+                var tags = Array.isArray(t.tags) ? t.tags : [];
+                if (tags.length) taggedTrades++;
+                tags.forEach(function (tag) {
+                    if (!map[tag]) map[tag] = { tag: tag, count: 0, income: 0, profit: 0 };
+                    map[tag].count++;
+                    map[tag].income += tradeIncome(t);
+                    map[tag].profit += num(t.profit);
+                });
+            });
+            return { list: Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.profit - a.profit; }), taggedTrades: taggedTrades };
+        }
+        function renderTags() {
+            var box = $('tagBox');
+            if (!box) return;
+            var info = collectTags();
+            tagRows = info.list;
+            var total = tradeList().length;
+            var sum = $('tagSummary');
+            if (sum) {
+                sum.innerHTML =
+                    '<span class="v69-cal-stat">交易总数 <b>' + total + ' 笔</b></span>' +
+                    '<span class="v69-cal-stat">已打标签 <b>' + info.taggedTrades + ' 笔</b></span>' +
+                    '<span class="v69-cal-stat">未打标签 <b>' + (total - info.taggedTrades) + ' 笔</b></span>' +
+                    '<span class="v69-cal-stat">标签数 <b>' + tagRows.length + ' 个</b></span>';
+            }
+            if (!tagRows.length) {
+                box.innerHTML = '<div class="v69-tag-empty">还没有交易标签<br><span class="pm-sub">在「记一笔」表单底部填写标签（多个用逗号分隔），或在交易明细里编辑交易补充标签</span></div>';
+                return;
+            }
+            var maxProfit = 0;
+            tagRows.forEach(function (r) { if (Math.abs(r.profit) > maxProfit) maxProfit = Math.abs(r.profit); });
+            box.innerHTML = '<table class="v69-table"><thead><tr>' +
+                '<th>标签</th><th style="width:50px">笔数</th><th style="width:86px">收入</th><th style="width:90px">利润</th>' +
+                '<th style="width:60px">利润率</th><th style="width:130px">利润占比</th><th style="width:130px">操作</th>' +
+                '</tr></thead><tbody>' + tagRows.map(function (r, i) {
+                    var barW = maxProfit > 0 ? Math.max(4, Math.round(Math.abs(r.profit) / maxProfit * 100)) : 4;
+                    var rate = r.income > 0 ? (r.profit / r.income * 100).toFixed(1) + '%' : '—';
+                    return '<tr>' +
+                        '<td><span class="v69-tag-chip">🏷 ' + esc(r.tag) + '</span></td>' +
+                        '<td>' + r.count + '</td>' +
+                        '<td class="pm-money">¥' + Math.round(r.income) + '</td>' +
+                        '<td class="pm-money" style="font-weight:700;color:' + (r.profit >= 0 ? '#0e7490' : '#b91c1c') + '">' + money(r.profit) + '</td>' +
+                        '<td>' + rate + '</td>' +
+                        '<td><div class="v69-bar-wrap"><div class="v69-bar-track"><div class="v69-bar-fill' + (r.profit < 0 ? ' neg' : '') + '" style="width:' + barW + '%"></div></div></div></td>' +
+                        '<td><div class="v69-tag-ops">' +
+                            '<button class="mini-btn v68-row-btn" onclick="event.stopPropagation();v69TagView(' + i + ')">查看</button>' +
+                            '<button class="mini-btn v68-row-btn" onclick="event.stopPropagation();v69TagSearchIdx(' + i + ')">明细筛选</button>' +
+                        '</div></td></tr>';
+                }).join('') + '</tbody></table>';
+        }
+        win.v69TagSearchIdx = function (i) {
+            var r = tagRows[i];
+            if (!r) return;
+            try {
+                switchView('records');
+                var s = $('recordSearch');
+                if (s) s.value = r.tag;
+                if (typeof onSearchInput === 'function') onSearchInput();
+                else renderTrades();
+                toast('已按标签「' + r.tag + '」筛选明细');
+            } catch (e) {}
+        };
+        win.v69TagView = function (i) {
+            var r = tagRows[i];
+            if (!r) return;
+            var list = tradeList().filter(function (t) { return Array.isArray(t.tags) && t.tags.indexOf(r.tag) >= 0; })
+                .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+            var total = list.reduce(function (s, t) { return s + num(t.profit); }, 0);
+            var html = '<div class="v69-tag-summary">' +
+                '<span class="v69-tag-chip">🏷 ' + esc(r.tag) + '</span>' +
+                '<span class="v69-cal-stat">共 <b>' + list.length + ' 笔</b></span>' +
+                '<span class="v69-cal-stat ' + (total >= 0 ? 'pos' : 'neg') + '">合计利润 <b>' + money(total) + '</b></span></div>' +
+                '<div style="max-height:360px;overflow:auto"><table class="v69-table"><thead><tr>' +
+                '<th style="width:82px">日期</th><th style="width:64px">业务</th><th>交易</th><th style="width:96px">利润</th></tr></thead><tbody>' +
+                list.map(function (t) {
+                    var biz = t.businessType === 'phone' ? '📱 数码' : (t.businessType === 'liquor' ? '🍷 酒水' : '📦 其他');
+                    return '<tr style="cursor:default"><td>' + esc(t.date || '') + '</td><td>' + biz + '</td><td>' + esc(tradeTitle(t)) + '</td>' +
+                        '<td class="pm-money" style="font-weight:700;color:' + (num(t.profit) >= 0 ? '#0e7490' : '#b91c1c') + '">' + money(t.profit) + '</td></tr>';
+                }).join('') + '</tbody></table></div>' +
+                '<div class="pm-form-actions"><button class="mini-btn" onclick="closeModal()">关闭</button>' +
+                '<button class="mini-btn ok" onclick="closeModal();v69TagSearchIdx(' + i + ')">在交易明细中筛选</button></div>';
+            openModal('🏷 标签交易 · ' + r.tag, html);
+        };
+
+        /* 明细行显示标签 */
+        function decorateTags() {
+            var tbody = $('tradeList');
+            if (!tbody) return;
+            Array.prototype.forEach.call(tbody.querySelectorAll('tr[data-id]'), function (tr) {
+                if (tr.getAttribute('data-v69') === '1') return;
+                tr.setAttribute('data-v69', '1');
+                var id = tr.getAttribute('data-id');
+                var t = tradeList().find(function (x) { return String(x.id) === String(id); });
+                if (!t || !Array.isArray(t.tags) || !t.tags.length) return;
+                var tds = tr.children;
+                if (tds.length < 4) return;
+                var wrap = doc.createElement('div');
+                wrap.className = 'v69-tags';
+                wrap.innerHTML = t.tags.map(function (tag) { return '<span class="v69-tag-chip">🏷 ' + esc(tag) + '</span>'; }).join('');
+                tds[3].appendChild(wrap);
+            });
+        }
+
+        /* 记一笔表单：标签录入（捕获阶段读取，提交后写回交易） */
+        function initTagForm() {
+            var form = $('tradeForm');
+            if (!form) return;
+            doc.addEventListener('submit', function (e) {
+                if (e.target && e.target.id === 'tradeForm') {
+                    win.__v69EditId = (typeof editingId !== 'undefined' && editingId) ? editingId : null;
+                    var el = $('tradeTags');
+                    win.__v69PendingTags = el ? el.value : '';
+                }
+            }, true);
+            doc.addEventListener('submit', function (e) {
+                if (!e.target || e.target.id !== 'tradeForm') return;
+                var raw = win.__v69PendingTags;
+                if (raw === undefined || raw === null) return;
+                win.__v69PendingTags = null;
+                var id = win.__v69EditId; win.__v69EditId = null;
+                var tags = parseTags(raw);
+                var list = tradeList();
+                var t = id ? list.find(function (x) { return String(x.id) === String(id); }) : list[0];
+                if (!t) return;
+                if (tags.length) t.tags = tags; else delete t.tags;
+                try { persist(); } catch (e1) {}
+                try { renderTrades(); } catch (e1) {}
+                try { renderAnalytics(); } catch (e1) {}
+            }, false);
+        }
+
+        function renderAnalytics() {
+            calRender();
+            renderRank();
+            renderTags();
+        }
+        win.renderAnalytics = renderAnalytics;
+
+        /* ============================================================
+           钩子
+           ============================================================ */
+        function hookGlobals() {
+            try { if (typeof VIEW_META !== 'undefined') VIEW_META.analytics = ['经营分析', '利润日历、多维排行与交易标签']; } catch (e) {}
+            if (typeof win.switchView === 'function') {
+                var _sv = win.switchView;
+                win.switchView = function (view) {
+                    var r = _sv.apply(this, arguments);
+                    if (view === 'analytics') { try { renderAnalytics(); } catch (e) {} }
+                    return r;
+                };
+            }
+            if (typeof win.renderTrades === 'function') {
+                var _rt = win.renderTrades;
+                win.renderTrades = function () {
+                    var r = _rt.apply(this, arguments);
+                    try { decorateTags(); } catch (e) {}
+                    try {
+                        var v = $('view-analytics');
+                        if (v && v.style.display !== 'none' && v.offsetParent !== null) renderAnalytics();
+                    } catch (e) {}
+                    return r;
+                };
+            }
+            if (typeof win.editTrade === 'function') {
+                var _et = win.editTrade;
+                win.editTrade = function (id) {
+                    var r = _et.apply(this, arguments);
+                    try {
+                        var t = tradeList().find(function (x) { return String(x.id) === String(id); });
+                        var el = $('tradeTags');
+                        if (el) el.value = (t && Array.isArray(t.tags)) ? t.tags.join('，') : '';
+                    } catch (e) {}
+                    return r;
+                };
+            }
+            if (typeof win.fillFromTrade === 'function') {
+                var _ff = win.fillFromTrade;
+                win.fillFromTrade = function (id) {
+                    var r = _ff.apply(this, arguments);
+                    try {
+                        var t = tradeList().find(function (x) { return String(x.id) === String(id); });
+                        var el = $('tradeTags');
+                        if (el) el.value = (t && Array.isArray(t.tags)) ? t.tags.join('，') : '';
+                    } catch (e) {}
+                    return r;
+                };
+            }
+            /* Alt+9 打开经营分析 */
+            doc.addEventListener('keydown', function (e) {
+                if (e.altKey && e.key === '9') {
+                    e.preventDefault();
+                    try { switchView('analytics'); } catch (err) {}
+                }
+            });
+        }
+
+        function bootV69() {
+            hookGlobals();
+            initTagForm();
+            try { decorateTags(); } catch (e) {}
+        }
+        if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bootV69);
+        else bootV69();
     })();
     </script>
 
