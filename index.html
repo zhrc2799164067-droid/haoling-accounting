@@ -5303,6 +5303,47 @@
 /* 加密备份 */
 .v70-enc-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#0e7490;background:rgba(8,145,178,0.1);border:1px solid rgba(8,145,178,0.28);border-radius:999px;padding:1px 8px;margin-left:6px}
 
+
+/* ============================================================
+   v71 首屏双指标 —— 销售额 + 净利润
+   ============================================================ */
+.hero-dual {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px; align-items: end; margin: 8px 0 12px; position: relative;
+}
+.hero-metric { min-width: 0; }
+.hero-metric + .hero-metric { padding-left: 18px; border-left: 1px dashed rgba(46, 38, 100, 0.14); }
+.hero-metric-label {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 2px;
+    font-size: 12px; font-weight: 600; color: #5b5573; letter-spacing: .4px;
+}
+.hero-metric-label i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.hero-metric-label i.d-sale { background: #0891b2; box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14); }
+.hero-metric-label i.d-profit { background: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14); }
+.hero-dual .hero-figure { margin: 0; gap: 4px; white-space: nowrap; }
+.hero-dual .hero-figure .hero-cur { font-size: clamp(18px, 1.7vw, 24px); }
+.hero-dual .hero-figure strong { font-size: clamp(30px, 3.1vw, 46px); letter-spacing: -1px; }
+.hero-figure.sale strong {
+    background: linear-gradient(120deg, #0e7490 0%, #0891b2 48%, #06b6d4 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-figure.sale .hero-cur { color: #0e7490; }
+.hero-figure.sale.neg strong { background: none; -webkit-text-fill-color: #dc2626; color: #dc2626; }
+.hero-figure.sale.neg .hero-cur { color: #dc2626; }
+.hero-mom {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+    font-size: 11.5px; font-weight: 600; color: #6c6684; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.hero-mom.up { color: #0e7490; }
+.hero-mom.down { color: #b91c1c; }
+.hero-mom.flat { color: #5b5573; }
+.v69-cal-stats .cal-break { flex-basis: 100%; height: 0; margin: 0; }
+@media (max-width: 600px) {
+    .hero-dual { grid-template-columns: 1fr; gap: 12px; }
+    .hero-metric + .hero-metric { padding-left: 0; padding-top: 10px; border-left: none; border-top: 1px dashed rgba(46, 38, 100, 0.12); }
+}
+
 </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -5480,8 +5521,8 @@
                 <div class="hero-top">
                     <div class="hero-eyebrow">
                         <span class="hero-pulse"></span>
-                        <span>本期净利润</span>
-                        <span class="hero-tip" title="净利润 = 各业务收入 − 采购/支出成本 − 快递及其他费用；净利率 = 净利润 ÷ 总收入；较上期为等长上一时段。">ⓘ 口径</span>
+                        <span>本期销售额 / 净利润</span>
+                        <span class="hero-tip" title="销售额 = 各业务收入合计（退货按负数冲减）；净利润 = 销售额 − 采购/支出成本 − 快递及其他费用；净利率 = 净利润 ÷ 销售额；较上期为等长上一时段。">ⓘ 口径</span>
                     </div>
                     <div class="hero-ranges" role="tablist" aria-label="统计时段">
                         <button class="hero-range active" data-hero-range="month" onclick="setHeroRange('month')">本月</button>
@@ -5492,11 +5533,23 @@
                 </div>
                 <div class="hero-body">
                     <div class="hero-main">
-                        <div class="hero-figure pos" id="heroFigure">
-                            <span class="hero-cur">¥</span><strong id="heroProfit">0.00</strong>
+                        <div class="hero-dual">
+                            <div class="hero-metric">
+                                <div class="hero-metric-label"><i class="d-sale"></i>销售额</div>
+                                <div class="hero-figure sale" id="heroSaleFigure">
+                                    <span class="hero-cur">¥</span><strong id="heroSale">0.00</strong>
+                                </div>
+                                <div class="hero-mom" id="heroSaleMom">较上期 —</div>
+                            </div>
+                            <div class="hero-metric">
+                                <div class="hero-metric-label"><i class="d-profit"></i>净利润</div>
+                                <div class="hero-figure pos" id="heroFigure">
+                                    <span class="hero-cur">¥</span><strong id="heroProfit">0.00</strong>
+                                </div>
+                                <div class="hero-mom" id="heroMom">较上期 —</div>
+                            </div>
                         </div>
                         <div class="hero-chips">
-                            <span class="hero-chip" id="heroMom">较上期 —</span>
                             <span class="hero-chip" id="heroMargin">净利率 —</span>
                             <span class="hero-chip ghost" id="heroCount">0 笔</span>
                             <span class="hero-chip ghost" id="heroToday">今日 —</span>
@@ -9536,7 +9589,7 @@
                 </div>
                 <div class="rep-kpis">
                     ${kpi('交易笔数', list.length, '#1e1b2e')}
-                    ${kpi('销售/收入', '¥' + income.toFixed(0), '#0891b2')}
+                    ${kpi('销售额', '¥' + income.toFixed(0), '#0891b2')}
                     ${kpi('成本/支出', '¥' + cost.toFixed(0), '#dc2626')}
                     ${kpi('净利润', '¥' + profit.toFixed(2), profit >= 0 ? '#0891b2' : '#dc2626')}
                     ${kpi('股东分红 ' + divPct() + '%', '¥' + dividendOf(list).toFixed(2), '#d97706')}
@@ -10065,35 +10118,46 @@
             var count = list.length;
             var margin = income > 0 ? profit / income * 100 : null;
 
+            // 销售额（各业务收入合计，退货负数冲减）
+            var saleEl = doc.getElementById('heroSale');
+            var saleFig = doc.getElementById('heroSaleFigure');
+            if (saleEl) saleEl.textContent = moneyAbs(income);
+            if (saleFig) {
+                saleFig.classList.toggle('neg', income < 0);
+                saleFig.classList.toggle('pos', income >= 0);
+            }
+
             numEl.textContent = moneyAbs(profit);
             fig.classList.toggle('neg', profit < 0);
             fig.classList.toggle('pos', profit >= 0);
 
-            // 较上期
-            var momEl = doc.getElementById('heroMom');
-            if (momEl) {
-                if (!b.prevFrom) {
-                    momEl.textContent = '较上期 —';
-                    momEl.className = 'hero-chip';
-                } else {
-                    var prevList = (trades || []).filter(function (t) { return t.date && t.date >= b.prevFrom && t.date <= b.prevTo; });
-                    var prevProfit = sumBy(prevList, function (t) { return num(t.profit); });
-                    var delta = profit - prevProfit;
-                    if (!prevList.length && !list.length) {
-                        momEl.textContent = '较上期 —';
-                        momEl.className = 'hero-chip';
-                    } else if (Math.abs(delta) < 0.005) {
-                        momEl.textContent = '较上期 持平';
-                        momEl.className = 'hero-chip flat';
-                    } else {
-                        var pct = Math.abs(prevProfit) > 0.005
-                            ? ' ' + (Math.abs(delta) / Math.abs(prevProfit) * 100).toFixed(1) + '%'
-                            : '';
-                        momEl.textContent = '较上期 ' + (delta > 0 ? '↑' : '↓') + ' ' + moneyShort(delta) + pct;
-                        momEl.className = 'hero-chip ' + (delta > 0 ? 'up' : 'down');
-                    }
+            // 较上期（销售额 / 净利润 各自对比等长上一时段）
+            var prevList = b.prevFrom
+                ? (trades || []).filter(function (t) { return t.date && t.date >= b.prevFrom && t.date <= b.prevTo; })
+                : [];
+            var prevProfit = sumBy(prevList, function (t) { return num(t.profit); });
+            var prevIncome = sumBy(prevList, tradeIncome);
+            var paintMom = function (el, cur, prev) {
+                if (!el) return;
+                if (!b.prevFrom || (!prevList.length && !list.length)) {
+                    el.textContent = '较上期 —';
+                    el.className = 'hero-mom';
+                    return;
                 }
-            }
+                var delta = cur - prev;
+                if (Math.abs(delta) < 0.005) {
+                    el.textContent = '较上期 持平';
+                    el.className = 'hero-mom flat';
+                } else {
+                    var pct = Math.abs(prev) > 0.005
+                        ? ' · ' + (Math.abs(delta) / Math.abs(prev) * 100).toFixed(1) + '%'
+                        : '';
+                    el.textContent = '较上期 ' + (delta > 0 ? '↑' : '↓') + ' ' + moneyShort(delta) + pct;
+                    el.className = 'hero-mom ' + (delta > 0 ? 'up' : 'down');
+                }
+            };
+            paintMom(doc.getElementById('heroSaleMom'), income, prevIncome);
+            paintMom(doc.getElementById('heroMom'), profit, prevProfit);
             // 净利率
             var mEl = doc.getElementById('heroMargin');
             if (mEl) {
@@ -10117,7 +10181,7 @@
             if (meters) {
                 var base = Math.max(Math.abs(income), Math.abs(cost) + Math.abs(extra), 1);
                 var rows = [
-                    { label: '总收入', val: income, color: '#0891b2' },
+                    { label: '销售额', val: income, color: '#0891b2' },
                     { label: '采购 / 支出', val: cost, color: '#7c3aed' },
                     { label: '快递 / 其他', val: extra, color: '#d97706' }
                 ];
@@ -10165,7 +10229,7 @@
             var f = doc.getElementById('drillFormula');
             if (f) {
                 f.innerHTML =
-                    '<div class="df-item"><span>总收入</span><b style="color:#0891b2">' + (income < 0 ? '-' : '') + '¥' + moneyAbs(income) + '</b></div>' +
+                    '<div class="df-item"><span>销售额</span><b style="color:#0891b2">' + (income < 0 ? '-' : '') + '¥' + moneyAbs(income) + '</b></div>' +
                     '<i class="df-op">−</i>' +
                     '<div class="df-item"><span>采购 / 支出成本</span><b style="color:#7c3aed">' + (cost < 0 ? '-' : '') + '¥' + moneyAbs(cost) + '</b></div>' +
                     '<i class="df-op">−</i>' +
@@ -10178,7 +10242,7 @@
                 var div = (typeof dividendOf === 'function') ? dividendOf(list) : 0;
                 var keep = profit - div;
                 foot.innerHTML =
-                    '<span>📌 口径：净利润 = 收入 − 采购/支出 − 快递及其他费用；净利率 = 净利润 ÷ 总收入。</span>' +
+                    '<span>📌 口径：净利润 = 销售额 − 采购/支出 − 快递及其他费用；净利率 = 净利润 ÷ 销售额。</span>' +
                     '<span>股东分红计提 <b style="color:#7c3aed">¥' + moneyAbs(div) + '</b> · 留存 <b>¥' + moneyAbs(keep) + '</b>（按累计利润计提，亏损自动冲抵）</span>';
             }
             var sub = doc.getElementById('drillSub');
@@ -11908,6 +11972,7 @@
             });
             var totalAbs = rows.reduce(function (s, r) { return s + Math.abs(r.pf); }, 0);
             var totalProfit = sumBy(list, function (t) { return num(t.profit); });
+            var totalIncome = sumBy(list, tradeIncome);
 
             // 占比条
             var bar = doc.getElementById('bizBar');
@@ -11941,7 +12006,7 @@
                         '<em>' + share.toFixed(0) + '%</em>' +
                     '</div>' +
                     '<div class="bc-metrics">' +
-                        '<span><i>收入</i><b>¥' + moneyInt(r.inc) + '</b></span>' +
+                        '<span><i>销售额</i><b>¥' + moneyInt(r.inc) + '</b></span>' +
                         '<span><i>成本</i><b>¥' + moneyInt(r.cst) + '</b></span>' +
                         '<span><i>费用</i><b>¥' + moneyInt(r.ext) + '</b></span>' +
                         '<span><i>净利率</i><b>' + (r.mg === null ? '—' : r.mg.toFixed(1) + '%') + '</b></span>' +
@@ -11954,7 +12019,7 @@
             if (sub) {
                 sub.textContent = RANGE_META[range] +
                     (range === 'all' ? '' : '（' + b.from + ' ~ ' + b.to + '）') +
-                    ' · 净利润共 ' + signedMoney(totalProfit) + ' · 点击卡片查看对应流水';
+                    ' · 销售额 ' + signedMoney(totalIncome) + ' · 净利润 ' + signedMoney(totalProfit) + ' · 点击卡片查看对应流水';
             }
 
             // 底部：口径 + 分红/留存
@@ -11963,7 +12028,7 @@
                 var div = (typeof win.dividendOf === 'function') ? win.dividendOf(list) : 0;
                 var keep = totalProfit - div;
                 foot.innerHTML =
-                    '<span>📌 口径：净利润 = 收入 − 采购/支出 − 快递及其他费用；占比按各业务净利润绝对值计算。</span>' +
+                    '<span>📌 口径：净利润 = 销售额 − 采购/支出 − 快递及其他费用；占比按各业务净利润绝对值计算。</span>' +
                     '<span>股东分红计提 <b>' + signedMoney(div) + '</b> · 留存 <b>' + signedMoney(keep) + '</b>' +
                     '<button type="button" class="bf-link" onclick="switchView(\'dividend\')">分红明细 ›</button></span>';
             }
@@ -13406,12 +13471,13 @@
             var y = calY, m = calM;
             var ym = y + '-' + pad2(m);
             if ($('calMonthLabel')) $('calMonthLabel').textContent = y + ' 年 ' + m + ' 月';
-            var byDay = {}, monthProfit = 0, days = 0, best = null, maxPos = 0;
+            var byDay = {}, monthProfit = 0, monthSales = 0, days = 0, best = null, maxPos = 0;
             tradeList().forEach(function (t) {
                 if (String(t.date || '').slice(0, 7) !== ym) return;
                 var d = t.date;
                 if (!byDay[d]) byDay[d] = { profit: 0, count: 0 };
                 byDay[d].profit += num(t.profit);
+                monthSales += tradeIncome(t);
                 byDay[d].count++;
             });
             Object.keys(byDay).forEach(function (d) {
@@ -13424,7 +13490,9 @@
             var stats = $('calStats');
             if (stats) {
                 stats.innerHTML =
+                    '<span class="v69-cal-stat">本月销售额 <b>' + money(monthSales) + '</b></span>' +
                     '<span class="v69-cal-stat ' + (monthProfit >= 0 ? 'pos' : 'neg') + '">本月利润 <b>' + money(monthProfit) + '</b></span>' +
+                    '<span class="cal-break"></span>' +
                     '<span class="v69-cal-stat">交易天数 <b>' + days + ' 天</b></span>' +
                     '<span class="v69-cal-stat">最佳单日 <b>' + (best ? money(best.profit) + ' · ' + best.date.slice(5) : '—') + '</b></span>' +
                     '<span class="v69-cal-stat">日均 <b>' + (days ? money(monthProfit / days) : '—') + '</b></span>';
